@@ -1,12 +1,19 @@
 # DSi2CIA Downloader
 
-Read all the description, especially the end
+Read all the description, especially the end.
+
+### 🔄 UPDATE 26/08/2026:
+
+- Added Flipnote Studio between the cias
+- Now you can choose between American or European region
+- Two separated files has been created. The only thing that is different is that now the files for TWL were taken by two different DSi nands (one from an american one and the other from an european one). However, the DSi System Settings shall be Region-free (version 1.4.2 ALL)
 
 This is a program that lets you install DSi System app CIAs to use them on a 3DS, including the DSi System Settings. 
 
 ### 🌍 Supported Languages
 The tool executable (.exe) is available in multiple languages:
 * English
+* English (US)
 * French
 * Spanish
 * Italian
@@ -18,7 +25,7 @@ The tool executable (.exe) is available in multiple languages:
 
 ### 📦 Package Contents
 * Main program (.exe and .py versions)
-* A `.zip` archive containing the necessary DSi System Settings files
+* A folder containing the necessary DSi System Settings files (region free)
 
 ---
 
@@ -26,7 +33,7 @@ The tool executable (.exe) is available in multiple languages:
 
 > [!IMPORTANT]
 > **Windows x64 Users (Windows 10/11):** You can directly run the GUI `.exe` file included in the zip.
-> **Other Operating Systems:** If you are running 32-bit Windows, macOS, or Linux, ensure you have Python installed and follow the specific instructions below to run the `.py` version in the zip file.
+> **Other Operating Systems:** If you are running 32-bit Windows, macOS, or Linux, ensure you have Python installed and follow the specific instructions below to run the `.py` version.
 
 ---
 
@@ -39,9 +46,9 @@ The tool executable (.exe) is available in multiple languages:
    ```bash
    pip install customtkinter
    ```
-4. To run the app, double-click the `DSi2CIA Downloader.py` file or type this in the Command Prompt:
+4. To run the app, double-click the `main.py` file or type this in the Command Prompt:
    ```bash
-   python "DSi2CIA Downloader.py"
+   python "main.py"
    ```
 
 ---
@@ -56,7 +63,7 @@ The tool executable (.exe) is available in multiple languages:
    *(Note: If your system says `pip3` or `python3` is missing, download and run the installer from the official Python website first).*
 3. To run the app, type this in the Terminal:
    ```bash
-   python3 "DSi2CIA Downloader.py"
+   python3 "main.py"
    ```
 
 ---
@@ -76,9 +83,9 @@ Linux systems usually have Python pre-installed, but they often lack the package
    ```
 4. To run the app, type this in the Terminal:
    ```bash
-   python3 "DSi2CIA Downloader.py"
+   python3 "main.py"
    ```
-   
+
 ## 🕊️ A Personal Note
 
 Even though I surely did a good job with this, I want to say to others that life isn't just this. Being creative is fine, but it doesn't have to become an addiction. The only one who can give us real peace and joy is God, and He loved so much the world that He gave His only Son Jesus. Real life is more than these consoles. That's why I rarely use all of this, because I know there's a world to discover and to live as a gift of God. This message is an expression of faith, not to convince others. 
