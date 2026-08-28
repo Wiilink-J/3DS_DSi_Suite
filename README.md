@@ -2,7 +2,7 @@
 
 Read all the description, especially the end.
 
-### 🔄 UPDATE 26/08/2026:
+### UPDATE 26/08/2026:
 
 - Added Flipnote Studio between the cias
 - Now you can choose between American or European region cias
@@ -11,7 +11,7 @@ This is a program that lets you install DSi System app CIAs to use them on a 3DS
 
 **IMPORTANT:** The two cias of DSi System Settings perfectly works with european 3ds. If you have region-changed your console or you have an american 3ds, it may not work, even though it should be region-free. You can always delete the cias you've installed and the TWL files you've put into the shared1 folder if they won't work.
 
-### 🌍 Supported Languages
+### Supported Languages
 The tool executable (.exe) is available in multiple languages:
 * English
 * English (US)
@@ -24,13 +24,13 @@ The tool executable (.exe) is available in multiple languages:
 * Russian
 * Japanese
 
-### 📦 Package Contents
+### Package Contents
 * Main program (.exe and .py versions)
 * A folder containing the necessary DSi System Settings files (region free)
 
 ---
 
-## 🛠️ Installation & Requirements
+## Installation & Requirements
 
 > [!IMPORTANT]
 > **Windows x64 Users (Windows 10/11):** You can directly run the GUI `.exe` file included in the zip.
@@ -54,7 +54,7 @@ The tool executable (.exe) is available in multiple languages:
 
 ---
 
-### 🍎 macOS (Mac)
+### macOS (Mac)
 
 1. Open the **Terminal** (press `Cmd + Space`, type `Terminal`, and press `Enter`).
 2. Install the required library by running:
@@ -69,7 +69,7 @@ The tool executable (.exe) is available in multiple languages:
 
 ---
 
-### 🐧 Linux (Ubuntu, Debian, Mint, etc.)
+### Linux (Ubuntu, Debian, Mint, etc.)
 
 Linux systems usually have Python pre-installed, but they often lack the package manager (`pip`) and graphical user interface support (`tkinter`) by default.
 
