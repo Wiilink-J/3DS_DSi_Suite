@@ -5,10 +5,11 @@ Read all the description, especially the end.
 ### 🔄 UPDATE 26/08/2026:
 
 - Added Flipnote Studio between the cias
-- Now you can choose between American or European region
-- Two separated files has been created. The only thing that is different is that now the files for TWL were taken by two different DSi nands (one from an american one and the other from an european one). However, the DSi System Settings shall be Region-free (version 1.4.2 ALL)
+- Now you can choose between American or European region cias
 
 This is a program that lets you install DSi System app CIAs to use them on a 3DS, including the DSi System Settings. 
+
+**IMPORTANT:** The two cias of DSi System Settings perfectly works with european 3ds.If you have region-changed your console or you have an american 3ds, it may not work, even though it should be region-free. You can always delete the cias you've installed and the TWL files you've put into the shared1 folder if they won't work.
 
 ### 🌍 Supported Languages
 The tool executable (.exe) is available in multiple languages:
