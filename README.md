@@ -9,7 +9,7 @@ Read all the description, especially the end.
 
 This is a program that lets you install DSi System app CIAs to use them on a 3DS, including the DSi System Settings. 
 
-**IMPORTANT:** The two cias of DSi System Settings perfectly works with european 3ds.If you have region-changed your console or you have an american 3ds, it may not work, even though it should be region-free. You can always delete the cias you've installed and the TWL files you've put into the shared1 folder if they won't work.
+**IMPORTANT:** The two cias of DSi System Settings perfectly works with european 3ds. If you have region-changed your console or you have an american 3ds, it may not work, even though it should be region-free. You can always delete the cias you've installed and the TWL files you've put into the shared1 folder if they won't work.
 
 ### 🌍 Supported Languages
 The tool executable (.exe) is available in multiple languages:
