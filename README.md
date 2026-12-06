@@ -1,212 +1,425 @@
 # 3DS DSi Suite
 
+
+
 **3DS DSi Suite** is the direct successor to **dsi2cia** (DSi2CIA Downloader). While `dsi2cia` mainly focused on CIA downloads and QR codes—often pulling CIAs from third-party websites—**3DS DSi Suite** expands the workflow into a multi-language graphical tool supporting both **CIA** installations and an alternative **NDS + Forwarder** setup for Nintendo 3DS. Here, CIA and NDS files are hosted on dedicated GitHub repositories so sources stay transparent and under your control.
+
+
 
 ![3DS DSi Suite Logo](assets/3DS_DSi_Suite.jpg)
 
+
+
 > **Important — Python Required (`.py` script):** Because **3DS DSi Suite** is distributed as a Python script (`3dsdsisuite.py`), you need **Python 3** installed on your computer to run it. On startup, the script automatically checks for and installs the required `pip` packages (`qrcode[pil]`, `Pillow`, and `requests`) if anything is missing.
+
+
 
 > **What this tool actually is:** **3DS DSi Suite** is a downloader and setup helper—it does **not** build, dump, or create `.cia` or `.nds` files from scratch. It works on both **Old 3DS** (including 2DS) and **New 3DS** (including New 2DS) models, and all CIA and NDS files have been tested on **real hardware** (an actual Nintendo 3DS console).
 
+
+
 ---
+
+
 
 ## Requirements & Running the Script
 
+
+
 - **Python 3** installed on your system
+
 - **Tkinter** support for the graphical window (usually included out of the box on Windows and macOS; on some minimal Linux setups you may need a package like `python3-tk`)
+
 - **Internet connection** to download CIA/NDS files, forwarder assets, or missing `pip` packages
+
 - **Automatic `pip` dependencies:** `qrcode[pil]`, `Pillow`, and `requests` are checked and installed automatically when needed
+
+
 
 ### How to Install Python
 
+
+
 #### Windows
+
 - **Official downloads page:** [Python Releases for Windows](https://www.python.org/downloads/windows/) (or [Python Downloads](https://www.python.org/downloads/))
+
 - Run the installer and **make sure you check "Add Python to PATH"** *before* clicking **Install Now** (this avoids `python` not being recognized in Command Prompt or PowerShell).
 
+
+
 #### macOS
+
 - **Official downloads page:** [Python Releases for macOS](https://www.python.org/downloads/macos/) — download the `.pkg` universal installer (works on both Apple Silicon and Intel Macs) and follow the installation prompts.
+
 - **Terminal alternative (Homebrew):** If you use Homebrew, open **Terminal** and run:
+
   ```bash
+
   brew install python
+
   ```
 
+
+
 #### Linux
+
 On Linux there is no single universal installer file because every distribution uses its own package manager (and Python 3 is often already pre-installed):
+
 - **Source code (all distros):** If you want to build it manually, packages are available on [Python Source Releases](https://www.python.org/downloads/source/).
+
 - **Recommended install via Terminal:**
+
   - **Ubuntu / Debian:** `sudo apt update && sudo apt install python3` (plus `sudo apt install python3-tk` if `tkinter` is not installed)
+
   - **Fedora:** `sudo dnf install python3`
+
   - **Arch Linux:** `sudo pacman -S python`
 
+
+
 ### How to Run the Script
+
 1. Download or clone `3dsdsisuite.py` from this repository.
+
 2. Double-click `3dsdsisuite.py` to launch it directly (or open a terminal/command prompt in the script's folder and run it manually).
+
 3. If launching from terminal:
+
    ```bash
+
    python 3dsdsisuite.py
+
    ```
+
    *(Depending on your system or PATH setup, you may need `py 3dsdsisuite.py` on Windows or `python3 3dsdsisuite.py` on macOS/Linux.)*
 
+
+
 ---
+
+
 
 ## Installation Methods
 
+
+
 Once you choose your **GUI language** and **region** (**Europe**, **USA**, **Japan**, or **Australia**), **3DS DSi Suite** gives you three installation options (with quick ways to change region or switch methods):
 
+
+
 1. **CIA via QR Code (FBI / 3DS DL):**
+
   - Generates a scannable QR code for each title in the selected region and lets you save the QR codes as `.png` files
+
   - Made for installing directly on your 3DS using **FBI** (*Remote Install -> QR Code*) or **3DS DL**
+
 2. **CIA via Computer / SD Card:**
+
   - Offers **Quick Setup** (all titles in the selected region) and **Custom Setup** (pick only the titles you want)
+
   - Looks for a `cia` or `CIA` folder on a detected SD card/removable drive, or defaults to a local `cia` folder on your computer, letting you pick any folder you prefer
+
 3. **NDS + Forwarder via Computer / SD Card (Alternative Method):**
+
   - Offers **Quick Setup** and **Custom Setup** for `.nds` files
+
   - Looks for an SD card root or defaults to a local `nds-output` folder on your computer, with custom folder selection available
+
   - Saves `.nds` files inside `<destination>/roms/nds/` and walks you through SD card placement
 
+
+
 ---
+
+
 
 ## Sources for CIA and NDS Files
 
+
+
 Unlike `dsi2cia`—which pulled CIAs from third-party websites—all files here come directly from dedicated GitHub releases so sources stay clear and verifiable:
 
+
+
 - **CIA files:** hosted on [`Wiilink-J/3DS_DSi_Suite-CIAs`](https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/releases/tag/3DS_DSi_Suite-CIAs)
+
 - **NDS files:** hosted on [`Wiilink-J/3DS_DSi_Suite-NDS`](https://github.com/Wiilink-J/3DS_DSi_Suite-NDS/releases/tag/3DS_DSi_Suite-NDS)
+
+
 
 Every CIA and NDS file in the suite has been tested on **real hardware** (Nintendo 3DS) and is meant for both **Old 3DS** and **New 3DS** consoles.
 
+
+
 ---
+
+
 
 ## Regional Availability & Specifics
 
+
+
 The suite covers six titles across **Europe (`EU`)**, **USA (`US`)**, **Japan (`JP`)**, and **Australia (`AU`)**:
+
 - *DS Download Play*
+
 - *Flipnote Studio*
+
 - *Nintendo DSi Browser*
+
 - *Nintendo DSi Camera*
+
 - *Nintendo DSi Sound*
+
 - *PictoChat*
 
+
+
 ### CIA Specifics by Region
+
 Some regional CIA entries use alternative builds (marked as `(USA only)` in the interface where applicable) for compatibility:
+
 - **Europe (`EU`):** Uses `WLD` for *DS Download Play* and *PictoChat*, `EUR` for *Flipnote Studio*, *Nintendo DSi Browser*, and *Nintendo DSi Camera*, and `USA` (`Nintendo_DSi_Sound_USA.cia`) for *Nintendo DSi Sound*
+
 - **USA (`US`):** Uses `WLD` for *DS Download Play* and *PictoChat*, and `USA` builds for *Flipnote Studio*, *Nintendo DSi Browser*, *Nintendo DSi Camera*, and *Nintendo DSi Sound*
+
 - **Japan (`JP`):** Uses `WLD` for *DS Download Play* and *PictoChat*, `JPN` for *Flipnote Studio* and *Nintendo DSi Browser*, and `USA` builds for *Nintendo DSi Camera* and *Nintendo DSi Sound*
+
 - **Australia (`AU`):** Uses `WLD` for *DS Download Play* and *PictoChat*, `AUS` for *Flipnote Studio*, *Nintendo DSi Browser*, and *Nintendo DSi Camera*, and `USA` (`Nintendo_DSi_Sound_USA.cia`) for *Nintendo DSi Sound*
 
+
+
 ### NDS Specifics by Region
+
 All four regions have dedicated `.nds` entries in the catalog:
+
 - **Europe (`EU`):** `WLD` (*DS Download Play*, *PictoChat*) and `EUR` (*Flipnote Studio*, *Nintendo DSi Browser*, *Nintendo DSi Camera*, *Nintendo DSi Sound*)
+
 - **USA (`US`):** `WLD` (*DS Download Play*, *PictoChat*) and `USA` (*Flipnote Studio*, *Nintendo DSi Browser*, *Nintendo DSi Camera*, *Nintendo DSi Sound*)
+
 - **Japan (`JP`):** `WLD` (*DS Download Play*, *PictoChat*), `Flipnote_Studio_Ugoku_Memochou_JPN.nds`, `Nintendo_DSi_Browser_JPN.nds`, `Nintendo_DSi_Kamera_JPN.nds`, and `Nintendo_DSi_Saundo_JPN.nds`
+
 - **Australia (`AU`):** `WLD` (*DS Download Play*, *PictoChat*) and `AUS` (*Flipnote Studio*, *Nintendo DSi Browser*, *Nintendo DSi Camera*, *Nintendo DSi Sound*)
 
+
+
 ---
+
+
 
 ## Alternative Method: `ndsForwarder` & `TWiLight Menu++`
 
+
+
 Before downloading `.nds` files in **Method 3**, the program asks how you want to set up **ndsForwarder** and **TWiLight Menu++**:
 
+
+
 - **Recommended — Install via Universal-Updater on your 3DS:** Download only the `.nds` files you selected here, then install **ndsForwarder** and **TWiLight Menu++** right on your console through **Universal-Updater**
+
 - **Direct download with NDS files:** Also downloads:
+
   - **`ndsForwarder.3dsx`** (from `MechanicalDragon0687/ndsForwarder`, release `1.4.6`), saved to `<destination>/3ds/ndsForwarder.3dsx`
+
   - **`TWiLightMenu-3DS.7z`** (from `DS-Homebrew/TWiLightMenu`, release `v27.25.1`), saved to `<destination>/TWiLightMenu-3DS.7z` — **remember to extract the archive manually at the end** to the root of your SD card
 
+
+
 ### SD Card Placement Summary
+
 1. Put your `.nds` files in `sd:/roms/nds` (or inside your chosen destination folder)
+
 2. Put `ndsForwarder.3dsx` in `sd:/3ds/ndsForwarder.3dsx` and launch it from the **Homebrew Launcher**
+
 3. If you downloaded **TWiLight Menu++** directly, extract the archive at the end to the root of your SD card (or install it via **Universal-Updater**)
 
+
+
 ---
+
+
 
 ## Additional Notes & Troubleshooting
 
+
+
+- **Out-of-Region Apps Crashing:** If launching an app or title from a different region than your console causes a crash, open **TWiLight Menu++**, open the **Per-game settings** for that title, and set **Region** to match the app's region.
+
 - **Downloader Only:** The script only downloads existing files and prepares folders/QR codes—it does not create, compile, or modify `.cia` or `.nds` files from scratch
+
 - **3DS DSiWare Limit:** HOME Menu forwarders count toward the Nintendo 3DS limit of **40 DSiWare titles** and rely on **nds-bootstrap** (included with TWiLight Menu++)
+
 - **`python` Not Found on Windows:** Re-run the Python installer, check **"Add Python to PATH"** before clicking **Install Now**, or try running `py 3dsdsisuite.py` / `python3 3dsdsisuite.py`
+
 - **Network / Download Errors:** Check your internet connection and make sure GitHub isn't blocked by a firewall, VPN, or proxy
+
 - **Credits & License:** Built around community projects and releases including `ndsForwarder`, `TWiLight Menu++`, `Universal-Updater`, and `FBI`. Add your chosen license (such as MIT or GPL) here before publishing.
+
 - **AI Assistance Note:** Parts of the documentation, release notes, and development workflow were written and organized with assistance from Gemini.
 
+
+
 ---
+
+
 
 ## Supported GUI Languages
 
+
+
 The graphical interface can be chosen at startup in several languages:
+
 - English (`en`, `en_US`, `en_AU`)
+
 - Italian (`it`)
+
 - French (`fr`)
+
 - Spanish (`es`)
+
 - German (`de`)
+
 - Portuguese (`pt`, `pt_BR`)
+
 - Dutch (`nl`)
+
 - Japanese (`ja`)
+
 - Russian (`ru`)
 
+
+
 ---
+
+
 
 ## Repository Structure
 
+
+
 - `3dsdsisuite.py` — Main Python GUI script handling language/region selection, QR code generation, CIA downloads/SD detection, and NDS + Forwarder downloads/setup
+
 - `README.md` — Project documentation
 
+
+
 ---
+
+
 
 ## Quick Summary of Output Paths & Defaults
 
+
+
 - **CIA download path:** Defaults to `<current_working_directory>/cia`, or automatically uses a detected `cia` / `CIA` folder on a removable drive/SD card when present
+
 - **NDS download path:** Defaults to `<current_working_directory>/nds-output`, or automatically uses a detected removable drive/SD card root when present, placing `.nds` files inside `<destination>/roms/nds/`
+
 - **Forwarder & TWiLight Menu++ paths (when direct download is chosen):**
+
   - `ndsForwarder.3dsx` -> `<destination>/3ds/ndsForwarder.3dsx`
+
   - `TWiLightMenu-3DS.7z` -> `<destination>/TWiLightMenu-3DS.7z`
 
+
+
 ---
+
+
 
 ## Disclaimer
 
+
+
 This project is an unofficial utility for homebrew and preservation workflows on modified Nintendo 3DS consoles (**Old 3DS** and **New 3DS**). It acts strictly as a downloader and setup helper and does not create `.cia` or `.nds` files from scratch. Make sure you use legally obtained files/dumps and follow applicable laws and platform guidelines.
 
+
+
 ---
+
+
 
 ## Contributing & Changelog
 
+
+
 - Contributions, bug reports, and region/title improvements are welcome through issues and pull requests on this repository
+
 - **From `dsi2cia` to `3DS DSi Suite`:** Moved away from third-party CIA web sources to dedicated GitHub release repositories (`Wiilink-J/3DS_DSi_Suite-CIAs` and `Wiilink-J/3DS_DSi_Suite-NDS`), added a multi-language graphical interface with a unified region selector, QR code generation with `.png` export, CIA and NDS + Forwarder workflows, SD card detection, and `ndsForwarder` / `TWiLight Menu++` setup options, verified on real 3DS hardware for both Old and New 3DS
 
+
+
 ---
+
+
 
 ## Pre-Release Checklist for Publishing
 
+
+
 - Keep `3dsdsisuite.py` and `README.md` in the root of your repository
+
 - Double-check that all release URLs for CIAs, NDS files, `ndsForwarder.3dsx`, and `TWiLightMenu-3DS.7z` in `3dsdsisuite.py` match your release tags and filenames
+
 - Test running `3dsdsisuite.py` in a clean environment to verify automatic dependency installation works smoothly
+
 - Keep the repository clean and focused on the Python script (`3dsdsisuite.py`) and documentation
 
+
+
 ---
+
+
 
 ## Final Summary: Why `.py` Only Works Well Here
 
+
+
 - **Zero build maintenance:** Updating text, URLs, or region mappings only takes editing `3dsdsisuite.py` and pushing to GitHub
+
 - **Self-contained runtime check:** Missing `pip` packages (`qrcode[pil]`, `Pillow`, `requests`) are handled automatically when the script runs under Python 3
+
 - **Full transparency:** Anyone can read the exact source code, URLs, and paths before running it on their computer or 3DS SD card
 
+
+
 ---
+
+
 
 ## Quick Reference Card
 
+
+
 | Feature / Aspect | Details in **3DS DSi Suite** |
+
 | :--- | :--- |
+
 | **Predecessor** | `dsi2cia` (DSi2CIA Downloader — used third-party CIA sites) |
+
 | **Main Script** | `3dsdsisuite.py` (requires **Python 3** + `tkinter`) |
+
 | **Role** | Downloader & setup helper (does not create CIA/NDS from scratch) |
+
 | **Console Support** | **Old 3DS** & **New 3DS** (tested on **real hardware**) |
+
 | **Auto-Installed Packages** | `qrcode[pil]`, `Pillow`, `requests` |
+
 | **Supported Regions** | Europe (`EU`), USA (`US`), Japan (`JP`), Australia (`AU`) |
+
 | **CIA Release Repo** | `Wiilink-J/3DS_DSi_Suite-CIAs` |
+
 | **NDS Release Repo** | `Wiilink-J/3DS_DSi_Suite-NDS` |
+
+
 
 ---
 
+
+
 Hope you enjoy the project — enjoy the build, and keep room for real life beyond the screen.
+
+
 
 *We love because he first loved us.*
