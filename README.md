@@ -123,7 +123,8 @@ Before downloading `.nds` files in **Method 3**, the program asks how you want t
 - **3DS DSiWare Limit:** HOME Menu forwarders count toward the Nintendo 3DS limit of **40 DSiWare titles** and rely on **nds-bootstrap** (included with TWiLight Menu++)
 - **`python` Not Found on Windows:** Re-run the Python installer, check **"Add Python to PATH"** before clicking **Install Now**, or try running `py 3dsdsisuite.py` / `python3 3dsdsisuite.py`
 - **Network / Download Errors:** Check your internet connection and make sure GitHub isn't blocked by a firewall, VPN, or proxy
-- **Credits & License:** Built around community projects and releases including `ndsForwarder`, `TWiLight Menu++`, `Universal-Updater`, and `FBI`. Add your chosen license (such as MIT or GPL) here before publishing
+- **Credits & License:** Built around community projects and releases including `ndsForwarder`, `TWiLight Menu++`, `Universal-Updater`, and `FBI`. Add your chosen license (such as MIT or GPL) here before publishing.
+- **AI Assistance Note:** Parts of the documentation, release notes, and development workflow were written and organized with assistance from Gemini.
 
 ---
 
@@ -184,7 +185,7 @@ This project is an unofficial utility for homebrew and preservation workflows on
 ## Final Summary: Why `.py` Only Works Well Here
 
 - **Zero build maintenance:** Updating text, URLs, or region mappings only takes editing `3dsdsisuite.py` and pushing to GitHub
-- **Self-contained runtime check:** Missing `pip` packages (`qrcode[pil]`, `Pillow`, `requests`) are handled automatically when running under Python 3
+- **Self-contained runtime check:** Missing `pip` packages (`qrcode[pil]`, `Pillow`, `requests`) are handled automatically when the script runs under Python 3
 - **Full transparency:** Anyone can read the exact source code, URLs, and paths before running it on their computer or 3DS SD card
 
 ---
