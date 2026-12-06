@@ -36,9 +36,9 @@
 
 1. Download or clone `3dsdsisuite.py` from this repository.
 
-2. Open a terminal or command prompt in the folder containing the script.
+2. Double-click on the .py file and it will launch
 
-3. Run:
+3. alternatively, open a terminal or command prompt in the folder containing the script and run:
 
    ```bash
 
