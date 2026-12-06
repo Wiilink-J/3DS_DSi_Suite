@@ -62,19 +62,19 @@ After selecting your **GUI language** and **region** (**Europe**, **USA**, **Jap
 
 
 
-1. **1. CIA via QR Code (FBI / 3DS DL):**
+1. **CIA via QR Code (FBI / 3DS DL):**
 
   - Generates a scannable QR code for each title in the selected region and lets you save QR images as `.png`
 
   - Designed for direct installation on the 3DS using **FBI** (*Remote Install -> QR Code*) or **3DS DL**
 
-2. **2. CIA via Computer / SD Card:**
+2. **CIA via Computer / SD Card:**
 
   - Supports **Quick Setup** (all titles in the region) and **Custom Setup** (select individual titles)
 
   - Attempts to detect an SD card (`cia` / `CIA` folder) or defaults to a local `cia` folder on your PC, allowing you to choose any destination folder
 
-3. **3. NDS + Forwarder via Computer / SD Card (Alternative Method):**
+3. **NDS + Forwarder via Computer / SD Card (Alternative Method):**
 
   - Supports **Quick Setup** and **Custom Setup** for `.nds` files
 
