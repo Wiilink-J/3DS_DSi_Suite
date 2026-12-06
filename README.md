@@ -1,5 +1,5 @@
 # 3DS DSi Suite
-
+![3DS DSi Suite Logo](assets/logo_3DS_DSi_Suite_2.png)
 **3DS DSi Suite** is the direct successor to **dsi2cia** (DSi2CIA Downloader). While `dsi2cia` mainly focused on CIA downloads and QR codes—often pulling CIAs from third-party websites—**3DS DSi Suite** expands the workflow into a multi-language graphical tool supporting both **CIA** installations and an alternative **NDS + Forwarder** setup for Nintendo 3DS. Here, CIA and NDS files are hosted on dedicated GitHub repositories so sources stay transparent and under your control.
 
 > **Important — Python Required (`.py` script):** Because **3DS DSi Suite** is distributed as a Python script (`3dsdsisuite.py`), you need **Python 3** installed on your computer to run it. On startup, the script automatically checks for and installs the required `pip` packages (`qrcode[pil]`, `Pillow`, and `requests`) if anything is missing.
