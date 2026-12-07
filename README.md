@@ -53,9 +53,9 @@ On Linux there is no single universal installer file because every distribution 
 
 Once you choose your **GUI language** and **region** (**Europe**, **USA**, **Japan**, or **Australia**), **3DS DSi Suite** gives you three installation options (with quick ways to change region or switch methods):
 
-1. **CIA via QR Code (FBI / 3DS DL):**
+1. **CIA via QR Code (FBI / 3DS DL / NSA):**
   - Generates a scannable QR code for each title in the selected region and lets you save the QR codes as `.png` files
-  - Made for installing directly on your 3DS using **FBI** (*Remote Install -> QR Code*) or **3DS DL**
+  - Made for installing directly on your 3DS using **FBI** (*Remote Install -> QR Code*), **3DS DL**, or **[NSA](https://github.com/tinaut1986/NSA/releases/latest)**
 2. **CIA via Computer / SD Card:**
   - Offers **Quick Setup** (all titles in the selected region) and **Custom Setup** (pick only the titles you want)
   - Looks for a `cia` or `CIA` folder on a detected SD card/removable drive, or defaults to a local `cia` folder on your computer, letting you pick any folder you prefer
@@ -121,13 +121,13 @@ Before downloading `.nds` files in **Method 3**, the program asks how you want t
 
 ## Additional Notes & Troubleshooting
 
-- **Fast Wireless Transfer Without Moving the SD Card:** To avoid repeatedly removing and reinserting your SD card, you can download [FileZilla](https://filezilla-project.org/) on your computer and install [SpeedyFTP](https://github.com/Octoblimp/SpeedyFTP/releases/tag/v1.0.5) on your 3DS for fast transfers over FTP.
+- **Fast Wireless Transfer & All-in-One Option ([NSA](https://github.com/tinaut1986/NSA/releases/latest)):** If you want the most convenient all-in-one homebrew tool on the console, **[NSA](https://github.com/tinaut1986/NSA/releases/latest)** combines QR code installation, built-in FTP transfer, and a forwarder creator in a single place so you don't have to juggle separate tools for every step. You can also use [FileZilla](https://filezilla-project.org/) on your computer together with [SpeedyFTP](https://github.com/Octoblimp/SpeedyFTP/releases/tag/v1.0.5) (or NSA's built-in FTP) on your 3DS for fast transfers without removing the SD card, and use `ndsForwarder` or NSA's forwarder creator for `.nds` titles.
 - **Out-of-Region Apps Crashing:** If launching an app or title from a different region than your console causes a crash, open **TWiLight Menu++**, open the **Per-game settings** for that title, and set **Region** to match the app's region.
 - **Downloader Only:** The script only downloads existing files and prepares folders/QR codes—it does not create, compile, or modify `.cia` or `.nds` files from scratch
 - **3DS DSiWare Limit:** HOME Menu forwarders count toward the Nintendo 3DS limit of **40 DSiWare titles** and rely on **nds-bootstrap** (included with TWiLight Menu++)
 - **`python` Not Found on Windows:** Re-run the Python installer, check **"Add Python to PATH"** before clicking **Install Now**, or try running `py 3dsdsisuite.py` / `python3 3dsdsisuite.py`
 - **Network / Download Errors:** Check your internet connection and make sure GitHub isn't blocked by a firewall, VPN, or proxy
-- **Credits & License:** Built around community projects and releases including `ndsForwarder`, `TWiLight Menu++`, `Universal-Updater`, and `FBI`. Add your chosen license (such as MIT or GPL) here before publishing.
+- **Credits & License:** Built around community projects and releases including `ndsForwarder`, `TWiLight Menu++`, `Universal-Updater`, `FBI`, and `NSA`. Add your chosen license (such as MIT or GPL) here before publishing.
 - **AI Assistance Note:** Parts of the documentation, release notes, and development workflow were written and organized with assistance from Gemini.
 
 ---
