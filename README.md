@@ -1,6 +1,6 @@
 # 3DS DSi Suite
 
-**3DS DSi Suite** is the direct successor to **dsi2cia** (DSi2CIA Downloader). While `dsi2cia` mainly focused on CIA downloads and QR codes—often pulling CIAs from third-party websites—**3DS DSi Suite** expands the workflow into a multi-language graphical tool supporting both **CIA** installations and an alternative **NDS + Forwarder** setup for Nintendo 3DS. Here, CIA and NDS files are hosted on dedicated GitHub repositories so sources stay transparent and under your control.
+**3DS DSi Suite** is the direct successor to **dsi2cia** (DSi2CIA Downloader). While `dsi2cia` mainly focused on CIA downloads—often pulling CIAs from third-party websites—**3DS DSi Suite** expands the workflow into a multi-language graphical tool supporting both **CIA** installations, even with **QR codes**, and an alternative **NDS + Forwarder** setup for Nintendo 3DS. Here, CIA and NDS files are hosted on dedicated GitHub repositories so sources stay transparent and under your control.
 
 ![3DS DSi Suite Logo](assets/3DS_DSi_Suite.jpg)
 
