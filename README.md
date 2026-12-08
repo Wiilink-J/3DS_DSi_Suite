@@ -6,7 +6,7 @@
 
 
 Along with the main Python GUI script (`3dsdsisuite.py`), the project also provides HTML versions:
-- **`3DS_DSi_Suite.html`** is the web version of the program tailored for phones, while also working on computers (including guidance for using **File Manager +** on a phone to transfer `.nds` and `.cia` files alongside computer/FTP transfer options where applicable).
+- **`3DS_DSi_Suite.html`** is the web version of the program tailored for phones (also assessible through the link: https://cyan-modestine-5.tiiny.site), while also working on computers (including guidance for using **File Manager +** on a phone to transfer `.nds` and `.cia` files alongside computer/FTP transfer options where applicable).
 - **`3DS_DSi_Suite_3DS_version.html`** is the Nintendo 3DS version designed for the 3DS browser. On your 3DS browser, open this link: https://turquoise-caroline-58.tiiny.site. This edition focuses on downloading `.cia` files to `sd:/cia` and `.nds` files to `sd:/roms/nds`, while always recommending installing the `NSA` CIA (`NSA-v1.1.6.cia`) in the `/cia` folder.
 
 > **Important — Python Required (`.py` script):** Because **3DS DSi Suite** is distributed as a Python script (`3dsdsisuite.py`), you need **Python 3** installed on your computer to run it. On startup, the script automatically checks for and installs the required `pip` packages (`qrcode[pil]`, `Pillow`, and `requests`) if anything is missing. If you prefer a browser interface without installing Python, you can use **`3DS_DSi_Suite.html`** on a phone or computer, or open **`3DS_DSi_Suite_3DS_version.html`** (https://turquoise-caroline-58.tiiny.site) directly in the Nintendo 3DS browser.
