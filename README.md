@@ -4,7 +4,7 @@
 
 Along with the main Python GUI script (`3dsdsisuite.py`), the project also provides HTML versions:
 - **`3DS_DSi_Suite.html`** is the web version of the program tailored for phones, while also working on computers (including guidance for using **File Manager +** on a phone to transfer `.nds` and `.cia` files alongside computer/FTP transfer options where applicable).
-- **`3DS_DSi_Suite_3DS_version.html`** is the Nintendo 3DS version designed to be installed/placed and used together with **NetSurf 3DS** ([`coderman64/netsurf-3ds`](https://github.com/coderman64/netsurf-3ds)), focusing on downloading `.cia` files to `sd:/cia` and `.nds` files to `sd:/roms/nds`, while always recommending installing the `NSA` CIA (`NSA-v1.1.6.cia`) in the `/cia` folder.
+- **`3DS_DSi_Suite_3DS_version.html`** is the Nintendo 3DS version designed for the 3DS. on your 3DS browser, out this link: https://turquoise-caroline-58.tiiny.site. This one focuses on downloading `.cia` files to `sd:/cia` and `.nds` files to `sd:/roms/nds`, while always recommending installing the `NSA` CIA (`NSA-v1.1.6.cia`) in the `/cia` folder.
 
 ![3DS DSi Suite Logo](assets/3DS_DSi_Suite.jpg)
 
