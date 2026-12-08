@@ -4,11 +4,11 @@
 
 Along with the main Python GUI script (`3dsdsisuite.py`), the project also provides HTML versions:
 - **`3DS_DSi_Suite.html`** is the web version of the program tailored for phones, while also working on computers (including guidance for using **File Manager +** on a phone to transfer `.nds` and `.cia` files alongside computer/FTP transfer options where applicable).
-- **`3DS_DSi_Suite_3DS_version.html`** is the Nintendo 3DS version designed for the 3DS. on your 3DS browser, out this link: https://turquoise-caroline-58.tiiny.site. This one focuses on downloading `.cia` files to `sd:/cia` and `.nds` files to `sd:/roms/nds`, while always recommending installing the `NSA` CIA (`NSA-v1.1.6.cia`) in the `/cia` folder.
+- **`3DS_DSi_Suite_3DS_version.html`** is the Nintendo 3DS version designed for the 3DS browser. On your 3DS browser, open this link: https://turquoise-caroline-58.tiiny.site. This edition focuses on downloading `.cia` files to `sd:/cia` and `.nds` files to `sd:/roms/nds`, while always recommending installing the `NSA` CIA (`NSA-v1.1.6.cia`) in the `/cia` folder.
 
 ![3DS DSi Suite Logo](assets/3DS_DSi_Suite.jpg)
 
-> **Important — Python Required (`.py` script):** Because **3DS DSi Suite** is distributed as a Python script (`3dsdsisuite.py`), you need **Python 3** installed on your computer to run it. On startup, the script automatically checks for and installs the required `pip` packages (`qrcode[pil]`, `Pillow`, and `requests`) if anything is missing. If you prefer a browser interface without installing Python, you can use **`3DS_DSi_Suite.html`** on a phone or computer, or **`3DS_DSi_Suite_3DS_version.html`** on a 3DS together with [NetSurf 3DS](https://github.com/coderman64/netsurf-3ds).
+> **Important — Python Required (`.py` script):** Because **3DS DSi Suite** is distributed as a Python script (`3dsdsisuite.py`), you need **Python 3** installed on your computer to run it. On startup, the script automatically checks for and installs the required `pip` packages (`qrcode[pil]`, `Pillow`, and `requests`) if anything is missing. If you prefer a browser interface without installing Python, you can use **`3DS_DSi_Suite.html`** on a phone or computer, or open **`3DS_DSi_Suite_3DS_version.html`** (https://turquoise-caroline-58.tiiny.site) directly in the Nintendo 3DS browser.
 
 > **What this tool actually is:** **3DS DSi Suite** is a downloader and setup helper—it does **not** build, dump, or create `.cia` or `.nds` files from scratch. It works on both **Old 3DS** (including 2DS) and **New 3DS** (including New 2DS) models, and all CIA and NDS files have been tested on **real hardware** (an actual Nintendo 3DS console).
 
@@ -18,7 +18,7 @@ Along with the main Python GUI script (`3dsdsisuite.py`), the project also provi
 
 - **Cleaner Graphical Interface & Visual Assets:** Upgraded UI layout with a dedicated branding panel, DSi app icons (`assets/dsi_apps/`), QR UI graphics (`assets/qr_ui/`), tool logos (`assets/brandings/`), and country/region flag icons (`assets/flags/`, including `europe-flag-icon.png` for Europe and `germany-flag-icon.png` for German).
 - **Streamlined NSA & TWiLight Menu++ Flow:** Guides you through optional QR setup for **3DS DL** and **NSA** (or **NSA** alone for NDS) before downloading CIA or NDS files, and gives clear wireless FTP + forwarder instructions.
-- **Web & 3DS HTML Editions:** Added **`3DS_DSi_Suite.html`** (web version suited for phones and also usable on computers, with **File Manager +** instructions for phone transfers) and **`3DS_DSi_Suite_3DS_version.html`** (the 3DS version to install/use with [NetSurf 3DS](https://github.com/coderman64/netsurf-3ds), saving `.cia` files to `/cia`, `.nds` files to `sd:/roms/nds`, and recommending `NSA-v1.1.6.cia` in `/cia`).
+- **Web & 3DS HTML Editions:** Added **`3DS_DSi_Suite.html`** (web version suited for phones and also usable on computers, with **File Manager +** instructions for phone transfers) and **`3DS_DSi_Suite_3DS_version.html`** (the 3DS version accessible via https://turquoise-caroline-58.tiiny.site in the 3DS browser, saving `.cia` files to `/cia`, `.nds` files to `sd:/roms/nds`, and recommending `NSA-v1.1.6.cia` in `/cia`).
 
 ---
 
@@ -140,7 +140,7 @@ Before downloading `.nds` files in **Method 3**, the program shows the QR code f
 - **3DS DSiWare Limit:** HOME Menu forwarders count toward the Nintendo 3DS limit of **40 DSiWare titles** and rely on **nds-bootstrap** (included with TWiLight Menu++)
 - **`python` Not Found on Windows:** Re-run the Python installer, check **"Add Python to PATH"** before clicking **Install Now**, or try running `py 3dsdsisuite.py` / `python3 3dsdsisuite.py`
 - **Network / Download Errors:** Check your internet connection and make sure GitHub isn't blocked by a firewall, VPN, or proxy
-- **Credits & License:** Built around community projects and releases including `NSA`, `TWiLight Menu++`, `Universal-Updater`, `FBI`, `3dsDL`, and **NetSurf 3DS** ([`coderman64/netsurf-3ds`](https://github.com/coderman64/netsurf-3ds)). Add your chosen license (such as MIT or GPL) here before publishing.
+- **Credits & License:** Built around community projects and releases including `NSA`, `TWiLight Menu++`, `Universal-Updater`, `FBI`, and `3dsDL`. Add your chosen license (such as MIT or GPL) here before publishing.
 - **AI Assistance Note:** Parts of the documentation, UI polish, and development workflow were written and organized with assistance from Gemini.
 
 ---
@@ -164,7 +164,7 @@ The graphical interface can be chosen at startup in several languages:
 
 - `3dsdsisuite.py` — Main Python GUI script handling language/region selection, QR code generation, CIA downloads/SD detection, and NDS + Forwarder downloads/setup
 - `3DS_DSi_Suite.html` — Web version tailored for phones and also working on computers (with **File Manager +** guidance for transferring `.nds` and `.cia` files from a phone)
-- `3DS_DSi_Suite_3DS_version.html` — Nintendo 3DS version to install/use together with **NetSurf 3DS** ([`coderman64/netsurf-3ds`](https://github.com/coderman64/netsurf-3ds)), focusing on local CIA (`sd:/cia`) and NDS (`sd:/roms/nds`) workflows with `NSA-v1.1.6.cia` recommended in `sd:/cia`
+- `3DS_DSi_Suite_3DS_version.html` — Nintendo 3DS version designed for the 3DS browser (accessible via https://turquoise-caroline-58.tiiny.site), focusing on local CIA (`sd:/cia`) and NDS (`sd:/roms/nds`) workflows with `NSA-v1.1.6.cia` recommended in `sd:/cia`
 - `assets/` — UI graphics organized into `brandings/`, `dsi_apps/`, `flags/`, and `qr_ui/`
 - `README.md` — Project documentation
 
@@ -190,7 +190,7 @@ This project is an unofficial utility for homebrew and preservation workflows on
 
 - Contributions, bug reports, and region/title improvements are welcome through issues and pull requests on this repository
 - **From `dsi2cia` to `3DS DSi Suite`:** Moved away from third-party CIA web sources to dedicated GitHub release repositories (`Wiilink-J/3DS_DSi_Suite-CIAs` and `Wiilink-J/3DS_DSi_Suite-NDS`), added a cleaner multi-language graphical interface with flags, app icons, and branding assets, QR code generation with `.png` export, CIA and NDS + Forwarder workflows, SD card detection, and `NSA` / `TWiLight Menu++` setup options, verified on real 3DS hardware for both Old and New 3DS
-- **HTML Editions (`3DS_DSi_Suite.html` & `3DS_DSi_Suite_3DS_version.html`):** Added a web version suited for phones and computers (with **File Manager +** notes for phone transfers) and a 3DS version for use with **NetSurf 3DS** ([`coderman64/netsurf-3ds`](https://github.com/coderman64/netsurf-3ds))
+- **HTML Editions (`3DS_DSi_Suite.html` & `3DS_DSi_Suite_3DS_version.html`):** Added a web version suited for phones and computers (with **File Manager +** notes for phone transfers) and a 3DS version accessible via https://turquoise-caroline-58.tiiny.site directly from the Nintendo 3DS browser
 
 ---
 
@@ -198,14 +198,14 @@ This project is an unofficial utility for homebrew and preservation workflows on
 
 - Keep `3dsdsisuite.py`, `3DS_DSi_Suite.html`, `3DS_DSi_Suite_3DS_version.html`, `assets/`, and `README.md` together in the root of your repository
 - Double-check that all release URLs for CIAs, NDS files, `NSA-v1.1.6.cia`, and `TWiLightMenu-3DS.7z` match your release tags and filenames
-- Test running `3dsdsisuite.py` in a clean environment to verify automatic dependency installation works smoothly, and check both HTML files in their target environments (phone/computer browser and 3DS with NetSurf 3DS)
+- Test running `3dsdsisuite.py` in a clean environment to verify automatic dependency installation works smoothly, and check both HTML files in their target environments (phone/computer browser and the Nintendo 3DS browser)
 
 ---
 
 ## Final Summary: Why `.py` & HTML Editions Work Well Here
 
 - **Zero build maintenance:** Updating text, URLs, or region mappings only takes editing the source files and pushing to GitHub
-- **Self-contained runtime check:** Missing `pip` packages (`qrcode[pil]`, `Pillow`, `requests`) are handled automatically when the Python script runs under Python 3, while the HTML editions provide browser access on phone/computer and on 3DS via **NetSurf 3DS**
+- **Self-contained runtime check:** Missing `pip` packages (`qrcode[pil]`, `Pillow`, `requests`) are handled automatically when the Python script runs under Python 3, while the HTML editions provide browser access on phone/computer and directly on the Nintendo 3DS browser
 - **Full transparency:** Anyone can read the exact source code, URLs, and paths before running it on their computer, phone, or 3DS SD card
 
 ---
@@ -215,7 +215,7 @@ This project is an unofficial utility for homebrew and preservation workflows on
 | Feature / Aspect | Details in **3DS DSi Suite** |
 | :--- | :--- |
 | **Predecessor** | `dsi2cia` (DSi2CIA Downloader — used third-party CIA sites) |
-| **Main Script & HTML Files** | `3dsdsisuite.py`, `3DS_DSi_Suite.html` (phone & computer), `3DS_DSi_Suite_3DS_version.html` (3DS + [NetSurf 3DS](https://github.com/coderman64/netsurf-3ds)) |
+| **Main Script & HTML Files** | `3dsdsisuite.py`, `3DS_DSi_Suite.html` (phone & computer), `3DS_DSi_Suite_3DS_version.html` (3DS browser: https://turquoise-caroline-58.tiiny.site) |
 | **Role** | Downloader & setup helper (does not create CIA/NDS from scratch) |
 | **Console Support** | **Old 3DS** & **New 3DS** (tested on **real hardware**) |
 | **Auto-Installed Packages** | `qrcode[pil]`, `Pillow`, `requests` (for `3dsdsisuite.py`) |
