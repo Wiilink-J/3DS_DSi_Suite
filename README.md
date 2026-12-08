@@ -226,4 +226,4 @@ This project is an unofficial utility for homebrew and preservation workflows on
 
 Hope you enjoy the project — enjoy the build, and keep room for real life beyond the screen.
 
-*We love because he first loved us.*
+*We love because he first loved us.* ✞
