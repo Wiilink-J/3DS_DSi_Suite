@@ -19,7 +19,7 @@ Along with the main Python GUI script (`3dsdsisuite.py`), the project also provi
 
 - **Cleaner Graphical Interface & Visual Assets:** Upgraded UI layout with a dedicated branding panel, DSi app icons (`assets/dsi_apps/`), QR UI graphics (`assets/qr_ui/`), tool logos (`assets/brandings/`), and country/region flag icons (`assets/flags/`, including `europe-flag-icon.png` for Europe and `germany-flag-icon.png` for German).
 - **Streamlined NSA & TWiLight Menu++ Flow:** Guides you through optional QR setup for **3DS DL** and **NSA** (or **NSA** alone for NDS) before downloading CIA or NDS files, and gives clear wireless FTP + forwarder instructions.
-- **Web & 3DS HTML Editions:** Added **`3DS_DSi_Suite.html`** (web version suited for phones and also usable on computers, with **File Manager +** instructions for phone transfers) and **`3DS_DSi_Suite_3DS_version.html`** (the 3DS version accessible via https://turquoise-caroline-58.tiiny.site in the 3DS browser, saving `.cia` files to `/cia`, `.nds` files to `sd:/roms/nds`, and recommending `NSA-v1.1.6.cia` in `/cia`).
+- **Web & 3DS HTML Editions:** Added **`3DS_DSi_Suite.html`** (web version avaible in https://cyan-modestine-5.tiiny.site, suited for phones and also usable on computers, with **File Manager +** instructions for phone transfers) and **`3DS_DSi_Suite_3DS_version.html`** (the 3DS version accessible via https://turquoise-caroline-58.tiiny.site in the 3DS browser, saving `.cia` files to `/cia`, `.nds` files to `sd:/roms/nds`, and recommending `NSA-v1.1.6.cia` in `/cia`).
 
 ---
 
