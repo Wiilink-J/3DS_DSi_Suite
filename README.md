@@ -1,8 +1,17 @@
-# 3DS DSi Suite
-
-**3DS DSi Suite** is the direct successor to **dsi2cia** (DSi2CIA Downloader). While `dsi2cia` mainly focused on CIA downloads—often pulling CIAs from third-party websites—**3DS DSi Suite** expands the workflow into a cleaner, multi-language graphical interface supporting both **CIA** installations, even with **QR codes**, and an alternative **NDS + NSA Forwarder** setup for Nintendo 3DS. Here, CIA and NDS files are hosted on dedicated GitHub repositories so sources stay transparent and under your control.
+<div align="center">
 
 ![3DS DSi Suite Logo](assets/3DS_DSi_Suite.jpg)
+
+# 3DS DSi Suite
+
+**Install DSiWare titles on your Nintendo 3DS via CIA QR codes, CIA downloads, or NDS + NSA Forwarder.**
+
+[![Release](https://img.shields.io/github/v/release/Wiilink-J/3DS_DSi_Suite-CIAs?label=release)](https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+</div>
+
+**3DS DSi Suite** is the direct successor to **dsi2cia** (DSi2CIA Downloader). While `dsi2cia` mainly focused on CIA downloads—often pulling CIAs from third-party websites—**3DS DSi Suite** expands the workflow into a cleaner, multi-language graphical interface supporting both **CIA** installations, even with **QR codes**, and an alternative **NDS + NSA Forwarder** setup for Nintendo 3DS. Here, CIA and NDS files are hosted on dedicated GitHub repositories so sources stay transparent and under your control.
 
 Along with the main Python GUI script (`3dsdsisuite.py`), the project also provides a Web & Mobile version:
 - **`3DS_DSi_Suite.html`** (**3DS DSi Suite v1.0.2 — Web & Mobile Version**) is the browser edition tailored for phones (also accessible through the link: https://curious-heliotrope-fd709c.netlify.app), while also working on computers (including guidance for using **File Manager +** on a phone to transfer `.nds` and `.cia` files alongside computer/FTP transfer options where applicable).
@@ -10,6 +19,42 @@ Along with the main Python GUI script (`3dsdsisuite.py`), the project also provi
 > **Important — Python Required (`.py` script):** Because **3DS DSi Suite** is distributed as a Python script (`3dsdsisuite.py`), you need **Python 3** installed on your computer to run it. On startup, the script automatically checks for and installs the required `pip` packages (`qrcode[pil]`, `Pillow`, and `requests`) if anything is missing. If you prefer a browser interface without installing Python, you can use **`3DS_DSi_Suite.html`** (https://curious-heliotrope-fd709c.netlify.app) on a phone or computer.
 
 > **What this tool actually is:** **3DS DSi Suite** is a downloader and setup helper—it does **not** build, dump, or create `.cia` or `.nds` files from scratch. It works on both **Old 3DS** (including 2DS) and **New 3DS** (including New 2DS) models, and all CIA and NDS files have been tested on **real hardware** (an actual Nintendo 3DS console).
+
+---
+
+## Interface & Workflow Gallery
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/img1.PNG" alt="Installation method selection" /><br />
+      <sub><b>1. Installation Methods</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/img2.PNG" alt="QR Code generator per title" /><br />
+      <sub><b>2. QR Code per Title</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/img3.PNG" alt="Custom title selection" /><br />
+      <sub><b>3. Custom Title Selection</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/img4.PNG" alt="Optional QR tools 3DS DL and NSA" /><br />
+      <sub><b>4. Optional QR Tools (3DS DL &amp; NSA)</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/img5.PNG" alt="NSA setup and download progress" /><br />
+      <sub><b>5. NSA &amp; Download Flow</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <sub><b>Old &amp; New 3DS</b><br />Tested on real hardware</sub>
+    </td>
+  </tr>
+</table>
+
+> *All five gallery images (`img1.PNG` – `img5.PNG`) are placed inside the `assets/` folder.*
 
 ---
 
@@ -163,7 +208,7 @@ The graphical interface can be chosen at startup in several languages:
 
 - `3dsdsisuite.py` — Main Python GUI script handling language/region selection, QR code generation, CIA downloads/SD detection, and NDS + Forwarder downloads/setup
 - `3DS_DSi_Suite.html` — Web & Mobile version (accessible at https://cyan-modestine-5.tiiny.site) and also usable on computers (with **File Manager +** FTP guidance for transferring `.nds` and `.cia` files from a phone)
-- `assets/` — UI graphics organized into `brandings/`, `dsi_apps/`, `flags/`, and `qr_ui/`
+- `assets/` — UI graphics organized into `brandings/`, `dsi_apps/`, `flags/`, `qr_ui/`, and gallery screenshots (`img1.PNG` – `img5.PNG`)
 - `README.md` — Project documentation
 
 ---
