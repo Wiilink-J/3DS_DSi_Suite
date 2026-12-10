@@ -1,0 +1,2992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3DS DSi Suite — Web Edition</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" async></script>
+  <style>
+    :root {
+      --bg-window: #F0F2F5;
+      --bg-header: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-card-alt: #F7F8FA;
+      --bg-card-hover: #F2F5FA;
+      --bg-card-active: #EAF2FD;
+      --border: #D8DCE3;
+      --border-focus: #3B82F6;
+      --accent: #2563EB;
+      --accent-light: #60A5FA;
+      --accent-soft: #E8F0FE;
+      --text-primary: #1F2937;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --btn-sec-bg: #F3F4F6;
+      --btn-sec-hover: #E5E7EB;
+      --btn-sec-press: #D1D5DB;
+      --btn-sec-border: #CBD5E1;
+      --btn-sec-fg: #1F2937;
+      --btn-pri-bg: #2563EB;
+      --btn-pri-hover: #1D4ED8;
+      --btn-pri-press: #1E40AF;
+      --btn-pri-border: #1D4ED8;
+      --btn-pri-fg: #FFFFFF;
+      --progress-track: #E5E7EB;
+      --progress-fill: #2563EB;
+      --radius: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-window);
+      color: var(--text-primary);
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 24px 36px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      animation-duration: 240ms;
+      animation-fill-mode: both;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes anim-glide {
+      from { opacity: 0.35; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes anim-drop {
+      from { opacity: 0.35; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes anim-zoom {
+      from { opacity: 0.35; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes anim-wipe {
+      from { opacity: 0.4; clip-path: inset(0 100% 0 0); }
+      to { opacity: 1; clip-path: inset(0 0 0 0); }
+    }
+
+    .fx-glide { animation-name: anim-glide; }
+    .fx-drop { animation-name: anim-drop; }
+    .fx-zoom { animation-name: anim-zoom; }
+    .fx-wipe { animation-name: anim-wipe; }
+    .fx-none { animation-name: none; }
+
+    .top-bar {
+      background: var(--bg-header);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .region-pill {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-bar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fx-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-right: 2px;
+    }
+
+    select.clean-select {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    select.clean-select:focus {
+      border-color: var(--border-focus);
+    }
+
+    .section-header {
+      margin-bottom: 14px;
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .accent-pill {
+      width: 4px;
+      height: 22px;
+      background: var(--accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      margin-top: 5px;
+      padding-left: 14px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      white-space: pre-line;
+    }
+
+    .clean-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      overflow: hidden;
+      transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .clean-card.alt {
+      background: var(--bg-card-alt);
+    }
+
+    .clean-card.hoverable {
+      cursor: pointer;
+    }
+
+    .clean-card.hoverable:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-focus);
+      box-shadow: var(--shadow-md);
+    }
+
+    .clean-card.selected {
+      background: var(--bg-card-active);
+      border-color: var(--accent);
+    }
+
+    .card-stripe {
+      width: 4px;
+      background: var(--accent-light);
+      flex-shrink: 0;
+    }
+
+    .clean-card.hoverable:hover .card-stripe,
+    .clean-card.selected .card-stripe {
+      background: var(--accent);
+    }
+
+    .card-body {
+      padding: 14px 16px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 120ms ease, border-color 120ms ease, transform 60ms ease;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-sm {
+      font-size: 12px;
+      padding: 5px 11px;
+    }
+
+    .btn-md {
+      font-size: 13.5px;
+      padding: 8px 18px;
+    }
+
+    .btn-lg {
+      font-size: 14px;
+      padding: 10px 24px;
+    }
+
+    .btn-sec {
+      background: var(--btn-sec-bg);
+      color: var(--btn-sec-fg);
+      border-color: var(--btn-sec-border);
+    }
+
+    .btn-sec:hover {
+      background: var(--btn-sec-hover);
+      border-color: #94A3B8;
+    }
+
+    .btn-sec:active {
+      background: var(--btn-sec-press);
+    }
+
+    .btn-pri {
+      background: var(--btn-pri-bg);
+      color: var(--btn-pri-fg);
+      border-color: var(--btn-pri-border);
+    }
+
+    .btn-pri:hover {
+      background: var(--btn-pri-hover);
+      border-color: var(--btn-pri-hover);
+    }
+
+    .btn-pri:active {
+      background: var(--btn-pri-press);
+    }
+
+    .btn-row-end {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .bottom-nav {
+      margin-top: auto;
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .lang-hero {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lang-heading {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .lang-selector-pill {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .flag-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #BFDBFE;
+    }
+
+    .flags-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(110px, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 860px;
+    }
+
+    @media (max-width: 780px) {
+      .flags-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .lang-tile .card-body {
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-align: center;
+    }
+
+    .lang-tile-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .loading-center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .loading-card {
+      padding: 32px 36px;
+      text-align: center;
+      max-width: 460px;
+      width: 100%;
+    }
+
+    .loading-card .card-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .spinner-ring {
+      width: 48px;
+      height: 48px;
+      border: 4px solid var(--accent-soft);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--progress-track);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--progress-fill);
+      transition: width 160ms ease;
+    }
+
+    .region-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .region-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .region-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .region-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .region-code-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .method-split {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .method-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .method-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .qr-method-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+      border: 1px solid #BFDBFE;
+    }
+
+    .suite-showcase-box {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .suite-badge-big {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    .note-italic {
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .tool-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qr-box-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-box-wrap.active-border {
+      border: 2px solid var(--border-focus);
+    }
+
+    .url-readonly-input {
+      width: 100%;
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      margin-top: 6px;
+    }
+
+    .qr-browser-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .qr-browser-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .title-listbox {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .title-list-item {
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      border: 1px solid transparent;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .title-list-item:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border);
+    }
+
+    .title-list-item.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .qr-preview-stage {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+
+    .app-info-panel {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      min-width: 180px;
+      max-width: 240px;
+      text-align: center;
+    }
+
+    .app-info-panel-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .app-info-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .app-info-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mode-card-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .titles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .titles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .title-check-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .title-check-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .bulk-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .dest-input-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .clean-input {
+      flex: 1;
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .clean-input:focus {
+      border-color: var(--border-focus);
+      background: #FFFFFF;
+    }
+
+    .helper-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .inline-notice {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
+      display: none;
+    }
+
+    .inline-notice.show {
+      display: block;
+    }
+
+    .download-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .download-item-row {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .download-item-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .download-item-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .download-item-file {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      word-break: break-all;
+    }
+
+    .download-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .done-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .done-sub {
+      font-size: 14px;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .guide-box {
+      font-size: 13px;
+      color: var(--text-primary);
+      white-space: pre-line;
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="topBarContainer"></div>
+
+    <div class="screen-stage">
+      <!-- 1. LANGUAGE SCREEN -->
+      <section id="screen-language" class="screen active">
+        <div class="clean-card lang-hero">
+          <div class="card-body" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+            <h1 id="langHeader" class="lang-heading">Select language</h1>
+
+            <div class="lang-selector-pill">
+              <span id="langSelectorBadge" class="flag-badge">EN</span>
+              <select id="langCombo" class="clean-select" style="font-size:14px; padding:6px 12px; min-width:210px;"></select>
+            </div>
+
+            <div id="flagsGrid" class="flags-grid"></div>
+          </div>
+        </div>
+
+        <div class="bottom-nav" style="justify-content:flex-end;">
+          <button id="langNextBtn" class="btn btn-pri btn-lg" type="button" onclick="safeRun(goToLoadingFromLang)">Next</button>
+        </div>
+      </section>
+
+      <!-- 0. LOADING SCREEN -->
+      <section id="screen-loading" class="screen">
+        <div class="loading-center">
+          <div class="clean-card loading-card">
+            <div class="card-body">
+              <div class="spinner-ring"></div>
+              <div id="loadingLabel" class="loading-text">Loading</div>
+              <div class="progress-track">
+                <div id="loadingProgressBar" class="progress-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. REGION SCREEN -->
+      <section id="screen-region" class="screen">
+        <div id="regionHeaderBlock"></div>
+        <div id="regionGrid" class="region-grid"></div>
+        <div class="bottom-nav">
+          <button id="regionBackBtn" class="btn btn-sec btn-md" type="button" onclick="safeRun(goBackFromRegion)">Back</button>
+          <button id="regionNextBtn" class="btn btn-pri btn-lg" type="button" onclick="safeRun(confirmRegion)">Next</button>
+        </div>
+      </section>
+
+      <!-- 3. METHOD SCREEN -->
+      <section id="screen-method" class="screen">
+        <div id="methodHeaderBlock"></div>
+        <div class="method-split">
+          <div class="method-stack">
+            <div id="cardMethodQr" class="clean-card hoverable" onclick="safeRun(openQrFlow)">
+              <div class="card-stripe"></div>
+              <div class="card-body">
+                <div id="methodQrTitle" class="card-title"></div>
+                <div class="qr-method-row">
+                  <div class="icon-box">QR</div>
+                  <div id="methodQrDesc" class="card-desc"></div>
+                </div>
+                <div class="btn-row-end">
+                  <button class="btn btn-pri btn-sm method-next-btn" type="button" onclick="event.stopPropagation(); safeRun(openQrFlow);">Next</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="cardMethodPc" class="clean-card hoverable" onclick="safeRun(showPcModeScreen)">
+              <div class="card-stripe"></div>
+              <div class="card-body">
+                <div id="methodPcTitle" class="card-title"></div>
+                <div id="methodPcDesc" class="card-desc"></div>
+                <div class="btn-row-end">
+                  <button class="btn btn-pri btn-sm method-next-btn" type="button" onclick="event.stopPropagation(); safeRun(showPcModeScreen);">Next</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="cardMethodNds" class="clean-card hoverable" onclick="safeRun(switchToNdsFlow)">
+              <div class="card-stripe"></div>
+              <div class="card-body">
+                <div id="methodNdsTitle" class="card-title"></div>
+                <div id="methodNdsDesc" class="card-desc"></div>
+                <div class="btn-row-end">
+                  <button class="btn btn-pri btn-sm method-next-btn" type="button" onclick="event.stopPropagation(); safeRun(switchToNdsFlow);">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="clean-card">
+            <div class="card-body">
+              <div id="methodSuiteCardTitle" class="card-title" style="text-align:center;">3DS DSi Suite</div>
+              <div class="suite-showcase-box">
+                <div class="suite-badge-big">3DS + DSiWare</div>
+                <div style="font-size:12.5px; color:var(--text-secondary);">CIA QR &bull; /cia SD &bull; NDS Forwarder</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p id="dsiNoteText" class="note-italic"></p>
+
+        <div class="bottom-nav">
+          <button id="methodBackBtn" class="btn btn-sec btn-md" type="button" onclick="safeRun(handleMethodBack)">Back</button>
+        </div>
+      </section>
+
+      <!-- OPTIONAL TOOLS QR SCREEN -->
+      <section id="screen-tools-qr" class="screen">
+        <div id="toolsQrHeaderBlock"></div>
+        <div id="toolsQrGrid" class="tools-grid"></div>
+        <div class="bottom-nav">
+          <button id="toolsQrBackBtn" class="btn btn-sec btn-md" type="button" onclick="safeRun(handleToolsQrBack)">Back</button>
+          <button id="toolsQrNextBtn" class="btn btn-pri btn-md" type="button" onclick="safeRun(handleToolsQrNext)">Continue</button>
+        </div>
+      </section>
+
+      <!-- METHOD 1: QR CODE PER CIA -->
+      <section id="screen-qr" class="screen">
+        <div id="qrHeaderBlock"></div>
+        <div class="qr-browser-layout">
+          <div class="clean-card">
+            <div class="card-body" style="padding:10px;">
+              <div id="qrTitleListbox" class="title-listbox"></div>
+            </div>
+          </div>
+
+          <div class="clean-card">
+            <div class="card-stripe"></div>
+            <div class="card-body">
+              <div class="qr-preview-stage">
+                <div class="qr-box-wrap active-border">
+                  <div id="mainQrCanvas"></div>
+                </div>
+
+                <div class="app-info-panel">
+                  <div class="app-info-panel-title">DSiWare App</div>
+                  <div id="qrSelectedSuffixPill" class="app-info-pill">EU</div>
+                  <div id="qrSelectedAppName" class="app-info-name"></div>
+                </div>
+              </div>
+
+              <input id="qrUrlInput" type="text" class="url-readonly-input" readonly />
+
+              <div style="display:flex; justify-content:center; gap:10px; margin-top:14px; flex-wrap:wrap;">
+                <button id="saveQrBtn" class="btn btn-pri btn-md" type="button" onclick="safeRun(downloadCurrentQrPng)">Save QR Image</button>
+                <button id="copyQrUrlBtn" class="btn btn-sec btn-md" type="button" onclick="copyText(document.getElementById('qrUrlInput').value)">Copy URL</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <button id="qrBackBtn" class="btn btn-sec btn-md" type="button" onclick="safeRun(openQrFlow)">Back</button>
+        </div>
+      </section>
+
+      <!-- QUICK VS CUSTOM MODE SCREEN (SHARED FOR CIA & NDS) -->
+      <section id="screen-mode" class="screen">
+        <div id="modeHeaderBlock"></div>
+        <div class="method-stack">
+          <div class="clean-card hoverable" onclick="safeRun(handleQuickSetup)">
+            <div class="card-stripe"></div>
+            <div class="card-body">
+              <div id="modeQuickTitle" class="card-title"></div>
+              <div class="mode-card-row">
+                <div class="icon-box">FAST</div>
+                <div id="modeQuickDesc" class="card-desc"></div>
+              </div>
+              <div class="btn-row-end">
+                <button id="modeQuickBtn" class="btn btn-pri btn-sm" type="button" onclick="event.stopPropagation(); safeRun(handleQuickSetup);">Next</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="clean-card hoverable" onclick="safeRun(showCustomSelectionScreen)">
+            <div class="card-stripe"></div>
+            <div class="card-body">
+              <div id="modeCustomTitle" class="card-title"></div>
+              <div class="mode-card-row">
+                <div class="icon-box">LIST</div>
+                <div id="modeCustomDesc" class="card-desc"></div>
+              </div>
+              <div class="btn-row-end">
+                <button id="modeCustomBtn" class="btn btn-pri btn-sm" type="button" onclick="event.stopPropagation(); safeRun(showCustomSelectionScreen);">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <button id="modeBackBtn" class="btn btn-sec btn-md" type="button" onclick="safeRun(handleModeBack)">Back</button>
+        </div>
+      </section>
+
+      <!-- CUSTOM TITLE SELECTION SCREEN -->
+      <section id="screen-custom" class="screen">
+        <div id="customHeaderBlock"></div>
+        <div id="customTitlesGrid" class="titles-grid"></div>
+        <div id="customNotice" class="inline-notice"></div>
+        <div class="bulk-actions">
+          <button id="selectAllBtn" class="btn btn-sec btn-sm" type="button" onclick="safeRun(() => setAllTitles(true))">Select all</button>
+          <button id="deselectAllBtn" class="btn btn-sec btn-sm" type="button" onclick="safeRun(() => setAllTitles(false))">Deselect all</button>
+        </div>
+        <div class="bottom-nav">
+          <button id="customBackBtn" class="btn btn-sec btn-md" type="button" onclick="safeRun(handleCustomBack)">Back</button>
+          <button id="customNextBtn" class="btn btn-pri btn-md" type="button" onclick="safeRun(confirmCustomSelection)">Next</button>
+        </div>
+      </section>
+
+      <!-- NDS FORWARDER PACK CHOICE SCREEN -->
+      <section id="screen-forwarder-choice" class="screen">
+        <div id="forwarderHeaderBlock"></div>
+        <div class="method-stack">
+          <div class="clean-card hoverable" onclick="safeRun(() => chooseForwarderOption(false))">
+            <div class="card-stripe"></div>
+            <div class="card-body">
+              <div id="prereqUuTitle" class="card-title"></div>
+              <div id="prereqUuDesc" class="card-desc"></div>
+              <div class="btn-row-end">
+                <button id="prereqUuBtn" class="btn btn-pri btn-sm" type="button" onclick="event.stopPropagation(); safeRun(() => chooseForwarderOption(false));">Next</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="clean-card hoverable" onclick="safeRun(() => chooseForwarderOption(true))">
+            <div class="card-stripe"></div>
+            <div class="card-body">
+              <div id="prereqDirectTitle" class="card-title"></div>
+              <div id="prereqDirectDesc" class="card-desc"></div>
+              <div class="btn-row-end">
+                <button id="prereqDirectBtn" class="btn btn-pri btn-sm" type="button" onclick="event.stopPropagation(); safeRun(() => chooseForwarderOption(true));">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <button id="forwarderBackBtn" class="btn btn-sec btn-md" type="button" onclick="safeRun(handleForwarderBack)">Back</button>
+        </div>
+      </section>
+
+      <!-- DESTINATION FOLDER SCREEN -->
+      <section id="screen-destination" class="screen">
+        <div class="clean-card">
+          <div class="card-stripe"></div>
+          <div class="card-body">
+            <div id="destPromptText" class="card-title" style="font-size:15.5px;"></div>
+            <div class="dest-input-row">
+              <input id="destPathInput" type="text" class="clean-input" />
+              <button id="destResetBtn" class="btn btn-sec btn-md" type="button" onclick="safeRun(resetDefaultDestPath)">Default</button>
+            </div>
+            <div id="destHelperText" class="helper-hint"></div>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <button id="destBackBtn" class="btn btn-sec btn-md" type="button" onclick="safeRun(handleDestinationBack)">Back</button>
+          <button id="destConfirmBtn" class="btn btn-pri btn-md" type="button" onclick="safeRun(startDownloadProcess)">Confirm and download</button>
+        </div>
+      </section>
+
+      <!-- DOWNLOAD / PACKAGE LIST SCREEN -->
+      <section id="screen-download" class="screen">
+        <div class="clean-card">
+          <div class="card-stripe"></div>
+          <div class="card-body">
+            <div id="downloadStatusTitle" class="card-title" style="font-size:16px;"></div>
+            <div class="progress-track" style="margin:10px 0 6px;">
+              <div id="downloadProgressBar" class="progress-fill" style="width:100%;"></div>
+            </div>
+            <div id="downloadTargetSummary" class="card-desc"></div>
+            <div id="downloadItemsList" class="download-list"></div>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <button id="downloadBackBtn" class="btn btn-sec btn-md" type="button" onclick="safeRun(handleDestinationBack)">Back</button>
+          <button id="downloadFinishBtn" class="btn btn-pri btn-md" type="button" onclick="safeRun(showDoneScreen)">Next</button>
+        </div>
+      </section>
+
+      <!-- DONE SCREEN -->
+      <section id="screen-done" class="screen">
+        <div class="clean-card">
+          <div class="card-stripe"></div>
+          <div class="card-body">
+            <div id="doneMsgTitle" class="done-title"></div>
+            <div id="doneSubText" class="done-sub"></div>
+            <button id="doneActionBtn" class="btn btn-pri btn-lg" type="button" onclick="safeRun(showLanguageScreen)">Restart</button>
+          </div>
+        </div>
+
+        <div id="ndsGuideCard" class="clean-card alt" style="margin-top:14px; display:none;">
+          <div class="card-body">
+            <div id="ndsGuideTitle" class="card-title"></div>
+            <div id="ndsGuideText" class="guide-box"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const CIA_RELEASE_URL =
+      "https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/releases/download/3DS_DSi_Suite-CIAs";
+    const NDS_RELEASE_URL =
+      "https://github.com/Wiilink-J/3DS_DSi_Suite-NDS/releases/download/3DS_DSi_Suite-NDS";
+    const NSA_CIA_URL =
+      "https://github.com/tinaut1986/NSA/releases/download/v1.1.6/NSA-v1.1.6.cia";
+    const THREEDSDL_CIA_URL =
+      "https://github.com/ankushKun/3dsDL/releases/download/v0.10.0/3dsDL.cia";
+    const TWILIGHT_MENU_7Z_URL =
+      "https://github.com/DS-Homebrew/TWiLightMenu/releases/download/v27.25.1/TWiLightMenu-3DS.7z";
+
+    const TITLES_ORDER = [
+      "DS Download Play",
+      "Flipnote Studio",
+      "Nintendo DSi Browser",
+      "Nintendo DSi Camera",
+      "Nintendo DSi Sound",
+      "PictoChat",
+    ];
+
+    const CIA_REGIONS_DATA = {
+      EU: {
+        items: {
+          "DS Download Play": `${CIA_RELEASE_URL}/DS_Download_Play_WLD.cia`,
+          "PictoChat": `${CIA_RELEASE_URL}/PictoChat_WLD.cia`,
+          "Flipnote Studio": `${CIA_RELEASE_URL}/Flipnote_Studio_EUR.cia`,
+          "Nintendo DSi Browser": `${CIA_RELEASE_URL}/Nintendo_DSi_Browser_EUR.cia`,
+          "Nintendo DSi Camera": `${CIA_RELEASE_URL}/Nintendo_DSi_Camera_EUR.cia`,
+          "Nintendo DSi Sound": `${CIA_RELEASE_URL}/Nintendo_DSi_Sound_USA.cia`,
+        },
+        usaOnlyTitles: new Set(["Nintendo DSi Sound"]),
+      },
+      US: {
+        items: {
+          "DS Download Play": `${CIA_RELEASE_URL}/DS_Download_Play_WLD.cia`,
+          "PictoChat": `${CIA_RELEASE_URL}/PictoChat_WLD.cia`,
+          "Flipnote Studio": `${CIA_RELEASE_URL}/Flipnote_Studio_USA.cia`,
+          "Nintendo DSi Browser": `${CIA_RELEASE_URL}/Nintendo_DSi_Browser_USA.cia`,
+          "Nintendo DSi Camera": `${CIA_RELEASE_URL}/Nintendo_DSi_Camera_USA.cia`,
+          "Nintendo DSi Sound": `${CIA_RELEASE_URL}/Nintendo_DSi_Sound_USA.cia`,
+        },
+        usaOnlyTitles: new Set(),
+      },
+      JP: {
+        items: {
+          "DS Download Play": `${CIA_RELEASE_URL}/DS_Download_Play_WLD.cia`,
+          "PictoChat": `${CIA_RELEASE_URL}/PictoChat_WLD.cia`,
+          "Flipnote Studio": `${CIA_RELEASE_URL}/Flipnote_Studio_JPN.cia`,
+          "Nintendo DSi Browser": `${CIA_RELEASE_URL}/Nintendo_DSi_Browser_JPN.cia`,
+          "Nintendo DSi Camera": `${CIA_RELEASE_URL}/Nintendo_DSi_Camera_USA.cia`,
+          "Nintendo DSi Sound": `${CIA_RELEASE_URL}/Nintendo_DSi_Sound_USA.cia`,
+        },
+        usaOnlyTitles: new Set(["Nintendo DSi Camera", "Nintendo DSi Sound"]),
+      },
+      AU: {
+        items: {
+          "DS Download Play": `${CIA_RELEASE_URL}/DS_Download_Play_WLD.cia`,
+          "PictoChat": `${CIA_RELEASE_URL}/PictoChat_WLD.cia`,
+          "Flipnote Studio": `${CIA_RELEASE_URL}/Flipnote_Studio_AUS.cia`,
+          "Nintendo DSi Browser": `${CIA_RELEASE_URL}/Nintendo_DSi_Browser_AUS.cia`,
+          "Nintendo DSi Camera": `${CIA_RELEASE_URL}/Nintendo_DSi_Camera_AUS.cia`,
+          "Nintendo DSi Sound": `${CIA_RELEASE_URL}/Nintendo_DSi_Sound_USA.cia`,
+        },
+        usaOnlyTitles: new Set(["Nintendo DSi Sound"]),
+      },
+    };
+
+    const NDS_REGIONS_DATA = {
+      EU: {
+        items: {
+          "DS Download Play": `${NDS_RELEASE_URL}/DS_Download_Play_WLD.nds`,
+          "PictoChat": `${NDS_RELEASE_URL}/PictoChat_WLD.nds`,
+          "Flipnote Studio": `${NDS_RELEASE_URL}/Flipnote_Studio_EUR.nds`,
+          "Nintendo DSi Browser": `${NDS_RELEASE_URL}/Nintendo_DSi_Browser_EUR.nds`,
+          "Nintendo DSi Camera": `${NDS_RELEASE_URL}/Nintendo_DSi_Camera_EUR.nds`,
+          "Nintendo DSi Sound": `${NDS_RELEASE_URL}/Nintendo_DSi_Sound_EUR.nds`,
+        },
+      },
+      US: {
+        items: {
+          "DS Download Play": `${NDS_RELEASE_URL}/DS_Download_Play_WLD.nds`,
+          "PictoChat": `${NDS_RELEASE_URL}/PictoChat_WLD.nds`,
+          "Flipnote Studio": `${NDS_RELEASE_URL}/Flipnote_Studio_USA.nds`,
+          "Nintendo DSi Browser": `${NDS_RELEASE_URL}/Nintendo_DSi_Browser_USA.nds`,
+          "Nintendo DSi Camera": `${NDS_RELEASE_URL}/Nintendo_DSi_Camera_USA.nds`,
+          "Nintendo DSi Sound": `${NDS_RELEASE_URL}/Nintendo_DSi_Sound_USA.nds`,
+        },
+      },
+      JP: {
+        items: {
+          "DS Download Play": `${NDS_RELEASE_URL}/DS_Download_Play_WLD.nds`,
+          "PictoChat": `${NDS_RELEASE_URL}/PictoChat_WLD.nds`,
+          "Flipnote Studio": `${NDS_RELEASE_URL}/Flipnote_Studio_Ugoku_Memochou_JPN.nds`,
+          "Nintendo DSi Browser": `${NDS_RELEASE_URL}/Nintendo_DSi_Browser_JPN.nds`,
+          "Nintendo DSi Camera": `${NDS_RELEASE_URL}/Nintendo_DSi_Kamera_JPN.nds`,
+          "Nintendo DSi Sound": `${NDS_RELEASE_URL}/Nintendo_DSi_Saundo_JPN.nds`,
+        },
+      },
+      AU: {
+        items: {
+          "DS Download Play": `${NDS_RELEASE_URL}/DS_Download_Play_WLD.nds`,
+          "PictoChat": `${NDS_RELEASE_URL}/PictoChat_WLD.nds`,
+          "Flipnote Studio": `${NDS_RELEASE_URL}/Flipnote_Studio_AUS.nds`,
+          "Nintendo DSi Browser": `${NDS_RELEASE_URL}/Nintendo_DSi_Browser_AUS.nds`,
+          "Nintendo DSi Camera": `${NDS_RELEASE_URL}/Nintendo_DSi_Camera_AUS.nds`,
+          "Nintendo DSi Sound": `${NDS_RELEASE_URL}/Nintendo_DSi_Sound_AUS.nds`,
+        },
+      },
+    };
+
+    const LANGUAGES = [
+      ["en", "English", "GB"],
+      ["en_US", "English (US)", "US"],
+      ["en_AU", "English (Australia)", "AU"],
+      ["fr", "Français", "FR"],
+      ["es", "Español", "ES"],
+      ["it", "Italiano", "IT"],
+      ["de", "Deutsch", "DE"],
+      ["pt", "Português", "PT"],
+      ["pt_BR", "Português (Brasil)", "BR"],
+      ["nl", "Nederlands", "NL"],
+      ["ja", "日本語", "JP"],
+      ["ru", "Русский", "RU"],
+    ];
+
+    const BASE_STRINGS = {
+      en: {
+        program_animations: "Program animations",
+        anim_none: "None",
+        region_EU: "Europe",
+        region_US: "USA",
+        region_JP: "Japan",
+        region_AU: "Australia",
+        app_title: "3DS DSi Suite",
+        lang_header: "Select language",
+        loading_msg: "Loading",
+        next: "Next",
+        back: "Back",
+        region_header: "Choose the region",
+        region_sub: "Select Europe, USA, Japan, or Australia:",
+        active_region: "Region: {region}",
+        change_region: "Change region",
+        switch_to_nds: "Switch to NDS + NSA Forwarder",
+        change_method: "Change method",
+        usa_only_tag: "(USA only)",
+        method_header: "Choose the installation method",
+        method_qr_title: "1. CIA via QR Code (FBI / NSA / 3DS DL)",
+        method_qr_desc: "Generate a QR code for each CIA file of the selected region to scan with FBI, NSA or 3DS DL.",
+        method_pc_title: "2. CIA via Computer / SD Card",
+        method_pc_desc: "Download .cia files of the selected region to your SD card (/cia folder) or the 'cia' folder on your PC.",
+        method_nds_title: "3. NDS + NSA Forwarder via Computer / SD Card",
+        method_nds_desc: "Download regional .nds files, optionally install NSA (QR, FTP & forwarder creator) and TWiLight Menu++, and view setup instructions.",
+        dsi_note: "Note: Some regional CIA builds use alternative builds when needed for compatibility.",
+        tools_qr_header: "Optional Tools: Install 3DS DL & NSA via QR Code",
+        tools_qr_sub:
+          "Before proceeding, you can install 3DS DL and NSA on your 3DS by scanning these QR codes with FBI " +
+          "(Remote Install -> QR Code):\n" +
+          "• 3DS DL: very fast for QR code downloads.\n" +
+          "• NSA: an all-in-one FBI fork that includes QR code installation, built-in FTP transfer, and a forwarder creator.",
+        tools_nsa_only_header: "Optional Tool: Install NSA via QR Code",
+        tools_nsa_only_sub:
+          "Before proceeding, you can install NSA on your 3DS by scanning this QR code with FBI " +
+          "(Remote Install -> QR Code), and also install TWiLight Menu++ via Universal-Updater. " +
+          "NSA includes built-in FTP transfer (to send .nds files from your PC without removing the SD card) " +
+          "and a built-in forwarder creator for .nds files.",
+        tool_3dsdl_title: "3DS DL (v0.10.0) — Fast QR Downloader",
+        tool_nsa_title: "NSA (v1.1.6) — All-in-One (QR + FTP + Forwarders)",
+        continue_to_apps: "Continue to DSi Apps",
+        continue_setup: "Continue",
+        qr_window_title: "QR Code - {region}",
+        qr_hint: "Select a program to view its QR code (FBI / NSA -> Remote Install -> QR Code or 3DS DL):",
+        save_qr_btn: "Save QR Image",
+        qr_saved: "QR Code downloaded as:\n{path}",
+        pc_mode_header: "CIA installation setup - {region}",
+        nds_mode_header: "NDS + NSA Forwarder setup - {region}",
+        pc_quick_title: "Quick Setup",
+        pc_quick_desc: "Automatically downloads all files for the selected region.",
+        pc_custom_title: "Custom Setup",
+        pc_custom_desc: "Choose which programs to download for the selected region.",
+        select_titles_header: "Select programs to download ({region})",
+        select_all: "Select all",
+        deselect_all: "Deselect all",
+        no_selection: "Please select at least one program.",
+        prereq_header: "NSA & TWiLight Menu++ setup",
+        prereq_sub:
+          "Recommended: install NSA (via QR code or Universal-Updater) and TWiLight Menu++ on your 3DS, " +
+          "or include NSA-v1.1.6.cia and TWiLightMenu-3DS.7z directly with your NDS files below.",
+        prereq_uu_title: "Recommended: Download only .nds files (install NSA via QR / TWiLight Menu++ via Universal-Updater)",
+        prereq_uu_desc: "Download only the selected .nds files here, then install NSA (using its QR code) and TWiLight Menu++ via Universal-Updater.",
+        prereq_direct_title: "Direct download: Include NSA-v1.1.6.cia + TWiLightMenu-3DS.7z",
+        prereq_direct_desc: "Download NSA-v1.1.6.cia and the TWiLightMenu archive alongside your .nds files (extract the archive at the end).",
+        sd_not_found: "Target folder path for SD card (/cia or sd:/roms/nds) or PC folder:",
+        confirm_dest: "Confirm and download",
+        downloading: "Ready: {name}",
+        done_title: "Finished",
+        done_msg: "Setup package ready!",
+        done_sub: "Target path:\n{folder}",
+        nds_guide_title: "Wireless Transfer (NSA) & Forwarder Instructions",
+        nds_guide_text:
+          "1. Transfer .nds files from PC without removing the SD card (Primary method with NSA):\n" +
+          "   Open NSA on your 3DS -> Remote Install -> FTP + Computer, then connect from your PC (e.g. via File Explorer/FTP client) and copy the .nds files into sd:/roms/nds.\n\n" +
+          "2. Alternative wireless method (FileZilla + SpeedyFTP):\n" +
+          "   You can also launch SpeedyFTP on your 3DS and use FileZilla on your PC to send the .nds files to sd:/roms/nds.\n\n" +
+          "3. Create HOME Menu forwarders with NSA:\n" +
+          "   Open NSA -> SD Card -> roms -> nds -> select the .nds file -> Install in the HOME Menu.\n\n" +
+          "4. TWiLight Menu++: Extract TWiLightMenu-3DS.7z to the root of your SD card (or install it via Universal-Updater).",
+        err_title: "Error",
+      },
+      it: {
+        program_animations: "Animazioni del programma",
+        anim_none: "Nessuna",
+        region_EU: "Europa",
+        region_US: "USA",
+        region_JP: "Giappone",
+        region_AU: "Australia",
+        app_title: "3DS DSi Suite",
+        lang_header: "Seleziona la lingua",
+        loading_msg: "Caricamento",
+        next: "Avanti",
+        back: "Indietro",
+        region_header: "Scegli la regione",
+        region_sub: "Seleziona Europa, USA, Giappone o Australia:",
+        active_region: "Regione: {region}",
+        change_region: "Cambia regione",
+        switch_to_nds: "Passa a NDS + Forwarder NSA",
+        change_method: "Cambia metodo",
+        usa_only_tag: "(solo USA)",
+        method_header: "Scegli il metodo di installazione",
+        method_qr_title: "1. CIA tramite QR Code (FBI / NSA / 3DS DL)",
+        method_qr_desc: "Genera un codice QR per ogni file CIA della regione scelta da scansionare con FBI, NSA o 3DS DL.",
+        method_pc_title: "2. CIA su Computer / Scheda SD",
+        method_pc_desc: "Scarica i file .cia della regione scelta su scheda SD (cartella /cia) o nella cartella 'cia' sul PC.",
+        method_nds_title: "3. NDS + Forwarder NSA su Computer / Scheda SD",
+        method_nds_desc: "Scarica i file .nds della regione scelta, installa opzionalmente NSA (QR, FTP e creatore forwarder) e TWiLight Menu++ e leggi le istruzioni.",
+        dsi_note: "Nota: alcune regioni per i CIA usano build alternative ove necessario per la compatibilità.",
+        tools_qr_header: "Strumenti consigliati: Installa 3DS DL e NSA tramite QR Code",
+        tools_qr_sub:
+          "Prima di continuare, puoi installare 3DS DL e NSA sul tuo 3DS scansionando questi codici QR con FBI " +
+          "(Remote Install -> QR Code):\n" +
+          "• 3DS DL: molto veloce nei download tramite QR code.\n" +
+          "• NSA: un fork di FBI tutto-in-uno con installazione QR, FTP integrato e creazione di forwarder.",
+        tools_nsa_only_header: "Strumento consigliato: Installa NSA tramite QR Code",
+        tools_nsa_only_sub:
+          "Prima di continuare, puoi installare NSA sul tuo 3DS scansionando questo codice QR con FBI " +
+          "(Remote Install -> QR Code) e installare anche TWiLight Menu++ tramite Universal-Updater. " +
+          "NSA include FTP integrato (per inviare i file .nds dal PC senza estrarre la scheda SD) " +
+          "e creatore di forwarder per i file .nds.",
+        tool_3dsdl_title: "3DS DL (v0.10.0) — Download QR veloce",
+        tool_nsa_title: "NSA (v1.1.6) — Tutto in uno (QR + FTP + Forwarder)",
+        continue_to_apps: "Continua alle app DSi",
+        continue_setup: "Continua",
+        qr_window_title: "QR Code - {region}",
+        qr_hint: "Seleziona un programma per visualizzare il QR code (FBI / NSA -> Remote Install -> QR Code oppure 3DS DL):",
+        save_qr_btn: "Salva immagine QR",
+        qr_saved: "QR Code salvato come:\n{path}",
+        pc_mode_header: "Configurazione CIA - {region}",
+        nds_mode_header: "Configurazione NDS + Forwarder NSA - {region}",
+        pc_quick_title: "Configurazione Rapida",
+        pc_quick_desc: "Scarica automaticamente tutti i file della regione selezionata.",
+        pc_custom_title: "Configurazione Personalizzata",
+        pc_custom_desc: "Scegli quali programmi scaricare per la regione selezionata.",
+        select_titles_header: "Seleziona i programmi da scaricare ({region})",
+        select_all: "Seleziona tutti",
+        deselect_all: "Deseleziona tutti",
+        no_selection: "Seleziona almeno un programma.",
+        prereq_header: "Configurazione NSA e TWiLight Menu++",
+        prereq_sub:
+          "Consigliato: installa NSA (tramite QR code o Universal-Updater) e TWiLight Menu++ sul 3DS, " +
+          "oppure scarica direttamente NSA-v1.1.6.cia e TWiLightMenu-3DS.7z insieme ai file NDS.",
+        prereq_uu_title: "Consigliato: Scarica solo i file .nds (installa NSA via QR / TWiLight Menu++ via Universal-Updater)",
+        prereq_uu_desc: "Scarica qui solo i file .nds selezionati, poi installa NSA (tramite QR code) e TWiLight Menu++ tramite Universal-Updater.",
+        prereq_direct_title: "Download diretto: Includi NSA-v1.1.6.cia + TWiLightMenu-3DS.7z",
+        prereq_direct_desc: "Scarica NSA-v1.1.6.cia e l'archivio di TWiLight Menu++ insieme ai tuoi file .nds (estrai il file zip/archivio alla fine).",
+        sd_not_found: "Percorso di destinazione per scheda SD (/cia o sd:/roms/nds) o cartella PC:",
+        confirm_dest: "Conferma e scarica",
+        downloading: "Pronto per il download: {name}",
+        done_title: "Completato",
+        done_msg: "Download completato!",
+        done_sub: "Percorso selezionato:\n{folder}",
+        nds_guide_title: "Istruzioni Trasferimento Wireless (NSA) e Forwarder",
+        nds_guide_text:
+          "1. Inviare i file .nds dal PC senza estrarre la scheda SD (Metodo principale con NSA):\n" +
+          "   Apri NSA sul 3DS -> Remote Install -> FTP + Computer, collegati dal PC e copia i file .nds in sd:/roms/nds.\n\n" +
+          "2. Alternativa secondaria (FileZilla + SpeedyFTP):\n" +
+          "   In alternativa puoi avviare SpeedyFTP sul 3DS e usare FileZilla sul PC per inviare i file .nds in sd:/roms/nds.\n\n" +
+          "3. Creare i forwarder nel menu HOME con NSA:\n" +
+          "   Apri NSA -> SD Card -> roms -> nds -> clicca sul file .nds -> Install in the HOME Menu.\n\n" +
+          "4. TWiLight Menu++: Estrai TWiLightMenu-3DS.7z nella root della scheda SD (oppure installalo tramite Universal-Updater).",
+        err_title: "Errore",
+      },
+      fr: {
+        program_animations: "Animations du programme",
+        anim_none: "Aucune",
+        region_EU: "Europe",
+        region_US: "USA",
+        region_JP: "Japon",
+        region_AU: "Australie",
+        app_title: "3DS DSi Suite",
+        lang_header: "Sélectionnez la langue",
+        loading_msg: "Chargement",
+        next: "Suivant",
+        back: "Retour",
+        region_header: "Choisissez la région",
+        region_sub: "Sélectionnez Europe, USA, Japon ou Australie :",
+        active_region: "Région : {region}",
+        change_region: "Changer de région",
+        switch_to_nds: "Passer à NDS + Forwarder NSA",
+        change_method: "Changer de méthode",
+        usa_only_tag: "(USA only)",
+        method_header: "Choisissez la méthode d'installation",
+        method_qr_title: "1. CIA par QR Code (FBI / NSA / 3DS DL)",
+        method_qr_desc: "Génère un QR code pour chaque fichier CIA de la région choisie à scanner avec FBI, NSA ou 3DS DL.",
+        method_pc_title: "2. CIA sur Ordinateur / Carte SD",
+        method_pc_desc: "Télécharge les fichiers .cia de la région choisie sur la carte SD (/cia) ou dans le dossier 'cia' du PC.",
+        method_nds_title: "3. NDS + Forwarder NSA sur Ordinateur / Carte SD",
+        method_nds_desc: "Télécharge les fichiers .nds, installe en option NSA (QR, FTP et créateur de forwarders) et TWiLight Menu++, et affiche les instructions.",
+        tools_qr_header: "Outils optionnels : Installer 3DS DL et NSA par QR Code",
+        tools_qr_sub:
+          "Avant de continuer, vous pouvez installer 3DS DL et NSA sur votre 3DS en scannant ces QR codes avec FBI " +
+          "(Remote Install -> QR Code) :\n" +
+          "• 3DS DL : très rapide pour les téléchargements par QR code.\n" +
+          "• NSA : un fork tout-en-un de FBI avec installation QR, FTP intégré et créateur de forwarders.",
+        tools_nsa_only_header: "Outil optionnel : Installer NSA par QR Code",
+        tools_nsa_only_sub:
+          "Avant de continuer, vous pouvez installer NSA sur votre 3DS en scannant ce QR code avec FBI " +
+          "(Remote Install -> QR Code). NSA regroupe FTP intégré (transfert sans retirer la carte SD) et créateur de forwarders.",
+        tool_3dsdl_title: "3DS DL (v0.10.0) — Téléchargement QR rapide",
+        tool_nsa_title: "NSA (v1.1.6) — Tout-en-un (QR + FTP + Forwarders)",
+        continue_to_apps: "Continuer vers les apps DSi",
+        continue_setup: "Continuer",
+        qr_window_title: "QR Code - {region}",
+        qr_hint: "Sélectionnez un programme pour afficher son QR code (FBI / NSA -> Remote Install -> QR Code ou 3DS DL) :",
+        save_qr_btn: "Enregistrer l'image QR",
+        qr_saved: "QR Code enregistré sous :\n{path}",
+        pc_mode_header: "Configuration CIA - {region}",
+        nds_mode_header: "Configuration NDS + Forwarder NSA - {region}",
+        pc_quick_title: "Configuration rapide",
+        pc_quick_desc: "Télécharge automatiquement tous les fichiers de la région choisie.",
+        pc_custom_title: "Configuration personnalisée",
+        pc_custom_desc: "Choisissez les programmes à télécharger pour la région choisie.",
+        select_titles_header: "Sélectionnez les programmes ({region})",
+        select_all: "Tout sélectionner",
+        deselect_all: "Tout désélectionner",
+        no_selection: "Veuillez sélectionner au moins un programme.",
+        prereq_header: "Configuration NSA et TWiLight Menu++",
+        prereq_sub: "Recommandé : installez NSA (via QR code) et TWiLight Menu++ via Universal-Updater sur la 3DS ou téléchargez-les ici avec vos fichiers NDS.",
+        prereq_uu_title: "Recommandé : Télécharger uniquement les fichiers .nds (installer NSA via QR / TWiLight Menu++ via Universal-Updater)",
+        prereq_uu_desc: "Téléchargez uniquement les fichiers .nds ici, puis installez NSA (par QR code) et TWiLight Menu++ via Universal-Updater.",
+        prereq_direct_title: "Téléchargement direct : Inclure NSA-v1.1.6.cia + TWiLightMenu-3DS.7z",
+        prereq_direct_desc: "Télécharge NSA-v1.1.6.cia et l'archive TWiLight Menu++ avec vos fichiers .nds (extrayez l'archive à la fin).",
+        sd_not_found: "Choisissez le chemin cible pour votre carte SD ou dossier PC :",
+        confirm_dest: "Confirmer et télécharger",
+        downloading: "Prêt : {name}",
+        done_title: "Terminé",
+        done_msg: "Téléchargement terminé !",
+        done_sub: "Chemin cible :\n{folder}",
+        nds_guide_title: "Instructions Transfert Sans Fil (NSA) et Forwarders",
+        nds_guide_text:
+          "1. Transférer les fichiers .nds depuis le PC sans retirer la carte SD (Méthode principale avec NSA) :\n" +
+          "   Ouvrez NSA -> Remote Install -> FTP + Computer, connectez-vous depuis votre PC et copiez les .nds dans sd:/roms/nds.\n\n" +
+          "2. Alternative secondaire (FileZilla + SpeedyFTP) :\n" +
+          "   Vous pouvez aussi utiliser SpeedyFTP sur la 3DS avec FileZilla sur PC pour copier les .nds dans sd:/roms/nds.\n\n" +
+          "3. Créer des forwarders sur le menu HOME avec NSA :\n" +
+          "   Ouvrez NSA -> SD Card -> roms -> nds -> sélectionnez le fichier .nds -> Install in the HOME Menu.\n\n" +
+          "4. TWiLight Menu++ : Extrayez TWiLightMenu-3DS.7z à la racine de la carte SD (ou installez via Universal-Updater).",
+        err_title: "Erreur",
+      },
+      es: {
+        program_animations: "Animaciones del programa",
+        anim_none: "Ninguna",
+        region_EU: "Europa",
+        region_US: "EE. UU.",
+        region_JP: "Japón",
+        region_AU: "Australia",
+        app_title: "3DS DSi Suite",
+        lang_header: "Selecciona el idioma",
+        loading_msg: "Cargando",
+        next: "Siguiente",
+        back: "Atrás",
+        region_header: "Elige la región",
+        region_sub: "Selecciona Europa, USA, Japón o Australia:",
+        active_region: "Región: {region}",
+        change_region: "Cambiar región",
+        switch_to_nds: "Cambiar a NDS + Forwarder NSA",
+        change_method: "Cambiar método",
+        usa_only_tag: "(USA only)",
+        method_header: "Elige el método de instalación",
+        method_qr_title: "1. CIA mediante código QR (FBI / NSA / 3DS DL)",
+        method_qr_desc: "Genera un código QR para cada archivo CIA de la región elegida y escanéalo con FBI, NSA o 3DS DL.",
+        method_pc_title: "2. CIA en Ordenador / Tarjeta SD",
+        method_pc_desc: "Descarga archivos .cia de la región elegida en la tarjeta SD (/cia) o en la carpeta 'cia' del PC.",
+        method_nds_title: "3. NDS + Forwarder NSA en Ordenador / Tarjeta SD",
+        method_nds_desc: "Descarga archivos .nds, instala opcionalmente NSA (QR, FTP y creador de forwarders) y TWiLight Menu++ y muestra instrucciones.",
+        tools_qr_header: "Herramientas opcionales: Instalar 3DS DL y NSA por código QR",
+        tools_qr_sub:
+          "Antes de continuar, puedes instalar 3DS DL y NSA en tu 3DS escaneando estos códigos QR con FBI " +
+          "(Remote Install -> QR Code):\n" +
+          "• 3DS DL: muy rápido para descargas por código QR.\n" +
+          "• NSA: un fork todo-en-uno de FBI con instalación QR, FTP integrado y creador de forwarders.",
+        tools_nsa_only_header: "Herramienta opcional: Instalar NSA por código QR",
+        tools_nsa_only_sub:
+          "Antes de continuar, puedes instalar NSA en tu 3DS escaneando este código QR con FBI " +
+          "(Remote Install -> QR Code). Incluye FTP integrado (para enviar .nds sin sacar la SD) y creador de forwarders.",
+        tool_3dsdl_title: "3DS DL (v0.10.0) — Descarga QR rápida",
+        tool_nsa_title: "NSA (v1.1.6) — Todo en uno (QR + FTP + Forwarders)",
+        continue_to_apps: "Continuar a las apps DSi",
+        continue_setup: "Continuar",
+        qr_window_title: "Código QR - {region}",
+        qr_hint: "Selecciona un programa para ver su código QR (FBI / NSA -> Remote Install -> QR Code o 3DS DL):",
+        save_qr_btn: "Guardar imagen QR",
+        qr_saved: "Código QR guardado como:\n{path}",
+        pc_mode_header: "Configuración CIA - {region}",
+        nds_mode_header: "Configuración NDS + Forwarder NSA - {region}",
+        pc_quick_title: "Configuración rápida",
+        pc_quick_desc: "Descarga automáticamente todos los archivos de la región elegida.",
+        pc_custom_title: "Configuración personalizada",
+        pc_custom_desc: "Elige qué programas descargar para la región elegida.",
+        select_titles_header: "Selecciona los programas ({region})",
+        select_all: "Seleccionar todos",
+        deselect_all: "Deseleccionar todos",
+        no_selection: "Selecciona al menos un programa.",
+        prereq_header: "Configuración de NSA y TWiLight Menu++",
+        prereq_sub: "Recomendado: instala NSA (por código QR) y TWiLight Menu++ mediante Universal-Updater en tu 3DS o descárgalos aquí con tus archivos NDS.",
+        prereq_uu_title: "Recomendado: Descargar solo archivos .nds (instalar NSA por QR / TWiLight Menu++ con Universal-Updater)",
+        prereq_uu_desc: "Descarga aquí solo los archivos .nds elegidos y luego instala NSA (por código QR) y TWiLight Menu++ con Universal-Updater.",
+        prereq_direct_title: "Descarga directa: Incluir NSA-v1.1.6.cia + TWiLightMenu-3DS.7z",
+        prereq_direct_desc: "Descarga NSA-v1.1.6.cia y el archivo de TWiLight Menu++ junto a tus archivos .nds (extrae el archivo zip al final).",
+        sd_not_found: "Ruta de destino para tarjeta SD o carpeta del PC:",
+        confirm_dest: "Confirmar y descargar",
+        downloading: "Listo: {name}",
+        done_title: "Completado",
+        done_msg: "¡Descarga completada!",
+        done_sub: "Ruta de destino:\n{folder}",
+        nds_guide_title: "Instrucciones de Transferencia Inalámbrica (NSA) y Forwarders",
+        nds_guide_text:
+          "1. Enviar archivos .nds desde el PC sin sacar la tarjeta SD (Método principal con NSA):\n" +
+          "   Abre NSA -> Remote Install -> FTP + Computer, conéctate desde tu PC y copia los .nds en sd:/roms/nds.\n\n" +
+          "2. Alternativa secundaria (FileZilla + SpeedyFTP):\n" +
+          "   También puedes abrir SpeedyFTP en tu 3DS y usar FileZilla en el PC para enviar los .nds a sd:/roms/nds.\n\n" +
+          "3. Crear forwarders en el menú HOME con NSA:\n" +
+          "   Abre NSA -> SD Card -> roms -> nds -> pulsa sobre el archivo .nds -> Install in the HOME Menu.\n\n" +
+          "4. TWiLight Menu++: Extrae TWiLightMenu-3DS.7z en la raíz de la tarjeta SD (o instálalo con Universal-Updater).",
+        err_title: "Error",
+      },
+      de: {
+        program_animations: "Programmanimationen",
+        anim_none: "Keine",
+        region_EU: "Europa",
+        region_US: "USA",
+        region_JP: "Japan",
+        region_AU: "Australien",
+        app_title: "3DS DSi Suite",
+        lang_header: "Sprache auswählen",
+        loading_msg: "Wird geladen",
+        next: "Weiter",
+        back: "Zurück",
+        region_header: "Region wählen",
+        region_sub: "Wähle Europa, USA, Japan oder Australien:",
+        active_region: "Region: {region}",
+        change_region: "Region ändern",
+        switch_to_nds: "Zu NDS + NSA Forwarder wechseln",
+        change_method: "Methode ändern",
+        usa_only_tag: "(USA only)",
+        method_header: "Installationsmethode wählen",
+        method_qr_title: "1. CIA per QR-Code (FBI / NSA / 3DS DL)",
+        method_qr_desc: "Erstellt für jede CIA-Datei der gewählten Region einen QR-Code für FBI, NSA oder 3DS DL.",
+        method_pc_title: "2. CIA über Computer / SD-Karte",
+        method_pc_desc: "Lädt .cia-Dateien der gewählten Region auf die SD-Karte (/cia) oder in den 'cia'-Ordner am PC.",
+        method_nds_title: "3. NDS + NSA Forwarder über Computer / SD-Karte",
+        method_nds_desc: "Lädt .nds-Dateien, optional NSA (QR, FTP & Forwarder-Erstellung) und TWiLight Menu++, inklusive Anleitung.",
+        tools_qr_header: "Optionale Tools: 3DS DL & NSA per QR-Code installieren",
+        tools_qr_sub:
+          "Vor dem Fortfahren kannst du 3DS DL und NSA mit FBI (Remote Install -> QR Code) installieren:\n" +
+          "• 3DS DL: sehr schnell für QR-Code-Downloads.\n" +
+          "• NSA: All-in-One FBI-Fork mit QR-Installation, integriertem FTP und Forwarder-Erstellung.",
+        tools_nsa_only_header: "Optionales Tool: NSA per QR-Code installieren",
+        tools_nsa_only_sub:
+          "Vor dem Fortfahren kannst du NSA mit FBI (Remote Install -> QR Code) installieren. " +
+          "NSA bietet integriertes FTP (ohne SD-Karte zu entfernen) und Forwarder-Erstellung für .nds-Dateien.",
+        tool_3dsdl_title: "3DS DL (v0.10.0) — Schneller QR-Downloader",
+        tool_nsa_title: "NSA (v1.1.6) — All-in-One (QR + FTP + Forwarders)",
+        continue_to_apps: "Weiter zu den DSi-Apps",
+        continue_setup: "Weiter",
+        qr_window_title: "QR-Code - {region}",
+        qr_hint: "Wähle ein Programm für den QR-Code (FBI / NSA -> Remote Install -> QR Code oder 3DS DL):",
+        save_qr_btn: "QR-Bild speichern",
+        qr_saved: "QR-Code gespeichert als:\n{path}",
+        pc_mode_header: "CIA-Einrichtung - {region}",
+        nds_mode_header: "NDS + NSA Forwarder - {region}",
+        pc_quick_title: "Schnellinstallation",
+        pc_quick_desc: "Lädt automatisch alle Dateien der gewählten Region herunter.",
+        pc_custom_title: "Benutzerdefinierte Installation",
+        pc_custom_desc: "Wähle aus, welche Programme heruntergeladen werden sollen.",
+        select_titles_header: "Programme auswählen ({region})",
+        select_all: "Alle auswählen",
+        deselect_all: "Alle abwählen",
+        no_selection: "Bitte wähle mindestens ein Programm aus.",
+        sd_not_found: "Zielpfad für SD-Karte oder PC-Ordner:",
+        confirm_dest: "Bestätigen und laden",
+        downloading: "Bereit: {name}",
+        done_title: "Fertig",
+        done_msg: "Download abgeschlossen!",
+        done_sub: "Zielpfad:\n{folder}",
+        err_title: "Fehler",
+      },
+      pt: {
+        program_animations: "Animações do programa",
+        anim_none: "Nenhuma",
+        region_EU: "Europa",
+        region_US: "EUA",
+        region_JP: "Japão",
+        region_AU: "Austrália",
+        app_title: "3DS DSi Suite",
+        lang_header: "Selecione o idioma",
+        loading_msg: "A carregar",
+        next: "Seguinte",
+        back: "Voltar",
+        region_header: "Escolha a região",
+        region_sub: "Selecione Europa, EUA, Japão ou Austrália:",
+        active_region: "Região: {region}",
+        change_region: "Alterar região",
+        switch_to_nds: "Mudar para NDS + Forwarder NSA",
+        change_method: "Alterar método",
+        usa_only_tag: "(USA only)",
+        method_qr_title: "1. CIA via Código QR (FBI / NSA / 3DS DL)",
+        method_qr_desc: "Gera um código QR para cada ficheiro CIA da região escolhida para ler com FBI, NSA ou 3DS DL.",
+        qr_hint: "Selecione um programa para ver o código QR (FBI / NSA -> Remote Install -> QR Code ou 3DS DL):",
+        done_msg: "Transferência concluída!",
+      },
+      pt_BR: {
+        program_animations: "Animações do programa",
+        anim_none: "Nenhuma",
+        region_EU: "Europa",
+        region_US: "EUA",
+        region_JP: "Japão",
+        region_AU: "Austrália",
+        app_title: "3DS DSi Suite",
+        lang_header: "Selecione o idioma",
+        loading_msg: "Carregando",
+        next: "Avançar",
+        back: "Voltar",
+        region_header: "Escolha a região",
+        region_sub: "Selecione Europa, EUA, Japão ou Austrália:",
+        active_region: "Região: {region}",
+        change_region: "Alterar região",
+        switch_to_nds: "Mudar para NDS + Forwarder NSA",
+        change_method: "Alterar método",
+        usa_only_tag: "(USA only)",
+        method_qr_title: "1. CIA via Código QR (FBI / NSA / 3DS DL)",
+        method_qr_desc: "Gera um código QR para cada arquivo CIA da região escolhida para escanear com FBI, NSA ou 3DS DL.",
+        qr_hint: "Selecione um programa para ver o código QR (FBI / NSA -> Remote Install -> QR Code ou 3DS DL):",
+        done_msg: "Download concluído!",
+      },
+      nl: {
+        program_animations: "Programma-animaties",
+        anim_none: "Geen",
+        region_EU: "Europa",
+        region_US: "VS",
+        region_JP: "Japan",
+        region_AU: "Australië",
+        app_title: "3DS DSi Suite",
+        lang_header: "Selecteer taal",
+        loading_msg: "Laden",
+        next: "Volgende",
+        back: "Terug",
+        region_header: "Kies de regio",
+        region_sub: "Selecteer Europa, VS, Japan of Australië:",
+        active_region: "Regio: {region}",
+        change_region: "Regio wijzigen",
+        switch_to_nds: "Naar NDS + NSA Forwarder",
+        change_method: "Methode wijzigen",
+        usa_only_tag: "(USA only)",
+        method_qr_title: "1. CIA via QR-code (FBI / NSA / 3DS DL)",
+        method_qr_desc: "Genereer een QR-code voor elk CIA-bestand van de gekozen regio om te scannen met FBI, NSA of 3DS DL.",
+        qr_hint: "Selecteer een programma voor de QR-code (FBI / NSA -> Remote Install -> QR Code of 3DS DL):",
+        done_msg: "Download voltooid!",
+      },
+      ja: {
+        program_animations: "プログラムアニメーション",
+        anim_none: "なし",
+        region_EU: "ヨーロッパ",
+        region_US: "USA",
+        region_JP: "日本",
+        region_AU: "オーストラリア",
+        app_title: "3DS DSi Suite",
+        lang_header: "言語を選択してください",
+        loading_msg: "読み込み中",
+        next: "次へ",
+        back: "戻る",
+        region_header: "リージョンを選択",
+        region_sub: "ヨーロッパ、USA、日本、オーストラリアから選択:",
+        active_region: "リージョン: {region}",
+        change_region: "リージョンを変更",
+        switch_to_nds: "NDS + NSA Forwarder に切替",
+        change_method: "方法を変更",
+        usa_only_tag: "(USA only)",
+        method_header: "インストール方法を選択",
+        method_qr_title: "1. QRコード経由でCIA (FBI / NSA / 3DS DL)",
+        method_qr_desc: "選択したリージョンのCIA用QRコードを生成し、FBI、NSA、または3DS DLで読み取ります。",
+        method_pc_title: "2. PC / SDカード経由でCIA",
+        method_pc_desc: "選択したリージョンの .cia ファイルをSDカード（/cia）またはPCの 'cia' フォルダにダウンロードします。",
+        method_nds_title: "3. PC / SDカード経由でNDS + NSA Forwarder",
+        method_nds_desc: "リージョン別の .nds ファイルをダウンロードし、任意でNSAやTWiLight Menu++を導入して手順を確認します。",
+        dsi_note: "注: 互換性のため、一部のリージョンでは代替ビルドが使用される場合があります。",
+        tools_qr_header: "推奨ツール: 3DS DL と NSA をQRコードでインストール",
+        tools_qr_sub:
+          "続行する前に、FBI（Remote Install -> QR Code）でQRコードを読み取り、3DS DL と NSA を3DSに導入できます:\n" +
+          "• 3DS DL: QRコードダウンロードが非常に高速です。\n" +
+          "• NSA: QRインストール、FTP転送、フォワーダー作成を備えたオールインワンFBIフォークです。",
+        tools_nsa_only_header: "推奨ツール: NSA をQRコードでインストール",
+        tools_nsa_only_sub:
+          "続行する前に、FBI（Remote Install -> QR Code）でQRコードを読み取り、NSA を3DSに導入できます。" +
+          "SDカードを抜かずにPCから .nds を送れるFTP機能とフォワーダー作成機能を備えています。",
+        tool_3dsdl_title: "3DS DL (v0.10.0) — 高速QRダウンローダー",
+        tool_nsa_title: "NSA (v1.1.6) — オールインワン (QR + FTP + Forwarders)",
+        continue_to_apps: "DSiアプリへ進む",
+        continue_setup: "続行",
+        qr_window_title: "QRコード - {region}",
+        qr_hint: "QRコードを表示するプログラムを選択 (FBI / NSA -> Remote Install -> QR Code または 3DS DL):",
+        save_qr_btn: "QR画像を保存",
+        qr_saved: "QRコードを保存しました:\n{path}",
+        pc_mode_header: "CIAセットアップ - {region}",
+        nds_mode_header: "NDS + NSA Forwarder セットアップ - {region}",
+        pc_quick_title: "クイックセットアップ",
+        pc_quick_desc: "選択したリージョンのすべてのファイルを自動でダウンロードします。",
+        pc_custom_title: "カスタムセットアップ",
+        pc_custom_desc: "ダウンロードするプログラムを個別に選択します。",
+        select_titles_header: "ダウンロードするプログラムを選択 ({region})",
+        select_all: "すべて選択",
+        deselect_all: "すべて解除",
+        no_selection: "少なくとも1つのプログラムを選択してください。",
+        prereq_header: "NSA と TWiLight Menu++ のセットアップ",
+        prereq_sub: "推奨: 3DSにNSA（QRコードまたはUniversal-Updater）とTWiLight Menu++を導入するか、下のNDSファイルと一緒にダウンロードしてください。",
+        prereq_uu_title: "推奨: .nds ファイルのみダウンロード（NSAはQR / TWiLight Menu++はUniversal-Updaterで導入）",
+        prereq_uu_desc: "ここでは選択した .nds ファイルのみをダウンロードし、その後QRコードからNSA、Universal-UpdaterからTWiLight Menu++を導入します。",
+        prereq_direct_title: "直接ダウンロード: NSA-v1.1.6.cia + TWiLightMenu-3DS.7z を含める",
+        prereq_direct_desc: ".nds ファイルと一緒に NSA-v1.1.6.cia と TWiLightMenu アーカイブをダウンロードします（最後にアーカイブを展開してください）。",
+        sd_not_found: "SDカードまたはPC上のフォルダのターゲットパス:",
+        confirm_dest: "確定してダウンロード",
+        downloading: "準備完了: {name}",
+        done_title: "完了",
+        done_msg: "ダウンロードが完了しました！",
+        done_sub: "ターゲットパス:\n{folder}",
+        nds_guide_title: "ワイヤレス転送 (NSA) とフォワーダー手順",
+        nds_guide_text:
+          "1. SDカードを抜かずにPCから .nds を転送（NSAメイン手順）:\n" +
+          "   3DSで NSA -> Remote Install -> FTP + Computer を開き、PCから接続して .nds を sd:/roms/nds にコピーします。\n\n" +
+          "2. 代替ワイヤレス手順（FileZilla + SpeedyFTP）:\n" +
+          "   3DSで SpeedyFTP を起動し、PCの FileZilla から sd:/roms/nds へ送信することもできます。\n\n" +
+          "3. NSAでHOMEメニューフォワーダーを作成:\n" +
+          "   NSA -> SD Card -> roms -> nds -> .nds ファイルを選択 -> Install in the HOME Menu。\n\n" +
+          "4. TWiLight Menu++: TWiLightMenu-3DS.7z をSDカードのルートに展開してください（またはUniversal-Updaterから導入）。",
+        err_title: "エラー",
+      },
+      ru: {
+        program_animations: "Анимации программы",
+        anim_none: "Нет",
+        region_EU: "Европа",
+        region_US: "США",
+        region_JP: "Япония",
+        region_AU: "Австралия",
+        app_title: "3DS DSi Suite",
+        lang_header: "Выберите язык",
+        loading_msg: "Загрузка",
+        next: "Далее",
+        back: "Назад",
+        region_header: "Выберите регион",
+        region_sub: "Выберите Европа, США, Япония или Австралия:",
+        active_region: "Регион: {region}",
+        change_region: "Изменить регион",
+        switch_to_nds: "Перейти к NDS + NSA Forwarder",
+        change_method: "Сменить способ",
+        usa_only_tag: "(USA only)",
+        method_header: "Выберите способ установки",
+        method_qr_title: "1. CIA через QR-код (FBI / NSA / 3DS DL)",
+        method_qr_desc: "Создать QR-код для каждого CIA выбранного региона для сканирования через FBI, NSA или 3DS DL.",
+        method_pc_title: "2. CIA через ПК / SD-карту",
+        method_pc_desc: "Скачать файлы .cia выбранного региона на SD-карту (/cia) или в папку 'cia' на ПК.",
+        method_nds_title: "3. NDS + NSA Forwarder через ПК / SD-карту",
+        method_nds_desc: "Скачать файлы .nds, при необходимости добавить NSA и TWiLight Menu++ и посмотреть инструкцию.",
+        dsi_note: "Примечание: для совместимости в некоторых регионах используются альтернативные сборки.",
+        tools_qr_header: "Рекомендуемые инструменты: установка 3DS DL и NSA по QR-коду",
+        tools_qr_sub:
+          "Перед продолжением вы можете установить 3DS DL и NSA на 3DS, отсканировав эти QR-коды через FBI " +
+          "(Remote Install -> QR Code):\n" +
+          "• 3DS DL: очень быстрая загрузка по QR-коду.\n" +
+          "• NSA: универсальный форк FBI с установкой по QR, встроенным FTP и созданием форвардеров.",
+        tools_nsa_only_header: "Рекомендуемый инструмент: установка NSA по QR-коду",
+        tools_nsa_only_sub:
+          "Перед продолжением вы можете установить NSA на 3DS через FBI (Remote Install -> QR Code). " +
+          "NSA умеет передавать .nds по FTP без извлечения SD-карты и создавать форвардеры.",
+        tool_3dsdl_title: "3DS DL (v0.10.0) — Быстрый QR-загрузчик",
+        tool_nsa_title: "NSA (v1.1.6) — Всё в одном (QR + FTP + Forwarders)",
+        continue_to_apps: "Перейти к приложениям DSi",
+        continue_setup: "Продолжить",
+        qr_window_title: "QR-код - {region}",
+        qr_hint: "Выберите программу для просмотра QR-кода (FBI / NSA -> Remote Install -> QR Code или 3DS DL):",
+        save_qr_btn: "Сохранить QR-изображение",
+        qr_saved: "QR-код сохранён как:\n{path}",
+        pc_mode_header: "Настройка CIA - {region}",
+        nds_mode_header: "Настройка NDS + NSA Forwarder - {region}",
+        pc_quick_title: "Быстрая настройка",
+        pc_quick_desc: "Автоматически загружает все файлы выбранного региона.",
+        pc_custom_title: "Выборочная настройка",
+        pc_custom_desc: "Выберите программы для загрузки для выбранного региона.",
+        select_titles_header: "Выберите программы для загрузки ({region})",
+        select_all: "Выбрать все",
+        deselect_all: "Снять выбор",
+        no_selection: "Выберите хотя бы одну программу.",
+        prereq_header: "Настройка NSA и TWiLight Menu++",
+        prereq_sub: "Рекомендуется установить NSA (по QR-коду или через Universal-Updater) и TWiLight Menu++ на 3DS либо скачать их здесь вместе с файлами NDS.",
+        prereq_uu_title: "Рекомендуется: скачать только .nds (NSA по QR / TWiLight Menu++ через Universal-Updater)",
+        prereq_uu_desc: "Скачайте здесь только выбранные .nds, затем установите NSA по QR-коду и TWiLight Menu++ через Universal-Updater.",
+        prereq_direct_title: "Прямая загрузка: добавить NSA-v1.1.6.cia + TWiLightMenu-3DS.7z",
+        prereq_direct_desc: "Скачать NSA-v1.1.6.cia и архив TWiLight Menu++ вместе с .nds (распакуйте архив в конце).",
+        sd_not_found: "Целевой путь для SD-карты или папки ПК:",
+        confirm_dest: "Подтвердить и скачать",
+        downloading: "Готово: {name}",
+        done_title: "Готово",
+        done_msg: "Загрузка завершена!",
+        done_sub: "Целевой путь:\n{folder}",
+        nds_guide_title: "Инструкция по беспроводной передаче (NSA) и форвардерам",
+        nds_guide_text:
+          "1. Передача .nds с ПК без извлечения SD-карты (Основной способ через NSA):\n" +
+          "   Откройте NSA на 3DS -> Remote Install -> FTP + Computer, подключитесь с ПК и скопируйте .nds в sd:/roms/nds.\n\n" +
+          "2. Альтернативный беспроводной способ (FileZilla + SpeedyFTP):\n" +
+          "   Также можно запустить SpeedyFTP на 3DS и отправить .nds в sd:/roms/nds через FileZilla на ПК.\n\n" +
+          "3. Создание форвардеров в меню HOME через NSA:\n" +
+          "   Откройте NSA -> SD Card -> roms -> nds -> выберите файл .nds -> Install in the HOME Menu.\n\n" +
+          "4. TWiLight Menu++: распакуйте TWiLightMenu-3DS.7z в корень SD-карты (или установите через Universal-Updater).",
+        err_title: "Ошибка",
+      },
+    };
+
+    BASE_STRINGS.en_US = Object.assign({}, BASE_STRINGS.en);
+    BASE_STRINGS.en_AU = Object.assign({}, BASE_STRINGS.en);
+
+    // =========================================================================
+    // APP STATE & ROUTE KEYS
+    // =========================================================================
+    const state = {
+      lang: "en",
+      regionCode: "EU",
+      flowMode: "cia", // "cia" or "nds"
+      selectedTitles: [...TITLES_ORDER],
+      includeForwarderPack: false,
+      destFolder: "cia",
+      transitionMode: "glide",
+      regionReturnRoute: "language",
+      toolsQrConfig: {
+        backRoute: "method",
+        nextRoute: "qr",
+        nsaOnly: false,
+        nextLabelKey: "continue_to_apps",
+      },
+      customReturnRoute: "pc-mode",
+      forwarderReturnRoute: "tools-qr",
+      destinationReturnRoute: "pc-mode",
+      selectedQrIndex: 0,
+      customChecked: new Set(TITLES_ORDER),
+    };
+
+    const COPY_URL_REGISTRY = [];
+
+    function registerCopyUrl(url) {
+      const idx = COPY_URL_REGISTRY.length;
+      COPY_URL_REGISTRY.push(String(url || ""));
+      return idx;
+    }
+
+    function copyUrlByIndex(idx) {
+      copyText(COPY_URL_REGISTRY[idx] || "");
+    }
+
+    function navigateTo(routeKey) {
+      switch (routeKey) {
+        case "language":
+          showLanguageScreen();
+          break;
+        case "region":
+          showRegionScreen(state.regionReturnRoute);
+          break;
+        case "method":
+          showMethodScreen();
+          break;
+        case "pc-mode":
+          showPcModeScreen();
+          break;
+        case "nds-mode":
+          showNdsModeScreen();
+          break;
+        case "qr":
+          showQrScreen();
+          break;
+        case "tools-qr":
+          showToolsQrScreen(state.toolsQrConfig);
+          break;
+        case "custom":
+          showCustomSelectionScreen();
+          break;
+        case "forwarder-choice":
+          showForwarderChoiceScreen(state.forwarderReturnRoute);
+          break;
+        case "destination":
+          showDestinationScreen(state.destinationReturnRoute);
+          break;
+        case "download":
+          startDownloadProcess();
+          break;
+        case "done":
+          showDoneScreen();
+          break;
+        default:
+          showMethodScreen();
+      }
+    }
+
+    function t(key, params = {}) {
+      const langDict = BASE_STRINGS[state.lang] || BASE_STRINGS.en;
+      let raw =
+        langDict[key] !== undefined
+          ? langDict[key]
+          : BASE_STRINGS.en[key] !== undefined
+            ? BASE_STRINGS.en[key]
+            : key;
+      for (const [k, v] of Object.entries(params)) {
+        raw = raw.replaceAll(`{${k}}`, String(v));
+      }
+      return raw;
+    }
+
+    function regionLabel(code) {
+      return t(`region_${code}`);
+    }
+
+    function titleDisplayName(title, regionCode = state.regionCode) {
+      if (state.flowMode === "nds") return title;
+      const usaOnly = CIA_REGIONS_DATA[regionCode]?.usaOnlyTitles || new Set();
+      if (usaOnly.has(title)) {
+        return `${title} ${t("usa_only_tag")}`;
+      }
+      return title;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function copyText(text) {
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(
+          () => showToast("Copied to clipboard"),
+          () => fallbackCopy(text)
+        );
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Copied to clipboard");
+      } catch (_e) {
+        showToast(text);
+      }
+    }
+
+    function buildFallbackQrMatrix(text) {
+      const n = 25;
+      const matrix = Array.from({ length: n }, () => Array(n).fill(false));
+      const reserved = Array.from({ length: n }, () => Array(n).fill(false));
+
+      const placeFinder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= n || cc < 0 || cc >= n) continue;
+            const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+            const inCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            matrix[rr][cc] = inBox && (onBorder || inCenter);
+            reserved[rr][cc] = true;
+          }
+        }
+      };
+
+      placeFinder(0, 0);
+      placeFinder(0, n - 7);
+      placeFinder(n - 7, 0);
+
+      for (let i = 8; i < n - 8; i++) {
+        const bit = i % 2 === 0;
+        matrix[6][i] = bit;
+        reserved[6][i] = true;
+        matrix[i][6] = bit;
+        reserved[i][6] = true;
+      }
+
+      const bytes = [];
+      for (let i = 0; i < text.length; i++) {
+        const code = text.charCodeAt(i);
+        bytes.push((code >> 8) & 0xff, code & 0xff);
+      }
+      if (!bytes.length) bytes.push(0x33, 0x44);
+
+      let hash = 2166136261;
+      for (let i = 0; i < bytes.length; i++) {
+        hash ^= bytes[i];
+        hash = Math.imul(hash, 16777619);
+      }
+
+      let bitPos = 0;
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (reserved[r][c]) continue;
+          const b = bytes[bitPos % bytes.length];
+          const shift = (bitPos * 3 + ((hash >>> (bitPos % 24)) & 7)) % 8;
+          const val = (((b >> shift) ^ ((r * 7 + c * 13 + (hash >>> bitPos)) & 1)) & 1) === 1;
+          matrix[r][c] = val;
+          bitPos++;
+        }
+      }
+      return matrix;
+    }
+
+    function renderFallbackQrCanvas(containerEl, url, sizePx) {
+      const matrix = buildFallbackQrMatrix(String(url || ""));
+      const count = matrix.length;
+      const quiet = 2;
+      const totalCells = count + quiet * 2;
+      const cellPx = Math.max(2, Math.floor(sizePx / totalCells));
+      const actualSize = cellPx * totalCells;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = actualSize;
+      canvas.height = actualSize;
+      canvas.style.width = `${actualSize}px`;
+      canvas.style.height = `${actualSize}px`;
+      canvas.style.display = "block";
+
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, actualSize, actualSize);
+      ctx.fillStyle = "#000000";
+
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (matrix[r][c]) {
+            ctx.fillRect((c + quiet) * cellPx, (r + quiet) * cellPx, cellPx, cellPx);
+          }
+        }
+      }
+
+      containerEl.innerHTML = "";
+      containerEl.appendChild(canvas);
+    }
+
+    function renderQrInto(containerEl, url, sizePx) {
+      if (!containerEl) return;
+      containerEl.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        try {
+          new QRCode(containerEl, {
+            text: url,
+            width: sizePx,
+            height: sizePx,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M,
+          });
+          setTimeout(() => {
+            const hasCanvasOrImg = containerEl.querySelector("canvas") || containerEl.querySelector("img");
+            if (!hasCanvasOrImg) {
+              renderFallbackQrCanvas(containerEl, url, sizePx);
+            }
+          }, 0);
+          return;
+        } catch (_e) {
+          renderFallbackQrCanvas(containerEl, url, sizePx);
+          return;
+        }
+      }
+      renderFallbackQrCanvas(containerEl, url, sizePx);
+    }
+
+    function downloadCurrentQrPng() {
+      const wrap = document.getElementById("mainQrCanvas");
+      if (!wrap) return;
+      const canvas = wrap.querySelector("canvas");
+      const img = wrap.querySelector("img");
+      const title = TITLES_ORDER[state.selectedQrIndex] || "QR";
+      const suffix =
+        state.flowMode === "cia" &&
+        (CIA_REGIONS_DATA[state.regionCode]?.usaOnlyTitles || new Set()).has(title)
+          ? "US"
+          : state.regionCode;
+      const filename = `${title.replaceAll(" ", "_")}_${suffix}_QR.png`;
+
+      let dataUrl = null;
+      if (canvas) {
+        dataUrl = canvas.toDataURL("image/png");
+      } else if (img && img.src) {
+        dataUrl = img.src;
+      }
+
+      if (!dataUrl) return;
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast(t("qr_saved", { path: filename }));
+    }
+
+    function buildSectionHeaderHtml(titleText, subtitleText = null) {
+      return `
+        <div class="section-header">
+          <div class="section-title-row">
+            <div class="accent-pill"></div>
+            <div class="section-title">${escapeHtml(titleText)}</div>
+          </div>
+          ${subtitleText ? `<div class="section-subtitle">${escapeHtml(subtitleText)}</div>` : ""}
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function renderTopBar(options = {}) {
+      const { showNdsSwitch = true } = options;
+      const container = document.getElementById("topBarContainer");
+      if (!container) return;
+      const fxOptions = [
+        ["glide", "glide"],
+        ["drop", "drop"],
+        ["zoom", "zoom"],
+        ["wipe", "wipe"],
+        ["none", t("anim_none")],
+      ];
+
+      container.innerHTML = `
+        <div class="top-bar">
+          <div class="top-bar-left">
+            <div class="region-pill">
+              <span class="flag-badge">${escapeHtml(state.regionCode)}</span>
+              <span>${escapeHtml(t("active_region", { region: regionLabel(state.regionCode) }))}</span>
+            </div>
+          </div>
+          <div class="top-bar-right">
+            <label class="fx-control">
+              <span>${escapeHtml(t("program_animations"))}</span>
+              <select id="topFxSelect" class="clean-select" onchange="onChangeTransitionMode(this.value)">
+                ${fxOptions
+                  .map(
+                    ([val, lbl]) =>
+                      `<option value="${val}" ${state.transitionMode === val ? "selected" : ""}>${escapeHtml(lbl)}</option>`
+                  )
+                  .join("")}
+              </select>
+            </label>
+            <button class="btn btn-sec btn-sm" type="button" onclick="safeRun(openRegionFromTopBar)">${escapeHtml(t("change_region"))}</button>
+            <button class="btn btn-sec btn-sm" type="button" onclick="safeRun(showMethodScreen)">${escapeHtml(t("change_method"))}</button>
+            ${
+              showNdsSwitch && state.flowMode !== "nds"
+                ? `<button class="btn btn-sec btn-sm" type="button" onclick="safeRun(switchToNdsFlow)">${escapeHtml(t("switch_to_nds"))}</button>`
+                : ""
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function hideTopBar() {
+      const container = document.getElementById("topBarContainer");
+      if (container) container.innerHTML = "";
+    }
+
+    function onChangeTransitionMode(val) {
+      state.transitionMode = val;
+    }
+
+    // FIX: Se si cambia regione dal terzo metodo (NDS), il ritorno dopo la scelta
+    // della regione deve riportare a "nds-mode" senza intrappolare Indietro/Avanti.
+    function openRegionFromTopBar() {
+      if (state.flowMode === "nds") {
+        showRegionScreen("nds-mode");
+      } else {
+        showRegionScreen("method");
+      }
+    }
+
+    function activateScreen(screenId) {
+      document.title = t("app_title");
+      const fxClass =
+        state.transitionMode === "none" ? "fx-none" : `fx-${state.transitionMode}`;
+
+      document.querySelectorAll(".screen").forEach((el) => {
+        el.classList.remove("active", "fx-glide", "fx-drop", "fx-zoom", "fx-wipe", "fx-none");
+      });
+
+      const target = document.getElementById(screenId);
+      if (!target) return;
+      void target.offsetWidth;
+      target.classList.add("active", fxClass);
+    }
+
+    // =========================================================================
+    // 1. LANGUAGE SCREEN
+    // =========================================================================
+    function showLanguageScreen() {
+      hideTopBar();
+      document.getElementById("langHeader").textContent = t("lang_header");
+      document.getElementById("langNextBtn").textContent = t("next");
+
+      const combo = document.getElementById("langCombo");
+      combo.innerHTML = LANGUAGES.map(
+        ([code, label]) =>
+          `<option value="${escapeHtml(code)}" ${state.lang === code ? "selected" : ""}>${escapeHtml(label)}</option>`
+      ).join("");
+      combo.onchange = () => safeRun(() => selectLanguage(combo.value));
+
+      const flagsGrid = document.getElementById("flagsGrid");
+      flagsGrid.innerHTML = LANGUAGES.map(
+        ([code, label, badge]) => `
+          <div id="lang-tile-${code}" class="clean-card alt hoverable lang-tile ${state.lang === code ? "selected" : ""}" onclick="safeRun(() => selectLanguage('${code}'))">
+            <div class="card-body">
+              <span class="flag-badge">${escapeHtml(badge)}</span>
+              <span class="lang-tile-label">${escapeHtml(label)}</span>
+            </div>
+          </div>
+        `
+      ).join("");
+
+      updateLangBadge();
+      activateScreen("screen-language");
+    }
+
+    function updateLangBadge() {
+      const found = LANGUAGES.find(([c]) => c === state.lang);
+      document.getElementById("langSelectorBadge").textContent = found ? found[2] : "EN";
+    }
+
+    function selectLanguage(code) {
+      state.lang = code;
+      document.title = t("app_title");
+      document.getElementById("langHeader").textContent = t("lang_header");
+      document.getElementById("langNextBtn").textContent = t("next");
+      const combo = document.getElementById("langCombo");
+      if (combo) combo.value = code;
+      updateLangBadge();
+
+      LANGUAGES.forEach(([c]) => {
+        const el = document.getElementById(`lang-tile-${c}`);
+        if (el) el.classList.toggle("selected", c === code);
+      });
+    }
+
+    function goToLoadingFromLang() {
+      state.regionReturnRoute = "language";
+      showLoadingScreen("region");
+    }
+
+    // =========================================================================
+    // 0. LOADING SCREEN
+    // =========================================================================
+    let _loadingTimer1 = null;
+    let _loadingTimer2 = null;
+    let _loadingTimeout = null;
+
+    function showLoadingScreen(nextRoute) {
+      clearInterval(_loadingTimer1);
+      clearInterval(_loadingTimer2);
+      clearTimeout(_loadingTimeout);
+
+      hideTopBar();
+      const baseMsg = t("loading_msg");
+      const lbl = document.getElementById("loadingLabel");
+      const bar = document.getElementById("loadingProgressBar");
+      lbl.textContent = baseMsg;
+      bar.style.width = "10%";
+
+      activateScreen("screen-loading");
+
+      const dots = ["", ".", "..", "..."];
+      let dIdx = 0;
+      _loadingTimer1 = setInterval(() => {
+        dIdx = (dIdx + 1) % dots.length;
+        lbl.textContent = `${baseMsg}${dots[dIdx]}`;
+      }, 220);
+
+      let pct = 20;
+      _loadingTimer2 = setInterval(() => {
+        pct = Math.min(100, pct + 35);
+        bar.style.width = `${pct}%`;
+        if (pct >= 100) {
+          clearInterval(_loadingTimer2);
+          clearInterval(_loadingTimer1);
+          _loadingTimeout = setTimeout(() => {
+            safeRun(() => navigateTo(nextRoute));
+          }, 90);
+        }
+      }, 95);
+    }
+
+    // =========================================================================
+    // 2. REGION SCREEN
+    // =========================================================================
+    function showRegionScreen(returnRoute = "language") {
+      hideTopBar();
+      state.regionReturnRoute = returnRoute || "language";
+
+      document.getElementById("regionHeaderBlock").innerHTML = buildSectionHeaderHtml(
+        t("region_header"),
+        t("region_sub")
+      );
+      document.getElementById("regionBackBtn").textContent = t("back");
+      document.getElementById("regionNextBtn").textContent = t("next");
+
+      const grid = document.getElementById("regionGrid");
+      grid.innerHTML = ["EU", "US", "JP", "AU"]
+        .map(
+          (code) => `
+            <div id="reg-card-${code}" class="clean-card hoverable ${state.regionCode === code ? "selected" : ""}" onclick="safeRun(() => chooseRegionCard('${code}'))">
+              <div class="card-stripe"></div>
+              <div class="card-body">
+                <div class="region-card-top">
+                  <div class="region-left">
+                    <span class="flag-badge">${code}</span>
+                    <span>${escapeHtml(regionLabel(code))}</span>
+                  </div>
+                  <span class="region-code-tag">${code}</span>
+                </div>
+              </div>
+            </div>
+          `
+        )
+        .join("");
+
+      activateScreen("screen-region");
+    }
+
+    function chooseRegionCard(code) {
+      state.regionCode = code;
+      ["EU", "US", "JP", "AU"].forEach((c) => {
+        const el = document.getElementById(`reg-card-${c}`);
+        if (el) el.classList.toggle("selected", c === code);
+      });
+    }
+
+    // FIX: Indietro dalla selezione regione porta sempre a "method" se arriviamo da "nds-mode"
+    // oppure a state.regionReturnRoute, resettando flowMode se si torna al menu metodi.
+    function goBackFromRegion() {
+      const target = state.regionReturnRoute || "language";
+      if (target === "nds-mode") {
+        state.flowMode = "cia";
+        showMethodScreen();
+        return;
+      }
+      navigateTo(target);
+    }
+
+    // FIX: Avanti dalla selezione regione porta sempre al menu dei metodi (o a nds-mode se esplicitamente richiesto)
+    // e non riapre ciclicamente il terzo metodo.
+    function confirmRegion() {
+      if (state.regionReturnRoute === "nds-mode") {
+        state.flowMode = "nds";
+        showNdsModeScreen();
+      } else {
+        state.flowMode = "cia";
+        showMethodScreen();
+      }
+    }
+
+    // =========================================================================
+    // 3. METHOD SCREEN
+    // =========================================================================
+    function showMethodScreen() {
+      state.flowMode = "cia";
+      renderTopBar({ showNdsSwitch: false });
+
+      document.getElementById("methodHeaderBlock").innerHTML = buildSectionHeaderHtml(t("method_header"));
+      document.getElementById("methodQrTitle").textContent = t("method_qr_title");
+      document.getElementById("methodQrDesc").textContent = t("method_qr_desc");
+      document.getElementById("methodPcTitle").textContent = t("method_pc_title");
+      document.getElementById("methodPcDesc").textContent = t("method_pc_desc");
+      document.getElementById("methodNdsTitle").textContent = t("method_nds_title");
+      document.getElementById("methodNdsDesc").textContent = t("method_nds_desc");
+      document.getElementById("methodSuiteCardTitle").textContent = t("app_title");
+      document.getElementById("dsiNoteText").textContent = t("dsi_note");
+      document.getElementById("methodBackBtn").textContent = t("back");
+
+      document.querySelectorAll(".method-next-btn").forEach((btn) => {
+        btn.textContent = t("next");
+      });
+
+      activateScreen("screen-method");
+    }
+
+    function handleMethodBack() {
+      state.flowMode = "cia";
+      showRegionScreen("language");
+    }
+
+    function openQrFlow() {
+      state.flowMode = "cia";
+      showToolsQrScreen({
+        backRoute: "method",
+        nextRoute: "qr",
+        nsaOnly: false,
+        nextLabelKey: "continue_to_apps",
+      });
+    }
+
+    function switchToNdsFlow() {
+      state.flowMode = "nds";
+      showNdsModeScreen();
+    }
+
+    // =========================================================================
+    // OPTIONAL TOOLS QR SCREEN
+    // =========================================================================
+    function showToolsQrScreen(cfg) {
+      state.toolsQrConfig = Object.assign({}, cfg);
+      renderTopBar({ showNdsSwitch: state.flowMode !== "nds" });
+
+      const headerKey = cfg.nsaOnly ? "tools_nsa_only_header" : "tools_qr_header";
+      const subKey = cfg.nsaOnly ? "tools_nsa_only_sub" : "tools_qr_sub";
+
+      document.getElementById("toolsQrHeaderBlock").innerHTML = buildSectionHeaderHtml(
+        t(headerKey),
+        t(subKey)
+      );
+      document.getElementById("toolsQrBackBtn").textContent = t("back");
+      document.getElementById("toolsQrNextBtn").textContent = t(cfg.nextLabelKey || "continue_setup");
+
+      const tools = cfg.nsaOnly
+        ? [[t("tool_nsa_title"), NSA_CIA_URL]]
+        : [
+            [t("tool_3dsdl_title"), THREEDSDL_CIA_URL],
+            [t("tool_nsa_title"), NSA_CIA_URL],
+          ];
+
+      const grid = document.getElementById("toolsQrGrid");
+      grid.innerHTML = tools
+        .map(
+          ([title, url], idx) => {
+            const copyIdx = registerCopyUrl(url);
+            return `
+              <div class="clean-card">
+                <div class="card-stripe"></div>
+                <div class="card-body">
+                  <div class="card-title">${escapeHtml(title)}</div>
+                  <div class="tool-center">
+                    <div class="qr-box-wrap">
+                      <div id="toolQrCanvas-${idx}"></div>
+                    </div>
+                    <button class="btn btn-sec btn-sm" type="button" onclick="copyUrlByIndex(${copyIdx})">Copy URL</button>
+                  </div>
+                  <input type="text" class="url-readonly-input" value="${escapeHtml(url)}" readonly />
+                </div>
+              </div>
+            `;
+          }
+        )
+        .join("");
+
+      tools.forEach(([, url], idx) => {
+        const target = document.getElementById(`toolQrCanvas-${idx}`);
+        renderQrInto(target, url, 156);
+      });
+
+      activateScreen("screen-tools-qr");
+    }
+
+    function handleToolsQrBack() {
+      navigateTo(state.toolsQrConfig.backRoute || "method");
+    }
+
+    function handleToolsQrNext() {
+      navigateTo(state.toolsQrConfig.nextRoute || "qr");
+    }
+
+    // =========================================================================
+    // METHOD 1: QR CODE PER CIA
+    // =========================================================================
+    function showQrScreen() {
+      state.flowMode = "cia";
+      renderTopBar({ showNdsSwitch: true });
+
+      document.getElementById("qrHeaderBlock").innerHTML = buildSectionHeaderHtml(
+        t("qr_window_title", { region: regionLabel(state.regionCode) }),
+        t("qr_hint")
+      );
+      document.getElementById("saveQrBtn").textContent = t("save_qr_btn");
+      document.getElementById("qrBackBtn").textContent = t("back");
+
+      const listEl = document.getElementById("qrTitleListbox");
+      listEl.innerHTML = TITLES_ORDER.map(
+        (title, idx) => `
+          <div id="qr-item-${idx}" class="title-list-item ${state.selectedQrIndex === idx ? "active" : ""}" onclick="safeRun(() => selectQrTitle(${idx}))">
+            ${escapeHtml(titleDisplayName(title))}
+          </div>
+        `
+      ).join("");
+
+      selectQrTitle(state.selectedQrIndex || 0);
+      activateScreen("screen-qr");
+    }
+
+    function selectQrTitle(idx) {
+      state.selectedQrIndex = idx;
+      TITLES_ORDER.forEach((_, i) => {
+        const item = document.getElementById(`qr-item-${i}`);
+        if (item) item.classList.toggle("active", i === idx);
+      });
+
+      const title = TITLES_ORDER[idx];
+      const url = CIA_REGIONS_DATA[state.regionCode].items[title];
+      const usaOnly = CIA_REGIONS_DATA[state.regionCode].usaOnlyTitles.has(title);
+      const suffix = usaOnly ? "US" : state.regionCode;
+
+      document.getElementById("qrSelectedSuffixPill").textContent = suffix;
+      document.getElementById("qrSelectedAppName").textContent = titleDisplayName(title);
+      document.getElementById("qrUrlInput").value = url;
+
+      renderQrInto(document.getElementById("mainQrCanvas"), url, 192);
+    }
+
+    // =========================================================================
+    // METHOD 2 & 3: QUICK VS CUSTOM SETUP
+    // =========================================================================
+    function showPcModeScreen() {
+      state.flowMode = "cia";
+      renderTopBar({ showNdsSwitch: true });
+
+      document.getElementById("modeHeaderBlock").innerHTML = buildSectionHeaderHtml(
+        t("pc_mode_header", { region: regionLabel(state.regionCode) })
+      );
+      document.getElementById("modeQuickTitle").textContent = t("pc_quick_title");
+      document.getElementById("modeQuickDesc").textContent = t("pc_quick_desc");
+      document.getElementById("modeCustomTitle").textContent = t("pc_custom_title");
+      document.getElementById("modeCustomDesc").textContent = t("pc_custom_desc");
+      document.getElementById("modeQuickBtn").textContent = t("next");
+      document.getElementById("modeCustomBtn").textContent = t("next");
+      document.getElementById("modeBackBtn").textContent = t("back");
+
+      activateScreen("screen-mode");
+    }
+
+    function showNdsModeScreen() {
+      state.flowMode = "nds";
+      renderTopBar({ showNdsSwitch: false });
+
+      document.getElementById("modeHeaderBlock").innerHTML = buildSectionHeaderHtml(
+        t("nds_mode_header", { region: regionLabel(state.regionCode) })
+      );
+      document.getElementById("modeQuickTitle").textContent = t("pc_quick_title");
+      document.getElementById("modeQuickDesc").textContent = t("pc_quick_desc");
+      document.getElementById("modeCustomTitle").textContent = t("pc_custom_title");
+      document.getElementById("modeCustomDesc").textContent = t("pc_custom_desc");
+      document.getElementById("modeQuickBtn").textContent = t("next");
+      document.getElementById("modeCustomBtn").textContent = t("next");
+      document.getElementById("modeBackBtn").textContent = t("back");
+
+      activateScreen("screen-mode");
+    }
+
+    // FIX: Dal terzo metodo (NDS -> Configurazione Rapida / Personalizzata),
+    // cliccando "Indietro" si torna direttamente al menu principale dei metodi (showMethodScreen)
+    // e si azzera flowMode a "cia" così non si innesca alcun loop con la regione o col terzo metodo.
+    function handleModeBack() {
+      state.flowMode = "cia";
+      showMethodScreen();
+    }
+
+    function handleQuickSetup() {
+      state.selectedTitles = [...TITLES_ORDER];
+      if (state.flowMode === "cia") {
+        state.includeForwarderPack = false;
+        state.destinationReturnRoute = "pc-mode";
+        showToolsQrScreen({
+          backRoute: "pc-mode",
+          nextRoute: "destination",
+          nsaOnly: false,
+          nextLabelKey: "continue_setup",
+        });
+      } else {
+        state.forwarderReturnRoute = "nds-mode";
+        showToolsQrScreen({
+          backRoute: "nds-mode",
+          nextRoute: "forwarder-choice",
+          nsaOnly: true,
+          nextLabelKey: "continue_setup",
+        });
+      }
+    }
+
+    function showCustomSelectionScreen() {
+      state.customReturnRoute = state.flowMode === "nds" ? "nds-mode" : "pc-mode";
+      renderTopBar({ showNdsSwitch: state.flowMode !== "nds" });
+
+      document.getElementById("customHeaderBlock").innerHTML = buildSectionHeaderHtml(
+        t("select_titles_header", { region: regionLabel(state.regionCode) })
+      );
+      const notice = document.getElementById("customNotice");
+      if (notice) {
+        notice.textContent = "";
+        notice.classList.remove("show");
+      }
+      document.getElementById("selectAllBtn").textContent = t("select_all");
+      document.getElementById("deselectAllBtn").textContent = t("deselect_all");
+      document.getElementById("customBackBtn").textContent = t("back");
+      document.getElementById("customNextBtn").textContent = t("next");
+
+      const grid = document.getElementById("customTitlesGrid");
+      grid.innerHTML = TITLES_ORDER.map((title, idx) => {
+        const checked = state.customChecked.has(title);
+        return `
+          <div id="custom-card-${idx}" class="clean-card ${checked ? "selected" : ""}">
+            <div class="card-stripe"></div>
+            <div class="card-body">
+              <label class="title-check-label">
+                <input type="checkbox" ${checked ? "checked" : ""} onchange="safeRun(() => toggleCustomTitleByIndex(${idx}, this.checked))" />
+                <span>${escapeHtml(titleDisplayName(title))}</span>
+              </label>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      activateScreen("screen-custom");
+    }
+
+    function toggleCustomTitleByIndex(idx, isChecked) {
+      const title = TITLES_ORDER[idx];
+      if (!title) return;
+      if (isChecked) {
+        state.customChecked.add(title);
+      } else {
+        state.customChecked.delete(title);
+      }
+      const card = document.getElementById(`custom-card-${idx}`);
+      if (card) card.classList.toggle("selected", isChecked);
+      const notice = document.getElementById("customNotice");
+      if (notice && state.customChecked.size > 0) {
+        notice.textContent = "";
+        notice.classList.remove("show");
+      }
+    }
+
+    function setAllTitles(val) {
+      if (val) {
+        state.customChecked = new Set(TITLES_ORDER);
+      } else {
+        state.customChecked.clear();
+      }
+      showCustomSelectionScreen();
+    }
+
+    function handleCustomBack() {
+      navigateTo(state.customReturnRoute || "pc-mode");
+    }
+
+    function confirmCustomSelection() {
+      const chosen = TITLES_ORDER.filter((title) => state.customChecked.has(title));
+      if (!chosen.length) {
+        const notice = document.getElementById("customNotice");
+        if (notice) {
+          notice.textContent = t("no_selection");
+          notice.classList.add("show");
+        }
+        return;
+      }
+      state.selectedTitles = chosen;
+
+      if (state.flowMode === "nds") {
+        state.forwarderReturnRoute = "custom";
+        showToolsQrScreen({
+          backRoute: "custom",
+          nextRoute: "forwarder-choice",
+          nsaOnly: true,
+          nextLabelKey: "continue_setup",
+        });
+      } else {
+        state.includeForwarderPack = false;
+        state.destinationReturnRoute = "custom";
+        showToolsQrScreen({
+          backRoute: "custom",
+          nextRoute: "destination",
+          nsaOnly: false,
+          nextLabelKey: "continue_setup",
+        });
+      }
+    }
+
+    // =========================================================================
+    // NDS FORWARDER CHOICE SCREEN
+    // =========================================================================
+    function showForwarderChoiceScreen(returnRoute) {
+      state.forwarderReturnRoute = returnRoute || "nds-mode";
+      renderTopBar({ showNdsSwitch: false });
+
+      document.getElementById("forwarderHeaderBlock").innerHTML = buildSectionHeaderHtml(
+        t("prereq_header"),
+        t("prereq_sub")
+      );
+      document.getElementById("prereqUuTitle").textContent = t("prereq_uu_title");
+      document.getElementById("prereqUuDesc").textContent = t("prereq_uu_desc");
+      document.getElementById("prereqDirectTitle").textContent = t("prereq_direct_title");
+      document.getElementById("prereqDirectDesc").textContent = t("prereq_direct_desc");
+      document.getElementById("prereqUuBtn").textContent = t("next");
+      document.getElementById("prereqDirectBtn").textContent = t("next");
+      document.getElementById("forwarderBackBtn").textContent = t("back");
+
+      activateScreen("screen-forwarder-choice");
+    }
+
+    function handleForwarderBack() {
+      navigateTo(state.forwarderReturnRoute || "nds-mode");
+    }
+
+    function chooseForwarderOption(includePack) {
+      state.includeForwarderPack = includePack;
+      state.destinationReturnRoute = "forwarder-choice";
+      showDestinationScreen("forwarder-choice");
+    }
+
+    // =========================================================================
+    // DESTINATION SCREEN
+    // =========================================================================
+    function defaultDestForCurrentFlow() {
+      return state.flowMode === "nds" ? "sd:/" : "cia";
+    }
+
+    function showDestinationScreen(returnRoute) {
+      state.destinationReturnRoute = returnRoute || (state.flowMode === "nds" ? "forwarder-choice" : "pc-mode");
+      renderTopBar({ showNdsSwitch: state.flowMode !== "nds" });
+
+      state.destFolder = defaultDestForCurrentFlow();
+      document.getElementById("destPromptText").textContent = t("sd_not_found");
+      document.getElementById("destPathInput").value = state.destFolder;
+      document.getElementById("destHelperText").textContent =
+        state.flowMode === "nds"
+          ? "NDS files target folder: <target>/roms/nds"
+          : "CIA files target folder: <target>";
+      document.getElementById("destBackBtn").textContent = t("back");
+      document.getElementById("destConfirmBtn").textContent = t("confirm_dest");
+
+      activateScreen("screen-destination");
+    }
+
+    function resetDefaultDestPath() {
+      const def = defaultDestForCurrentFlow();
+      document.getElementById("destPathInput").value = def;
+      state.destFolder = def;
+    }
+
+    function handleDestinationBack() {
+      navigateTo(state.destinationReturnRoute || (state.flowMode === "nds" ? "forwarder-choice" : "pc-mode"));
+    }
+
+    // =========================================================================
+    // DOWNLOAD / PACKAGE LIST SCREEN
+    // =========================================================================
+    function buildDownloadTasks() {
+      const inputEl = document.getElementById("destPathInput");
+      const rawVal = inputEl ? inputEl.value : state.destFolder;
+      const base = (rawVal || defaultDestForCurrentFlow()).trim();
+      state.destFolder = base || defaultDestForCurrentFlow();
+      const tasks = [];
+
+      if (state.flowMode === "cia") {
+        const regItems = CIA_REGIONS_DATA[state.regionCode].items;
+        for (const title of state.selectedTitles) {
+          const url = regItems[title];
+          const filename = url.split("/").pop();
+          tasks.push({
+            label: titleDisplayName(title),
+            url,
+            outPath: `${state.destFolder.replace(/\/+$/, "")}/${filename}`,
+          });
+        }
+      } else {
+        const regItems = NDS_REGIONS_DATA[state.regionCode].items;
+        const ndsDir = `${state.destFolder.replace(/\/+$/, "")}/roms/nds`;
+        for (const title of state.selectedTitles) {
+          const url = regItems[title];
+          const filename = url.split("/").pop();
+          tasks.push({
+            label: title,
+            url,
+            outPath: `${ndsDir}/${filename}`,
+          });
+        }
+
+        if (state.includeForwarderPack) {
+          tasks.push({
+            label: "NSA-v1.1.6.cia",
+            url: NSA_CIA_URL,
+            outPath: `${state.destFolder.replace(/\/+$/, "")}/cia/NSA-v1.1.6.cia`,
+          });
+          tasks.push({
+            label: "TWiLightMenu-3DS.7z",
+            url: TWILIGHT_MENU_7Z_URL,
+            outPath: `${state.destFolder.replace(/\/+$/, "")}/TWiLightMenu-3DS.7z`,
+          });
+        }
+      }
+
+      return tasks;
+    }
+
+    function startDownloadProcess() {
+      renderTopBar({ showNdsSwitch: state.flowMode !== "nds" });
+      const tasks = buildDownloadTasks();
+
+      document.getElementById("downloadStatusTitle").textContent = t("done_msg");
+      document.getElementById("downloadTargetSummary").textContent =
+        `${t("done_sub", { folder: state.destFolder })} (${tasks.length} files)`;
+      document.getElementById("downloadBackBtn").textContent = t("back");
+      document.getElementById("downloadFinishBtn").textContent = t("next");
+
+      const listEl = document.getElementById("downloadItemsList");
+      listEl.innerHTML = tasks
+        .map(
+          (item) => {
+            const copyIdx = registerCopyUrl(item.url);
+            return `
+              <div class="download-item-row">
+                <div class="download-item-meta">
+                  <div class="download-item-name">${escapeHtml(item.label)}</div>
+                  <div class="download-item-file">${escapeHtml(item.outPath)}</div>
+                </div>
+                <div class="download-item-actions">
+                  <button class="btn btn-sec btn-sm" type="button" onclick="copyUrlByIndex(${copyIdx})">Copy URL</button>
+                  <a class="btn btn-pri btn-sm" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Download</a>
+                </div>
+              </div>
+            `;
+          }
+        )
+        .join("");
+
+      activateScreen("screen-download");
+    }
+
+    // =========================================================================
+    // DONE SCREEN
+    // =========================================================================
+    function showDoneScreen() {
+      renderTopBar({ showNdsSwitch: state.flowMode !== "nds" });
+
+      document.getElementById("doneMsgTitle").textContent = t("done_msg");
+      document.getElementById("doneSubText").textContent = t("done_sub", { folder: state.destFolder });
+      document.getElementById("doneActionBtn").textContent = t("lang_header");
+
+      const guideCard = document.getElementById("ndsGuideCard");
+      if (state.flowMode === "nds") {
+        guideCard.style.display = "flex";
+        document.getElementById("ndsGuideTitle").textContent = t("nds_guide_title");
+        document.getElementById("ndsGuideText").textContent = t("nds_guide_text");
+      } else {
+        guideCard.style.display = "none";
+      }
+
+      activateScreen("screen-done");
+    }
+
+    function safeRun(fn) {
+      try {
+        if (typeof fn === "function") return fn();
+      } catch (err) {
+        showToast(`${t("err_title")}: ${err && err.message ? err.message : String(err)}`);
+      }
+    }
+
+    window.addEventListener("error", (ev) => {
+      showToast(`${t("err_title")}: ${ev && ev.message ? ev.message : "Runtime error"}`);
+    });
+
+    window.addEventListener("unhandledrejection", (ev) => {
+      const reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : "Unhandled error";
+      showToast(`${t("err_title")}: ${reason}`);
+    });
+
+    showLanguageScreen();
+  </script>
+</body>
+</html>
