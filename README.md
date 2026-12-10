@@ -44,24 +44,6 @@ Along with the main Python GUI script (`3dsdsisuite.py`), the project also provi
 
 
 
-## Interface & Workflow Gallery
-
-
-
-| | | |
-
-| :---: | :---: | :---: |
-
-| ![1. Installation Methods](assets/img1.PNG)<br>**1. Installation Methods** | ![2. Optional QR Tools (3DS DL & NSA)](assets/img2.PNG)<br>**2. Optional QR Tools (3DS DL & NSA)** | ![3. NSA & Forwarder Flow](assets/img3.PNG)<br>**3. NSA & Forwarder Flow** |
-
-| ![4. QR Code per Title](assets/img4.PNG)<br>**4. QR Code per Title** | ![5. Custom Title Selection](assets/img5.PNG)<br>**5. Custom Title Selection** | ![6. Download Flow](assets/img6.PNG)<br>**6. Download Flow** |
-
-
-
----
-
-
-
 ## What's New in the UI & Workflow
 
 
@@ -362,7 +344,7 @@ The graphical interface can be chosen at startup in several languages:
 
 - `3DS_DSi_Suite.html` — Web & Mobile version (accessible at https://cyan-modestine-5.tiiny.site) and also usable on computers (with **File Manager +** FTP guidance for transferring `.nds` and `.cia` files from a phone)
 
-- `assets/` — UI graphics organized into `brandings/`, `dsi_apps/`, `flags/`, `qr_ui/`, and gallery screenshots (`img1.PNG` – `img6.PNG`)
+- `assets/` — UI graphics organized into `brandings/`, `dsi_apps/`, `flags/`, and `qr_ui/`
 
 - `README.md` — Project documentation
 
