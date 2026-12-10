@@ -64,17 +64,17 @@ Along with the main Python GUI script (`3dsdsisuite.py`), the project also provi
 
     <td align="center" width="33%">
 
-      <img src="assets/img2.PNG" alt="QR Code generator per title" /><br />
+      <img src="assets/img2.PNG" alt="Optional QR tools 3DS DL and NSA" /><br />
 
-      <sub><b>2. QR Code per Title</b></sub>
+      <sub><b>2. Optional QR Tools (3DS DL &amp; NSA)</b></sub>
 
     </td>
 
     <td align="center" width="33%">
 
-      <img src="assets/img3.PNG" alt="Custom title selection" /><br />
+      <img src="assets/img3.PNG" alt="NSA setup and forwarder flow" /><br />
 
-      <sub><b>3. Custom Title Selection</b></sub>
+      <sub><b>3. NSA &amp; Forwarder Flow</b></sub>
 
     </td>
 
@@ -84,17 +84,17 @@ Along with the main Python GUI script (`3dsdsisuite.py`), the project also provi
 
     <td align="center" width="33%">
 
-      <img src="assets/img4.PNG" alt="Optional QR tools 3DS DL and NSA" /><br />
+      <img src="assets/img4.PNG" alt="QR Code generator per title" /><br />
 
-      <sub><b>4. Optional QR Tools (3DS DL &amp; NSA)</b></sub>
+      <sub><b>4. QR Code per Title</b></sub>
 
     </td>
 
     <td align="center" width="33%">
 
-      <img src="assets/img5.PNG" alt="NSA setup and download progress" /><br />
+      <img src="assets/img5.PNG" alt="Custom title selection" /><br />
 
-      <sub><b>5. NSA &amp; Download Flow</b></sub>
+      <sub><b>5. Custom Title Selection</b></sub>
 
     </td>
 
@@ -107,10 +107,6 @@ Along with the main Python GUI script (`3dsdsisuite.py`), the project also provi
   </tr>
 
 </table>
-
-
-
-> *All five gallery images (`img1.PNG` – `img5.PNG`) are placed inside the `assets/` folder.*
 
 
 
