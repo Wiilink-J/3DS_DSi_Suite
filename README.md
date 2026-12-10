@@ -436,36 +436,19 @@ This project is an unofficial utility for homebrew and preservation workflows on
 
 ## Quick Reference Card
 
-
-
 | Feature / Aspect | Details in **3DS DSi Suite** |
-
 | :--- | :--- |
-
 | **Predecessor** | `dsi2cia` (DSi2CIA Downloader — used third-party CIA sites) |
-
 | **Main Script & HTML File** | `3dsdsisuite.py`, `3DS_DSi_Suite.html` (`Web & Mobile Version`: https://cyan-modestine-5.tiiny.site) |
-
 | **Role** | Downloader & setup helper (does not create CIA/NDS from scratch) |
-
 | **Console Support** | **Old 3DS** & **New 3DS** (tested on **real hardware**) |
-
 | **Auto-Installed Packages** | `qrcode[pil]`, `Pillow`, `requests` (for `3dsdsisuite.py`) |
-
 | **Supported Regions** | Europe (`EU`), USA (`US`), Japan (`JP`), Australia (`AU`) |
-
 | **CIA Release Repo** | `Wiilink-J/3DS_DSi_Suite-CIAs` |
-
 | **NDS Release Repo** | `Wiilink-J/3DS_DSi_Suite-NDS` |
-
-
 
 ---
 
-
-
 Hope you enjoy the project — enjoy the build, and keep room for real life beyond the screen.
-
-
 
 *We love because he first loved us.* ✞
