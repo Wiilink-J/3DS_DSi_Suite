@@ -5,9 +5,9 @@
 ![3DS DSi Suite Logo](assets/3DS_DSi_Suite.jpg)
 
 Along with the main Python GUI script (`3dsdsisuite.py`), the project also provides a Web & Mobile version:
-- **`3DS_DSi_Suite.html`** (**3DS DSi Suite v1.0.2 — Web & Mobile Version**) is the browser edition tailored for phones (also accessible through the link: https://cyan-modestine-5.tiiny.site), while also working on computers (including guidance for using **File Manager +** on a phone to transfer `.nds` and `.cia` files alongside computer/FTP transfer options where applicable).
+- **`3DS_DSi_Suite.html`** (**3DS DSi Suite v1.0.2 — Web & Mobile Version**) is the browser edition tailored for phones (also accessible through the link: https://friendly-praline-64930e.netlify.app), while also working on computers (including guidance for using **File Manager +** on a phone to transfer `.nds` and `.cia` files alongside computer/FTP transfer options where applicable).
 
-> **Important — Python Required (`.py` script):** Because **3DS DSi Suite** is distributed as a Python script (`3dsdsisuite.py`), you need **Python 3** installed on your computer to run it. On startup, the script automatically checks for and installs the required `pip` packages (`qrcode[pil]`, `Pillow`, and `requests`) if anything is missing. If you prefer a browser interface without installing Python, you can use **`3DS_DSi_Suite.html`** (https://cyan-modestine-5.tiiny.site) on a phone or computer.
+> **Important — Python Required (`.py` script):** Because **3DS DSi Suite** is distributed as a Python script (`3dsdsisuite.py`), you need **Python 3** installed on your computer to run it. On startup, the script automatically checks for and installs the required `pip` packages (`qrcode[pil]`, `Pillow`, and `requests`) if anything is missing. If you prefer a browser interface without installing Python, you can use **`3DS_DSi_Suite.html`** (https://friendly-praline-64930e.netlify.app) on a phone or computer.
 
 > **What this tool actually is:** **3DS DSi Suite** is a downloader and setup helper—it does **not** build, dump, or create `.cia` or `.nds` files from scratch. It works on both **Old 3DS** (including 2DS) and **New 3DS** (including New 2DS) models, and all CIA and NDS files have been tested on **real hardware** (an actual Nintendo 3DS console).
 
@@ -17,7 +17,7 @@ Along with the main Python GUI script (`3dsdsisuite.py`), the project also provi
 
 - **Refined Graphical Interface & Card Layout:** Updated UI with a structured card container, top region/method status bar with quick region and method switching, visual badges/icons for DSi apps, QR code previews with `.png` export, and responsive layout compatibility for desktop and mobile browsers (`Web & Mobile Version`).
 - **Streamlined NSA & TWiLight Menu++ Flow:** Guides you through optional QR setup for **3DS DL** and **NSA** (or **NSA** alone for NDS) before downloading CIA or NDS files, reminds you to install **TWiLight Menu++** via **Universal-Updater** when appropriate, and provides clear wireless FTP + forwarder instructions.
-- **Web & Mobile HTML Edition (`3DS_DSi_Suite.html`):** Updated for v1.0.2 (available at https://cyan-modestine-5.tiiny.site), suited for phones and also usable on computers, with **File Manager +** FTP guidance for phone transfers.
+- **Web & Mobile HTML Edition (`3DS_DSi_Suite.html`):** Updated for v1.0.2 (available at https://friendly-praline-64930e.netlify.app), suited for phones and also usable on computers, with **File Manager +** FTP guidance for phone transfers.
 
 ---
 
