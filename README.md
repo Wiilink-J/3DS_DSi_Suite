@@ -25,7 +25,7 @@ Along with the main Python GUI script (`3dsdsisuite.py`), the project also provi
 
 - **Refined Graphical Interface & Card Layout:** Updated UI with a structured card container, top region/method status bar with quick region and method switching, visual badges/icons for DSi apps, QR code previews with `.png` export, and responsive layout compatibility for desktop and mobile browsers (`Web & Mobile Version`).
 - **Streamlined NSA & TWiLight Menu++ Flow:** Guides you through optional QR setup for **3DS DL** and **NSA** (or **NSA** alone for NDS) before downloading CIA or NDS files, reminds you to install **TWiLight Menu++** via **Universal-Updater** when appropriate, and provides clear wireless FTP + forwarder instructions.
-- **Web & Mobile HTML Edition (`3DS_DSi_Suite.html`):** Updated for v1.0.2 (available at https://curious-heliotrope-fd709c.netlify.app), suited for phones and also usable on computers, with **File Manager +** FTP guidance for phone transfers.
+- **Web & Mobile HTML Edition (`3DS_DSi_Suite.html`):** Updated for v1.0.2 (available at https://curious-heliotrope-fd709c.netlify.app), suited for phones and also usable on computers, with **File Manager +** FTP guidance for phone transfers. Thanks for the Reddit user u/Pokemoreiscool who made an html version and this inspired me in making a web version for the program itself. 
 
 ---
 
