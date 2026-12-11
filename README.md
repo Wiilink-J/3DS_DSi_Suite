@@ -150,6 +150,10 @@ To complete the Nintendo DSi look on your 3DS HOME Menu, this project also inclu
 2. Copy the `.zip` file into the `Themes` folder on the root of your 3DS SD card (`sd:/Themes/`). If the `Themes` folder does not exist yet, create it manually.
 3. Launch **Anemone3DS** on your Nintendo 3DS, select the DSi theme from the list, and install it (`A` -> **Normal install**).
 
+### Alternative for NDS: TWiLight Menu ++
+
+If you installed the .nds files of the DSi system apps, you can also use TWiLight Menu ++ which almost has the same UI of the Nintendo DSi. After you've installed TWiLight Menu ++, just launch it and you'll practically access to a DSi menu
+
 ---
 
 ## Additional Notes & Troubleshooting
