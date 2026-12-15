@@ -12,7 +12,7 @@
 
 **3DS DSi Suite** is the direct successor to **dsi2cia** (DSi2CIA Downloader). While `dsi2cia` mainly focused on CIA downloads—often pulling CIAs from third-party websites—**3DS DSi Suite** expands the workflow into a cleaner, multi-language graphical interface supporting both **CIA** installations, even with **QR codes**, and an alternative **NDS + NSA Forwarder** setup for Nintendo 3DS.
 
-> **Important — Legacy Versions (`<= 1.0.2`) No Longer Supported:** Older versions up to `1.0.2` will no longer work. If you run into issues with an older version, upgrade to **v1.0.3** (`3dsdsisuite.py` or `https://vermillion-naiad-6437d0.netlify.app`).
+> ** ⚠️ Important — Legacy Versions (`<= 1.0.2`) No Longer Supported:** Older versions up to `1.0.2` will no longer work. If you run into issues with an older version, upgrade to **v1.0.3** (`3dsdsisuite.py` or `https://vermillion-naiad-6437d0.netlify.app`).
 
 Along with the main Python GUI script (`3dsdsisuite.py`), the project also provides a Web & Mobile version:
 
