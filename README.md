@@ -10,27 +10,29 @@
 
 </div>
 
-**3DS DSi Suite** is the direct successor to **dsi2cia** (DSi2CIA Downloader). While `dsi2cia` mainly focused on CIA downloads—often pulling CIAs from third-party websites—**3DS DSi Suite** expands the workflow into a cleaner, multi-language graphical interface—available as a Python script (`3dsdsisuite.py`), a Windows executable with a custom icon (`3DS_DSi_Suite.exe`), and a Web & Mobile edition—supporting both **CIA** installations, even with **QR codes**, and an alternative **NDS + NSA Forwarder** setup for Nintendo 3DS.
+**3DS DSi Suite** is the direct successor to **dsi2cia** (DSi2CIA Downloader). While `dsi2cia` mainly focused on CIA downloads—often pulling CIAs from third-party websites—**3DS DSi Suite** expands the workflow into a cleaner, multi-language graphical interface available in separate release archives for the **Windows Executable (`3DS_DSi_Suite_exe_onefile.zip`)** and the **Python Version (`3DS_DSi_Suite_python.zip`)**, alongside a **Web & Mobile HTML edition (`3DS_DSi_Suite.html`)**, supporting both **CIA** installations (even with **QR codes**) and an alternative **NDS + NSA Forwarder** setup for Nintendo 3DS.
 
-> **⚠️ Important — Legacy Versions (`<= 1.0.2`) No Longer Supported:** Older versions up to `1.0.2` will no longer work. If you run into issues with an older version, upgrade to the latest release (`3DS_DSi_Suite.exe`, `3dsdsisuite.py`, or `https://vermillion-naiad-6437d0.netlify.app`).
+> **⚠️ Important — Legacy Versions (`<= 1.0.2`) No Longer Supported:** Older versions up to `1.0.2` will no longer work. If you run into issues with an older version, upgrade to **v1.1.0** (`3DS_DSi_Suite_exe_onefile.zip`, `3DS_DSi_Suite_python.zip`, or `https://vermillion-naiad-6437d0.netlify.app`).
 
-Along with the main Python GUI script (`3dsdsisuite.py`) and the Windows executable (`3DS_DSi_Suite.exe`), the project also provides a Web & Mobile version:
+Along with the desktop packages, the release includes the Web & Mobile edition and the custom 3DS theme:
 
-* **`3DS_DSi_Suite.exe`** (**3DS DSi Suite — Windows Executable with Icon**) is the standalone Windows build with a custom application icon and video playback support. Keep the **`assets`** folder right next to `3DS_DSi_Suite.exe` so videos, icons, and flags load properly.
-* **`3DS_DSi_Suite.html`** (**3DS DSi Suite — Web & Mobile Version**) is the browser edition tailored for phones (also accessible through the link: https://vermillion-naiad-6437d0.netlify.app), while also working on computers (including guidance for using **File Manager +** on a phone to transfer `.nds` and `.cia` files alongside computer/FTP transfer options where applicable).
+* **`3DS_DSi_Suite_exe_onefile.zip`** (**Windows Executable Package**): Contains `3DS_DSi_Suite.exe` (with custom icon and bundled video playback support) and its required `assets/` folder. Extract the full `.zip` archive so `assets/` stays alongside `3DS_DSi_Suite.exe`.
+* **`3DS_DSi_Suite_python.zip`** (**Python Version Package**): Contains `3dsdsisuite.py` and the `assets/` folder for running directly with Python 3 on Windows, macOS, or Linux.
+* **`3DS_DSi_Suite.html`** (**Web & Mobile Version**): Browser edition tailored for phones (also accessible at https://vermillion-naiad-6437d0.netlify.app), while also working on computers (including guidance for using **File Manager +** on a phone to transfer `.nds` and `.cia` files alongside computer/FTP transfer options where applicable).
+* **`Nintendo_DSi_Style_Theme_by_Wii_J.zip`** (**Custom Nintendo DSi Theme for 3DS**): Custom theme package with sound effects for **Anemone3DS**.
 
-> **Important — Python or Windows `.exe`:** You can run the Windows executable (`3DS_DSi_Suite.exe`) directly on Windows without installing Python (keeping the `assets` folder alongside it), or run the Python script (`3dsdsisuite.py`) with **Python 3** installed. On startup, the Python script automatically checks for and installs the required `pip` packages (`qrcode[pil]`, `Pillow`, `requests`, and `av`) if anything is missing. If you prefer a browser interface without installing anything locally, you can use **`3DS_DSi_Suite.html`** (https://vermillion-naiad-6437d0.netlify.app) on a phone or computer.
+> **Important — Windows `.exe` vs. Python `.py`:** If you are on Windows and don't want to install Python, download **`3DS_DSi_Suite_exe_onefile.zip`**, extract everything into a folder, and run `3DS_DSi_Suite.exe`. If you prefer the Python edition (or are on macOS/Linux), download **`3DS_DSi_Suite_python.zip`**, extract it, and run `3dsdsisuite.py` with **Python 3** (required `pip` packages `qrcode[pil]`, `Pillow`, `requests`, and `av` are checked and installed automatically on startup). If you prefer a browser interface without extracting or installing anything, use **`3DS_DSi_Suite.html`** (https://vermillion-naiad-6437d0.netlify.app).
 
 > **What this tool actually is:** **3DS DSi Suite** is a downloader and setup helper—it does **not** build, dump, or create `.cia` or `.nds` files from scratch. It works on both **Old 3DS** (including 2DS) and **New 3DS** (including New 2DS) models, and all CIA and NDS files have been tested on **real hardware** (an actual Nintendo 3DS console).
 
 ---
 
-## What's New
+## What's New in v1.1.0
 
-* **Windows Executable with Custom Icon (`3DS_DSi_Suite.exe`):** Added a Windows `.exe` build featuring a custom program icon and video decoding support (with `video_debug.log` written next to the executable if a video fails to decode).
-* **Updated Theme & Interface:** Refined the graphical interface and updated the custom Nintendo DSi theme for **Anemone3DS** with sound effects.
+* **Separate Release ZIPs for `.exe` and Python:** Distributed as dedicated archives — **`3DS_DSi_Suite_exe_onefile.zip`** (Windows onefile executable with custom icon and bundled `av` video playback) and **`3DS_DSi_Suite_python.zip`** (Python source package).
+* **Updated Theme & UI:** Refined the graphical interface and updated the custom Nintendo DSi theme (`Nintendo_DSi_Style_Theme_by_Wii_J.zip`) for **Anemone3DS** with sound effects.
 * **Older Versions (`<= 1.0.2`) Discontinued:** Older versions up to `1.0.2` will no longer work.
-* **Faster Downloads:** Downloads across the desktop app and the web version (`3DS_DSi_Suite.html`) remain fast and direct.
+* **Faster Downloads:** Downloads across both desktop builds and the web version (`3DS_DSi_Suite.html`) remain fast and direct.
 
 ---
 
@@ -38,18 +40,18 @@ Along with the main Python GUI script (`3dsdsisuite.py`) and the Windows executa
 
 * **Refined Graphical Interface & Card Layout:** Updated UI with a structured card container, top region/method status bar with quick region and method switching, visual badges/icons for DSi apps, QR code previews with `.png` export, and responsive layout compatibility for desktop and mobile browsers (`Web & Mobile Version`).
 * **Streamlined NSA & TWiLight Menu++ Flow:** Guides you through optional QR setup for **3DS DL** and **NSA** (or **NSA** alone for NDS) before downloading CIA or NDS files, reminds you to install **TWiLight Menu++** via **Universal-Updater** when appropriate, and provides clear wireless FTP + forwarder instructions.
-* **Web & Mobile HTML Edition (`3DS_DSi_Suite.html`):** Available at https://vermillion-naiad-6437d0.netlify.app, suited for phones and also usable on computers, with **File Manager +** FTP guidance for phone transfers. Thanks for the Reddit user u/Pokemoreiscool who made an html version and this inspired me in making a web version for the program itself.
+* **Web & Mobile HTML Edition (`3DS_DSi_Suite.html`):** Available at https://vermillion-naiad-6437d0.netlify.app, suited for phones and also usable on computers, with **File Manager +** FTP guidance for phone transfers. Thanks to Reddit user u/Pokemoreiscool who made an HTML version that inspired making a web version for the program itself.
 
 ---
 
 ## Requirements & Running the App
 
-* **Windows `.exe` option:** `3DS_DSi_Suite.exe` on Windows with the `assets/` folder placed alongside the executable
-* **Python script option:** **Python 3** installed on your system (for `3dsdsisuite.py`) with **Tkinter** support (usually included out of the box on Windows and macOS; on some minimal Linux setups you may need a package like `python3-tk`)
+* **Windows `.exe` package (`3DS_DSi_Suite_exe_onefile.zip`):** Extract the `.zip` archive completely so `3DS_DSi_Suite.exe` and `assets/` remain in the same folder, then double-click `3DS_DSi_Suite.exe`
+* **Python package (`3DS_DSi_Suite_python.zip`):** Extract the `.zip` archive so `3dsdsisuite.py` and `assets/` remain in the same folder; requires **Python 3** with **Tkinter** support (usually included out of the box on Windows and macOS; on minimal Linux setups you may need `python3-tk`)
 * **Internet connection** to download CIA/NDS files, setup packages, or missing `pip` packages
-* **Automatic `pip` dependencies (Python script):** `qrcode[pil]`, `Pillow`, `requests`, and `av` are checked and installed automatically when needed
+* **Automatic `pip` dependencies (Python package):** `qrcode[pil]`, `Pillow`, `requests`, and `av` are checked and installed automatically when needed
 
-### How to Install Python (For Running `3dsdsisuite.py`)
+### How to Install Python (For `3DS_DSi_Suite_python.zip`)
 
 #### Windows
 
@@ -59,7 +61,6 @@ Along with the main Python GUI script (`3dsdsisuite.py`) and the Windows executa
 #### macOS
 
 * **Official downloads page:** [Python Releases for macOS](https://www.python.org/downloads/macos/) — download the `.pkg` universal installer (works on both Apple Silicon and Intel Macs) and follow the installation prompts.
-
 * **Terminal alternative (Homebrew):** If you use Homebrew, open **Terminal** and run:
 
   ```bash
@@ -76,13 +77,13 @@ On Linux there is no single universal installer file because every distribution 
   * **Fedora:** `sudo dnf install python3`
   * **Arch Linux:** `sudo pacman -S python`
 
-### How to Run `3DS_DSi_Suite.exe` or `3dsdsisuite.py`
+### How to Run the Extracted Packages
 
-1. Keep the `assets/` folder in the same directory as `3DS_DSi_Suite.exe` (or alongside `3dsdsisuite.py`).
+1. Extract either **`3DS_DSi_Suite_exe_onefile.zip`** or **`3DS_DSi_Suite_python.zip`** into its own folder so that `assets/` stays right next to `3DS_DSi_Suite.exe` or `3dsdsisuite.py`.
 
-2. Double-click `3DS_DSi_Suite.exe` on Windows (or double-click `3dsdsisuite.py` / run it from a terminal).
+2. **For the Windows `.exe` package:** Double-click `3DS_DSi_Suite.exe`.
 
-3. If launching the Python script from terminal:
+3. **For the Python package:** Double-click `3dsdsisuite.py` or launch it from terminal:
 
    ```bash
    python 3dsdsisuite.py
@@ -97,19 +98,16 @@ On Linux there is no single universal installer file because every distribution 
 Once you choose your **GUI language** and **region** (**Europe**, **USA**, **Japan**, or **Australia**), **3DS DSi Suite** gives you three installation options (with quick ways to change region or switch methods):
 
 1. **CIA via QR Code (FBI / 3DS DL / NSA):**
-
-* Generates a scannable QR code for each title in the selected region and lets you save the QR codes as `.png` files
-* Made for installing directly on your 3DS using **FBI** (*Remote Install -> QR Code*), **3DS DL**, or **[NSA](https://github.com/tinaut1986/NSA/releases/latest)** — with **[NSA](https://github.com/tinaut1986/NSA/releases/latest)** offering the most convenient all-in-one setup on the console
+   * Generates a scannable QR code for each title in the selected region and lets you save the QR codes as `.png` files
+   * Made for installing directly on your 3DS using **FBI** (*Remote Install -> QR Code*), **3DS DL**, or **[NSA](https://github.com/tinaut1986/NSA/releases/latest)** — with **[NSA](https://github.com/tinaut1986/NSA/releases/latest)** offering the most convenient all-in-one setup on the console
 
 2. **CIA via Computer / Phone / SD Card:**
-
-* Offers **Quick Setup** (all titles in the selected region) and **Custom Setup** (pick only the titles you want)
-* Starts downloads so you can copy them to a `cia` or `CIA` folder on your SD card (if using a phone, you can use **File Manager +** to transfer `.nds` and `.cia` files)
+   * Offers **Quick Setup** (all titles in the selected region) and **Custom Setup** (pick only the titles you want)
+   * Starts downloads so you can copy them to a `cia` or `CIA` folder on your SD card (if using a phone, you can use **File Manager +** to transfer `.nds` and `.cia` files)
 
 3. **NDS + Forwarder via Computer / Phone / SD Card (Alternative Method):**
-
-* Offers **Quick Setup** and **Custom Setup** for `.nds` files
-* Saves `.nds` files for `<destination>/roms/nds/` (`sd:/roms/nds` in the Web & Mobile HTML version) and walks you through SD card placement, **File Manager +** phone FTP transfers, **Universal-Updater** for **TWiLight Menu++**, and wireless transfer
+   * Offers **Quick Setup** and **Custom Setup** for `.nds` files
+   * Saves `.nds` files for `<destination>/roms/nds/` (`sd:/roms/nds` in the Web & Mobile HTML version) and walks you through SD card placement, **File Manager +** phone FTP transfers, **Universal-Updater** for **TWiLight Menu++**, and wireless transfer
 
 ---
 
@@ -165,33 +163,33 @@ Before downloading `.nds` files in **Method 3**, the program shows the QR code f
 
 ## Custom Nintendo DSi Theme for 3DS (`Anemone3DS`)
 
-To complete the Nintendo DSi look on your 3DS HOME Menu, this project also includes a custom **Nintendo DSi Theme** designed for **Anemone3DS**, updated with **sound effects**:
+To complete the Nintendo DSi look on your 3DS HOME Menu, this project also includes a custom **Nintendo DSi Theme** (`Nintendo_DSi_Style_Theme_by_Wii_J.zip`) designed for **Anemone3DS**, updated with **sound effects**:
 
 ![Nintendo DSi Custom Theme for 3DS](assets/themedsi.png)
 
 ### How to Install the Theme with Anemone3DS
 
-1. Download the theme `.zip` archive from the repository **Releases** section (or from the theme files included in the release).
+1. Download **`Nintendo_DSi_Style_Theme_by_Wii_J.zip`** from the repository **Releases** section.
 2. Copy the `.zip` file into the `Themes` folder on the root of your 3DS SD card (`sd:/Themes/`). If the `Themes` folder does not exist yet, create it manually.
 3. Launch **Anemone3DS** on your Nintendo 3DS, select the DSi theme from the list, and install it (`A` -> **Normal install**).
 
-### Alternative for NDS: TWiLight Menu ++
+### Alternative for NDS: TWiLight Menu++
 
-If you installed the .nds files of the DSi system apps, you can also use TWiLight Menu ++ which almost has the same UI of the Nintendo DSi. After you've installed TWiLight Menu ++, just launch it and you'll practically access to a DSi menu
+If you installed the `.nds` files of the DSi system apps, you can also use **TWiLight Menu++**, which has almost the same UI as the Nintendo DSi. After installing TWiLight Menu++, just launch it to access a DSi-style menu.
 
 ---
 
 ## Additional Notes & Troubleshooting
 
-* **Older Versions (`<= 1.0.2`) No Longer Work:** Versions up to `1.0.2` are no longer functional; make sure you use the latest release (`3DS_DSi_Suite.exe`, `3dsdsisuite.py`, or `https://vermillion-naiad-6437d0.netlify.app`).
-* **Videos in `3DS_DSi_Suite.exe`:** Make sure the `assets/` folder is in the same directory as `3DS_DSi_Suite.exe`; if a video fails to decode, check `video_debug.log` next to the executable.
+* **Older Versions (`<= 1.0.2`) No Longer Work:** Versions up to `1.0.2` are no longer functional; make sure you use **v1.1.0** (`3DS_DSi_Suite_exe_onefile.zip`, `3DS_DSi_Suite_python.zip`, or `https://vermillion-naiad-6437d0.netlify.app`).
+* **Videos in `3DS_DSi_Suite.exe`:** Make sure you extracted the entire `3DS_DSi_Suite_exe_onefile.zip` archive so `assets/` is right next to `3DS_DSi_Suite.exe`; if a video fails to decode, check `video_debug.log` next to the executable.
 * **Fast Wireless Transfer Without Moving the SD Card (NSA, FileZilla & SpeedyFTP):** To avoid repeatedly removing and reinserting your SD card, you can use **[NSA](https://github.com/tinaut1986/NSA/releases/latest)** (*Remote Install -> FTP + Computer*), connect from your computer or use **File Manager +** on your phone as an FTP tool to send `.nds` files to `sd:/roms/nds`, or use [FileZilla](https://filezilla-project.org/) on your computer together with [SpeedyFTP](https://github.com/Octoblimp/SpeedyFTP/releases/tag/v1.0.5) on your 3DS.
 * **Out-of-Region Apps Crashing:** If launching an app or title from a different region than your console causes a crash, open **TWiLight Menu++**, open the **Per-game settings** for that title, and set **Region** to match the app's region.
-* **Downloader Only:** The app/script/HTML page only downloads existing files and prepares folders/QR codes—they do not create, compile, or modify `.cia` or `.nds` files from scratch
-* **3DS DSiWare Limit:** HOME Menu forwarders count toward the Nintendo 3DS limit of **40 DSiWare titles** and rely on **nds-bootstrap** (included with TWiLight Menu++)
-* **`python` Not Found on Windows:** Re-run the Python installer, check **"Add Python to PATH"** before clicking **Install Now**, try running `py 3dsdsisuite.py` / `python3 3dsdsisuite.py`, or use `3DS_DSi_Suite.exe` directly on Windows
-* **Network / Download Errors:** Check your internet connection and make sure your network, firewall, VPN, or proxy is not blocking downloads
-* **Credits & License:** Built around community projects and releases including `NSA`, `TWiLight Menu++`, `Universal-Updater`, `FBI`, and `3dsDL`. Add your chosen license (such as MIT or GPL) here before publishing.
+* **Downloader Only:** The app/script/HTML page only downloads existing files and prepares folders/QR codes—they do not create, compile, or modify `.cia` or `.nds` files from scratch.
+* **3DS DSiWare Limit:** HOME Menu forwarders count toward the Nintendo 3DS limit of **40 DSiWare titles** and rely on **nds-bootstrap** (included with TWiLight Menu++).
+* **`python` Not Found on Windows:** Re-run the Python installer, check **"Add Python to PATH"** before clicking **Install Now**, try running `py 3dsdsisuite.py` / `python3 3dsdsisuite.py`, or use **`3DS_DSi_Suite_exe_onefile.zip`** on Windows.
+* **Network / Download Errors:** Check your internet connection and make sure your network, firewall, VPN, or proxy is not blocking downloads.
+* **Credits & License:** Built around community projects and releases including `NSA`, `TWiLight Menu++`, `Universal-Updater`, `FBI`, and `3dsDL`.
 * **AI Assistance Note:** Parts of the documentation, UI polish, and development workflow were written and organized with assistance from Gemini.
 
 ---
@@ -212,11 +210,12 @@ The graphical interface can be chosen at startup in several languages:
 
 ---
 
-## Repository Structure & Web & Mobile Edition
+## Release Assets & Repository Structure
 
-* `3DS_DSi_Suite.exe` — Windows executable with custom icon and video playback support (keep `assets/` alongside it)
-* `3dsdsisuite.py` — Main Python GUI script handling language/region selection, QR code generation, CIA downloads/SD detection, and NDS + Forwarder downloads/setup
-* `3DS_DSi_Suite.html` — Web & Mobile version (accessible at https://vermillion-naiad-6437d0.netlify.app) and also usable on computers (with faster downloads and **File Manager +** FTP guidance for transferring `.nds` and `.cia` files from a phone)
+* `3DS_DSi_Suite_exe_onefile.zip` — Windows release archive containing `3DS_DSi_Suite.exe` (with custom icon and video playback support) and `assets/`
+* `3DS_DSi_Suite_python.zip` — Python release archive containing `3dsdsisuite.py` and `assets/`
+* `3DS_DSi_Suite.html` — Web & Mobile version (accessible at https://vermillion-naiad-6437d0.netlify.app) and also usable on computers (with **File Manager +** FTP guidance for transferring `.nds` and `.cia` files from a phone)
+* `Nintendo_DSi_Style_Theme_by_Wii_J.zip` — Custom Nintendo DSi theme with sound effects for **Anemone3DS**
 * `assets/` — UI graphics organized into `brandings/` (including `icon.ico`), `dsi_apps/`, `flags/`, `qr_ui/`, and `themedsi.png`
 * `README.md` — Project documentation
 
@@ -241,25 +240,9 @@ This project is an unofficial utility for homebrew and preservation workflows on
 ## Contributing & Changelog
 
 * Contributions, bug reports, and region/title improvements are welcome through issues and pull requests on this repository
-* **Windows `.exe` & Theme/UI Update:** Added the Windows executable (`3DS_DSi_Suite.exe`) with a custom icon and video decoding support, refined the UI/theme, and kept the updated custom Nintendo DSi theme with sound effects and the Web & Mobile link at `https://vermillion-naiad-6437d0.netlify.app`
+* **v1.1.0:** Added separate release `.zip` archives for the Windows `.exe` (`3DS_DSi_Suite_exe_onefile.zip` with custom icon and bundled video playback) and Python edition (`3DS_DSi_Suite_python.zip`), refined the UI/theme, and included `3DS_DSi_Suite.html` (`https://vermillion-naiad-6437d0.netlify.app`) plus `Nintendo_DSi_Style_Theme_by_Wii_J.zip`
+* **v1.0.3:** Older versions up to `1.0.2` discontinued; faster downloads for both the Python script and the website, added the icon to the desktop program, updated the custom Nintendo DSi theme with sound effects, and updated the Web & Mobile link to `https://vermillion-naiad-6437d0.netlify.app`
 * **From `dsi2cia` to `3DS DSi Suite`:** Moved away from third-party CIA web sources, added a cleaner multi-language graphical interface with flags, app icons, and branding assets, QR code generation with `.png` export, CIA and NDS + Forwarder workflows, SD card detection, and `NSA` / `TWiLight Menu++` setup options, verified on real 3DS hardware for both Old and New 3DS
-* **Web & Mobile Edition (`3DS_DSi_Suite.html`):** Added a Web & Mobile version suited for phones and computers (accessible via https://vermillion-naiad-6437d0.netlify.app, with **File Manager +** FTP notes for phone transfers)
-
----
-
-## Pre-Release Checklist for Publishing
-
-* Keep `3DS_DSi_Suite.exe` (with `assets/` next to it), `3dsdsisuite.py`, `3DS_DSi_Suite.html`, `assets/`, and `README.md` organized cleanly for your release/repository
-* Double-check that setup instructions and file paths match your target environment
-* Test running `3DS_DSi_Suite.exe` alongside `assets/` as well as `3dsdsisuite.py` in a clean environment, and check `3DS_DSi_Suite.html` in a phone or computer browser
-
----
-
-## Final Summary: Why `.exe`, `.py` & Web & Mobile Edition Work Well Here
-
-* **Flexible running options:** Windows users can launch `3DS_DSi_Suite.exe` directly with its custom icon, Python users can run `3dsdsisuite.py` with automatic dependency checks, and phone/browser users can open the Web & Mobile edition
-* **Easy maintenance:** Updating text, configuration, or region mappings is straightforward in the source files
-* **Full transparency:** Anyone can inspect the source code and paths before running it on their computer, phone, or 3DS SD card
 
 ---
 
@@ -268,10 +251,10 @@ This project is an unofficial utility for homebrew and preservation workflows on
 | Feature / Aspect | Details in **3DS DSi Suite** |
 | :--- | :--- |
 | **Predecessor** | `dsi2cia` (DSi2CIA Downloader — used third-party CIA sites) |
-| **Windows Build, Script & HTML** | `3DS_DSi_Suite.exe` (with icon), `3dsdsisuite.py`, `3DS_DSi_Suite.html` (`Web & Mobile Version`: https://vermillion-naiad-6437d0.netlify.app) |
+| **Release Packages** | `3DS_DSi_Suite_exe_onefile.zip`, `3DS_DSi_Suite_python.zip`, `3DS_DSi_Suite.html` (`https://vermillion-naiad-6437d0.netlify.app`), `Nintendo_DSi_Style_Theme_by_Wii_J.zip` |
 | **Role** | Downloader & setup helper (does not create CIA/NDS from scratch) |
 | **Console Support** | **Old 3DS** & **New 3DS** (tested on **real hardware**) |
-| **Auto-Installed Packages (`.py`)** | `qrcode[pil]`, `Pillow`, `requests`, `av` (for `3dsdsisuite.py`) |
+| **Auto-Installed Packages (`.py`)** | `qrcode[pil]`, `Pillow`, `requests`, `av` (when running `3dsdsisuite.py`) |
 | **Supported Regions** | Europe (`EU`), USA (`US`), Japan (`JP`), Australia (`AU`) |
 
 ---
