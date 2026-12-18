@@ -4,26 +4,52 @@
 
 # 3DS DSi Suite
 
-**Install DSiWare titles on your Nintendo 3DS via CIA QR codes, CIA downloads, or NDS + NSA Forwarder.**
+**Install DSiWare titles on your Nintendo 3DS via Universal-Updater UniStore, CIA QR codes, CIA downloads, or NDS + NSA Forwarder.**
 
 [![Release](https://img.shields.io/badge/release-v1.1.0-blue.svg)](https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/releases/tag/v1.1.0) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 </div>
 
-**3DS DSi Suite** is the direct successor to **dsi2cia** (DSi2CIA Downloader). While `dsi2cia` mainly focused on CIA downloads—often pulling CIAs from third-party websites—**3DS DSi Suite** expands the workflow into a cleaner, multi-language graphical interface available in separate release archives for the **Windows Executable (`3DS_DSi_Suite_exe_onefile.zip`)** and the **Python Version (`3DS_DSi_Suite_python.zip`)**, alongside a **Web & Mobile HTML edition (`3DS_DSi_Suite.html`)**, supporting both **CIA** installations (even with **QR codes**) and an alternative **NDS + NSA Forwarder** setup for Nintendo 3DS.
+**3DS DSi Suite** is the direct successor to **dsi2cia** (DSi2CIA Downloader). While `dsi2cia` mainly focused on CIA downloads—often pulling CIAs from third-party websites—**3DS DSi Suite** expands the workflow into a cleaner, multi-language graphical interface available in separate release archives for the **Windows Executable (`3DS_DSi_Suite_exe_onefile.zip`)** and the **Python Version (`3DS_DSi_Suite_python.zip`)**, alongside a **Web & Mobile HTML edition (`3DS_DSi_Suite.html`)** and a direct **Universal-Updater UniStore (`3ds-dsi-suite.unistore`)**, supporting **CIA** installations (directly on console or via **QR codes**) and an alternative **NDS + NSA Forwarder** setup for Nintendo 3DS.
 
 > **⚠️ Important — Legacy Versions (`<= 1.0.2`) No Longer Supported:** Older versions up to `1.0.2` will no longer work. If you run into issues with an older version, upgrade to **v1.1.0** (`3DS_DSi_Suite_exe_onefile.zip`, `3DS_DSi_Suite_python.zip`, or `https://vermillion-naiad-6437d0.netlify.app`).
 
-Along with the desktop packages, the release includes the Web & Mobile edition and the custom 3DS theme:
+Along with the desktop packages, the release includes the Web & Mobile edition, the Universal-Updater UniStore, and the custom 3DS theme:
 
+* **`3ds-dsi-suite.unistore`** (**Universal-Updater UniStore — No PC Required**): Add the store directly inside **Universal-Updater** on your 3DS (via QR code or short URL) to download and install `.cia` titles or save `.nds` files to `sd:/roms/nds/` directly on your console.
 * **`3DS_DSi_Suite_exe_onefile.zip`** (**Windows Executable Package**): Contains `3DS_DSi_Suite.exe` (with custom icon and bundled video playback support) and its required `assets/` folder. Extract the full `.zip` archive so `assets/` stays alongside `3DS_DSi_Suite.exe`.
 * **`3DS_DSi_Suite_python.zip`** (**Python Version Package**): Contains `3dsdsisuite.py` and the `assets/` folder for running directly with Python 3 on Windows, macOS, or Linux.
 * **`3DS_DSi_Suite.html`** (**Web & Mobile Version**): Browser edition tailored for phones (also accessible at https://vermillion-naiad-6437d0.netlify.app), while also working on computers (including guidance for using **File Manager +** on a phone to transfer `.nds` and `.cia` files alongside computer/FTP transfer options where applicable).
 * **`Nintendo_DSi_Style_Theme_by_Wii_J.zip`** (**Custom Nintendo DSi Theme for 3DS**): Custom theme package with sound effects for **Anemone3DS**.
 
-> **Important — Windows `.exe` vs. Python `.py`:** If you are on Windows and don't want to install Python, download **`3DS_DSi_Suite_exe_onefile.zip`**, extract everything into a folder, and run `3DS_DSi_Suite.exe`. If you prefer the Python edition (or are on macOS/Linux), download **`3DS_DSi_Suite_python.zip`**, extract it, and run `3dsdsisuite.py` with **Python 3** (required `pip` packages `qrcode[pil]`, `Pillow`, `requests`, and `av` are checked and installed automatically on startup). If you prefer a browser interface without extracting or installing anything, use **`3DS_DSi_Suite.html`** (https://vermillion-naiad-6437d0.netlify.app).
+> **Important — Windows `.exe` vs. Python `.py`:** If you are on Windows and don't want to install Python, download **`3DS_DSi_Suite_exe_onefile.zip`**, extract everything into a folder, and run `3DS_DSi_Suite.exe`. If you prefer the Python edition (or are on macOS/Linux), download **`3DS_DSi_Suite_python.zip`**, extract it, and run `3dsdsisuite.py` with **Python 3** (required `pip` packages `qrcode[pil]`, `Pillow`, `requests`, and `av` are checked and installed automatically on startup). If you prefer a browser interface without extracting or installing anything, use **`3DS_DSi_Suite.html`** (https://vermillion-naiad-6437d0.netlify.app), or install directly on your 3DS via **Universal-Updater**.
 
 > **What this tool actually is:** **3DS DSi Suite** is a downloader and setup helper—it does **not** build, dump, or create `.cia` or `.nds` files from scratch. It works on both **Old 3DS** (including 2DS) and **New 3DS** (including New 2DS) models, and all CIA and NDS files have been tested on **real hardware** (an actual Nintendo 3DS console).
+
+---
+
+## Install Directly on 3DS via Universal-Updater (No PC Required)
+
+You can add **3DS DSi Suite** directly inside **Universal-Updater** on your Nintendo 3DS to browse, download, and install all DSi system apps (`.cia` installed directly to HOME Menu, `.nds` saved automatically to `sd:/roms/nds/`), plus **NSA** and **3DS DL**, without needing a computer or scanning individual QR codes for each title:
+
+<div align="center">
+
+![3DS DSi Suite Universal-Updater QR Code](assets/qrcode3dsdsisuite.png)
+
+**Alternative Short URL (Manual Entry):** `https://tinyurl.com/3dsdsisuite`  
+**Direct Raw UniStore URL:** `https://raw.githubusercontent.com/Wiilink-J/3DS_DSi_Suite/main/3ds-dsi-suite.unistore`
+
+</div>
+
+### How to Add the UniStore to Universal-Updater
+
+1. Open **Universal-Updater** on your Nintendo 3DS.
+2. Tap the **Settings** icon (gear icon on the bottom-left screen) -> **Select UniStore**.
+3. Tap the **`+`** button at the bottom of the screen.
+4. Either:
+   * Tap the **QR Code** icon and scan **`assets/qrcode3dsdsisuite.png`** above, **or**
+   * Tap the **Keyboard / URL** icon and type **`https://tinyurl.com/3dsdsisuite`** (or the raw GitHub URL).
+5. Select **`3ds-dsi-suite.unistore`** from your UniStore list and choose any title/region to install!
 
 ---
 
@@ -95,7 +121,7 @@ On Linux there is no single universal installer file because every distribution 
 
 ## Installation Methods
 
-Once you choose your **GUI language** and **region** (**Europe**, **USA**, **Japan**, or **Australia**), **3DS DSi Suite** gives you three installation options (with quick ways to change region or switch methods):
+Once you choose your **GUI language** and **region** (**Europe**, **USA**, **Japan**, or **Australia**), **3DS DSi Suite** gives you multiple installation options (in addition to the **Universal-Updater UniStore**):
 
 1. **CIA via QR Code (FBI / 3DS DL / NSA):**
    * Generates a scannable QR code for each title in the selected region and lets you save the QR codes as `.png` files
@@ -212,11 +238,12 @@ The graphical interface can be chosen at startup in several languages:
 
 ## Release Assets & Repository Structure
 
+* `3ds-dsi-suite.unistore` — Universal-Updater UniStore catalog for direct 3DS installation
 * `3DS_DSi_Suite_exe_onefile.zip` — Windows release archive containing `3DS_DSi_Suite.exe` (with custom icon and video playback support) and `assets/`
 * `3DS_DSi_Suite_python.zip` — Python release archive containing `3dsdsisuite.py` and `assets/`
 * `3DS_DSi_Suite.html` — Web & Mobile version (accessible at https://vermillion-naiad-6437d0.netlify.app) and also usable on computers (with **File Manager +** FTP guidance for transferring `.nds` and `.cia` files from a phone)
 * `Nintendo_DSi_Style_Theme_by_Wii_J.zip` — Custom Nintendo DSi theme with sound effects for **Anemone3DS**
-* `assets/` — UI graphics organized into `brandings/` (including `icon.ico`), `dsi_apps/`, `flags/`, `qr_ui/`, and `themedsi.png`
+* `assets/` — UI graphics organized into `brandings/` (including `icon.ico`), `dsi_apps/`, `flags/`, `qr_ui/`, `qrcode3dsdsisuite.png`, and `themedsi.png`
 * `README.md` — Project documentation
 
 ---
@@ -251,6 +278,7 @@ This project is an unofficial utility for homebrew and preservation workflows on
 | Feature / Aspect | Details in **3DS DSi Suite** |
 | :--- | :--- |
 | **Predecessor** | `dsi2cia` (DSi2CIA Downloader — used third-party CIA sites) |
+| **Universal-Updater UniStore** | `3ds-dsi-suite.unistore` (`https://tinyurl.com/3dsdsisuite` / `assets/qrcode3dsdsisuite.png`) |
 | **Release Packages** | `3DS_DSi_Suite_exe_onefile.zip`, `3DS_DSi_Suite_python.zip`, `3DS_DSi_Suite.html` (`https://vermillion-naiad-6437d0.netlify.app`), `Nintendo_DSi_Style_Theme_by_Wii_J.zip` |
 | **Role** | Downloader & setup helper (does not create CIA/NDS from scratch) |
 | **Console Support** | **Old 3DS** & **New 3DS** (tested on **real hardware**) |
