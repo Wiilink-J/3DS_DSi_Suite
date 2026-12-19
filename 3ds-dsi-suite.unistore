@@ -2,13 +2,13 @@
   "storeInfo": {
     "title": "3DS DSi Suite",
     "author": "Wiilink-J",
-    "description": "Download & install official DSi system apps (CIA & NDS) + NSA & 3DS DL directly on your 3DS.",
+    "description": "Download & install official DSi system apps (CIA & NDS) + NSA & TWiLight Menu++ directly on your 3DS.",
     "url": "https://raw.githubusercontent.com/Wiilink-J/3DS_DSi_Suite/main/3ds-dsi-suite.unistore",
     "file": "3ds-dsi-suite.unistore",
     "sheetURL": "",
     "sheet": "",
     "version": 3,
-    "revision": 1
+    "revision": 2
   },
   "storeContent": [
     {
@@ -27,7 +27,7 @@
         "icon_index": -1,
         "sheet_index": -1,
         "version": "WLD",
-        "last_updated": "2026-12-18"
+        "last_updated": "2026-12-19"
       },
       "Install CIA (World - All Regions)": [
         {
@@ -68,7 +68,7 @@
         "icon_index": -1,
         "sheet_index": -1,
         "version": "1.0",
-        "last_updated": "2026-12-18"
+        "last_updated": "2026-12-19"
       },
       "Install CIA (Europe)": [
         {
@@ -175,7 +175,7 @@
         "icon_index": -1,
         "sheet_index": -1,
         "version": "1.0",
-        "last_updated": "2026-12-18"
+        "last_updated": "2026-12-19"
       },
       "Install CIA (Europe)": [
         {
@@ -282,7 +282,7 @@
         "icon_index": -1,
         "sheet_index": -1,
         "version": "1.0",
-        "last_updated": "2026-12-18"
+        "last_updated": "2026-12-19"
       },
       "Install CIA (Europe)": [
         {
@@ -374,7 +374,7 @@
         "icon_index": -1,
         "sheet_index": -1,
         "version": "1.0",
-        "last_updated": "2026-12-18"
+        "last_updated": "2026-12-19"
       },
       "Install CIA (USA - Compatible All Regions)": [
         {
@@ -436,7 +436,7 @@
         "icon_index": -1,
         "sheet_index": -1,
         "version": "WLD",
-        "last_updated": "2026-12-18"
+        "last_updated": "2026-12-19"
       },
       "Install CIA (World - All Regions)": [
         {
@@ -476,7 +476,7 @@
         "icon_index": -1,
         "sheet_index": -1,
         "version": "v1.1.6",
-        "last_updated": "2026-12-18"
+        "last_updated": "2026-12-19"
       },
       "Install CIA (v1.1.6)": [
         {
@@ -496,33 +496,57 @@
     },
     {
       "info": {
-        "title": "3DS DL",
-        "author": "ankushKun",
-        "description": "Fast QR code CIA downloader for Nintendo 3DS.",
+        "title": "TWiLight Menu++",
+        "author": "DS-Homebrew",
+        "description": "DSi Menu replacement for 3DS/2DS to launch NDS ROMs & DSiWare directly from SD card.",
         "category": [
-          "Utility"
+          "Utility",
+          "Launcher"
         ],
         "console": [
-          "3DS"
+          "3DS",
+          "NDS"
         ],
         "icon_index": -1,
         "sheet_index": -1,
-        "version": "v0.10.0",
-        "last_updated": "2026-12-18"
+        "version": "v27.25.1",
+        "last_updated": "2026-12-19"
       },
-      "Install CIA (v0.10.0)": [
+      "Install TWiLight Menu++ (3DS - Full Setup)": [
         {
           "type": "downloadFile",
-          "file": "https://github.com/ankushKun/3dsDL/releases/download/v0.10.0/3dsDL.cia",
-          "output": "sdmc:/3dsDL.cia"
+          "file": "https://github.com/DS-Homebrew/TWiLightMenu/releases/download/v27.25.1/TWiLightMenu-3DS.7z",
+          "output": "sdmc:/TWiLightMenu-3DS.7z"
+        },
+        {
+          "type": "extractFile",
+          "file": "sdmc:/TWiLightMenu-3DS.7z",
+          "input": "_nds/",
+          "output": "sdmc:/_nds/"
+        },
+        {
+          "type": "extractFile",
+          "file": "sdmc:/TWiLightMenu-3DS.7z",
+          "input": "BOOT.NDS",
+          "output": "sdmc:/BOOT.NDS"
+        },
+        {
+          "type": "extractFile",
+          "file": "sdmc:/TWiLightMenu-3DS.7z",
+          "input": "TWiLight Menu.cia",
+          "output": "sdmc:/TWiLight Menu.cia"
         },
         {
           "type": "installCia",
-          "file": "sdmc:/3dsDL.cia"
+          "file": "sdmc:/TWiLight Menu.cia"
         },
         {
           "type": "deleteFile",
-          "file": "sdmc:/3dsDL.cia"
+          "file": "sdmc:/TWiLight Menu.cia"
+        },
+        {
+          "type": "deleteFile",
+          "file": "sdmc:/TWiLightMenu-3DS.7z"
         }
       ]
     }
