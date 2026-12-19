@@ -65,7 +65,7 @@
           "3DS",
           "NDS"
         ],
-        "icon_index": 1,
+        "icon_index": 5,
         "sheet_index": 0,
         "version": "1.0",
         "last_updated": "2026-12-19"
@@ -433,7 +433,7 @@
           "3DS",
           "NDS"
         ],
-        "icon_index": 5,
+        "icon_index": 1,
         "sheet_index": 0,
         "version": "WLD",
         "last_updated": "2026-12-19"
