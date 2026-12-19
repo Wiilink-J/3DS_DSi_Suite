@@ -54,215 +54,42 @@
     },
     {
       "info": {
-        "title": "Flipnote Studio",
+        "title": "PictoChat",
         "author": "Nintendo",
-        "description": "Create and animate flipbook-style notes on your Nintendo 3DS / DSi.",
+        "description": "Classic local wireless PictoChat messaging app (World / Region-Free).",
         "category": [
           "DSiWare",
-          "Creativity"
+          "Communication"
         ],
         "console": [
           "3DS",
           "NDS"
         ],
-        "icon_index": 5,
+        "icon_index": 1,
         "sheet_index": 0,
-        "version": "1.0",
+        "version": "WLD",
         "last_updated": "2026-12-19"
       },
-      "Install CIA (Europe)": [
+      "Install CIA (World - All Regions)": [
         {
           "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Flipnote_Studio_EUR.cia?download=true",
-          "output": "sdmc:/Flipnote_Studio_EUR.cia"
+          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/PictoChat_WLD.cia?download=true",
+          "output": "sdmc:/PictoChat_WLD.cia"
         },
         {
           "type": "installCia",
-          "file": "sdmc:/Flipnote_Studio_EUR.cia"
+          "file": "sdmc:/PictoChat_WLD.cia"
         },
         {
           "type": "deleteFile",
-          "file": "sdmc:/Flipnote_Studio_EUR.cia"
+          "file": "sdmc:/PictoChat_WLD.cia"
         }
       ],
-      "Install CIA (USA)": [
+      "Download NDS ROM (World -> /roms/nds)": [
         {
           "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Flipnote_Studio_USA.cia?download=true",
-          "output": "sdmc:/Flipnote_Studio_USA.cia"
-        },
-        {
-          "type": "installCia",
-          "file": "sdmc:/Flipnote_Studio_USA.cia"
-        },
-        {
-          "type": "deleteFile",
-          "file": "sdmc:/Flipnote_Studio_USA.cia"
-        }
-      ],
-      "Install CIA (Japan)": [
-        {
-          "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Flipnote_Studio_JPN.cia?download=true",
-          "output": "sdmc:/Flipnote_Studio_JPN.cia"
-        },
-        {
-          "type": "installCia",
-          "file": "sdmc:/Flipnote_Studio_JPN.cia"
-        },
-        {
-          "type": "deleteFile",
-          "file": "sdmc:/Flipnote_Studio_JPN.cia"
-        }
-      ],
-      "Install CIA (Australia)": [
-        {
-          "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Flipnote_Studio_AUS.cia?download=true",
-          "output": "sdmc:/Flipnote_Studio_AUS.cia"
-        },
-        {
-          "type": "installCia",
-          "file": "sdmc:/Flipnote_Studio_AUS.cia"
-        },
-        {
-          "type": "deleteFile",
-          "file": "sdmc:/Flipnote_Studio_AUS.cia"
-        }
-      ],
-      "Download NDS (Europe -> /roms/nds)": [
-        {
-          "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Flipnote_Studio_EUR.nds?download=true",
-          "output": "sdmc:/roms/nds/Flipnote_Studio_EUR.nds"
-        }
-      ],
-      "Download NDS (USA -> /roms/nds)": [
-        {
-          "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Flipnote_Studio_USA.nds?download=true",
-          "output": "sdmc:/roms/nds/Flipnote_Studio_USA.nds"
-        }
-      ],
-      "Download NDS (Japan -> /roms/nds)": [
-        {
-          "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Flipnote_Studio_JPN.nds?download=true",
-          "output": "sdmc:/roms/nds/Flipnote_Studio_JPN.nds"
-        }
-      ],
-      "Download NDS (Australia -> /roms/nds)": [
-        {
-          "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Flipnote_Studio_AUS.nds?download=true",
-          "output": "sdmc:/roms/nds/Flipnote_Studio_AUS.nds"
-        }
-      ]
-    },
-    {
-      "info": {
-        "title": "Nintendo DSi Browser",
-        "author": "Nintendo",
-        "description": "Official Opera-based web browser for Nintendo DSi.",
-        "category": [
-          "DSiWare",
-          "Internet"
-        ],
-        "console": [
-          "3DS",
-          "NDS"
-        ],
-        "icon_index": 4,
-        "sheet_index": 0,
-        "version": "1.0",
-        "last_updated": "2026-12-19"
-      },
-      "Install CIA (Europe)": [
-        {
-          "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Nintendo_DSi_Browser_EUR.cia?download=true",
-          "output": "sdmc:/Nintendo_DSi_Browser_EUR.cia"
-        },
-        {
-          "type": "installCia",
-          "file": "sdmc:/Nintendo_DSi_Browser_EUR.cia"
-        },
-        {
-          "type": "deleteFile",
-          "file": "sdmc:/Nintendo_DSi_Browser_EUR.cia"
-        }
-      ],
-      "Install CIA (USA)": [
-        {
-          "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Nintendo_DSi_Browser_USA.cia?download=true",
-          "output": "sdmc:/Nintendo_DSi_Browser_USA.cia"
-        },
-        {
-          "type": "installCia",
-          "file": "sdmc:/Nintendo_DSi_Browser_USA.cia"
-        },
-        {
-          "type": "deleteFile",
-          "file": "sdmc:/Nintendo_DSi_Browser_USA.cia"
-        }
-      ],
-      "Install CIA (Japan)": [
-        {
-          "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Nintendo_DSi_Browser_JPN.cia?download=true",
-          "output": "sdmc:/Nintendo_DSi_Browser_JPN.cia"
-        },
-        {
-          "type": "installCia",
-          "file": "sdmc:/Nintendo_DSi_Browser_JPN.cia"
-        },
-        {
-          "type": "deleteFile",
-          "file": "sdmc:/Nintendo_DSi_Browser_JPN.cia"
-        }
-      ],
-      "Install CIA (Australia)": [
-        {
-          "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Nintendo_DSi_Browser_AUS.cia?download=true",
-          "output": "sdmc:/Nintendo_DSi_Browser_AUS.cia"
-        },
-        {
-          "type": "installCia",
-          "file": "sdmc:/Nintendo_DSi_Browser_AUS.cia"
-        },
-        {
-          "type": "deleteFile",
-          "file": "sdmc:/Nintendo_DSi_Browser_AUS.cia"
-        }
-      ],
-      "Download NDS (Europe -> /roms/nds)": [
-        {
-          "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Nintendo_DSi_Browser_EUR.nds?download=true",
-          "output": "sdmc:/roms/nds/Nintendo_DSi_Browser_EUR.nds"
-        }
-      ],
-      "Download NDS (USA -> /roms/nds)": [
-        {
-          "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Nintendo_DSi_Browser_USA.nds?download=true",
-          "output": "sdmc:/roms/nds/Nintendo_DSi_Browser_USA.nds"
-        }
-      ],
-      "Download NDS (Japan -> /roms/nds)": [
-        {
-          "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Nintendo_DSi_Browser_JPN.nds?download=true",
-          "output": "sdmc:/roms/nds/Nintendo_DSi_Browser_JPN.nds"
-        }
-      ],
-      "Download NDS (Australia -> /roms/nds)": [
-        {
-          "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Nintendo_DSi_Browser_AUS.nds?download=true",
-          "output": "sdmc:/roms/nds/Nintendo_DSi_Browser_AUS.nds"
+          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/PictoChat_WLD.nds?download=true",
+          "output": "sdmc:/roms/nds/PictoChat_WLD.nds"
         }
       ]
     },
@@ -422,75 +249,215 @@
     },
     {
       "info": {
-        "title": "PictoChat",
+        "title": "Nintendo DSi Browser",
         "author": "Nintendo",
-        "description": "Classic local wireless PictoChat messaging app (World / Region-Free).",
+        "description": "Official Opera-based web browser for Nintendo DSi.",
         "category": [
           "DSiWare",
-          "Communication"
+          "Internet"
         ],
         "console": [
           "3DS",
           "NDS"
         ],
-        "icon_index": 1,
+        "icon_index": 4,
         "sheet_index": 0,
-        "version": "WLD",
+        "version": "1.0",
         "last_updated": "2026-12-19"
       },
-      "Install CIA (World - All Regions)": [
+      "Install CIA (Europe)": [
         {
           "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/PictoChat_WLD.cia?download=true",
-          "output": "sdmc:/PictoChat_WLD.cia"
+          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Nintendo_DSi_Browser_EUR.cia?download=true",
+          "output": "sdmc:/Nintendo_DSi_Browser_EUR.cia"
         },
         {
           "type": "installCia",
-          "file": "sdmc:/PictoChat_WLD.cia"
+          "file": "sdmc:/Nintendo_DSi_Browser_EUR.cia"
         },
         {
           "type": "deleteFile",
-          "file": "sdmc:/PictoChat_WLD.cia"
+          "file": "sdmc:/Nintendo_DSi_Browser_EUR.cia"
         }
       ],
-      "Download NDS ROM (World -> /roms/nds)": [
+      "Install CIA (USA)": [
         {
           "type": "downloadFile",
-          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/PictoChat_WLD.nds?download=true",
-          "output": "sdmc:/roms/nds/PictoChat_WLD.nds"
+          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Nintendo_DSi_Browser_USA.cia?download=true",
+          "output": "sdmc:/Nintendo_DSi_Browser_USA.cia"
+        },
+        {
+          "type": "installCia",
+          "file": "sdmc:/Nintendo_DSi_Browser_USA.cia"
+        },
+        {
+          "type": "deleteFile",
+          "file": "sdmc:/Nintendo_DSi_Browser_USA.cia"
+        }
+      ],
+      "Install CIA (Japan)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Nintendo_DSi_Browser_JPN.cia?download=true",
+          "output": "sdmc:/Nintendo_DSi_Browser_JPN.cia"
+        },
+        {
+          "type": "installCia",
+          "file": "sdmc:/Nintendo_DSi_Browser_JPN.cia"
+        },
+        {
+          "type": "deleteFile",
+          "file": "sdmc:/Nintendo_DSi_Browser_JPN.cia"
+        }
+      ],
+      "Install CIA (Australia)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Nintendo_DSi_Browser_AUS.cia?download=true",
+          "output": "sdmc:/Nintendo_DSi_Browser_AUS.cia"
+        },
+        {
+          "type": "installCia",
+          "file": "sdmc:/Nintendo_DSi_Browser_AUS.cia"
+        },
+        {
+          "type": "deleteFile",
+          "file": "sdmc:/Nintendo_DSi_Browser_AUS.cia"
+        }
+      ],
+      "Download NDS (Europe -> /roms/nds)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Nintendo_DSi_Browser_EUR.nds?download=true",
+          "output": "sdmc:/roms/nds/Nintendo_DSi_Browser_EUR.nds"
+        }
+      ],
+      "Download NDS (USA -> /roms/nds)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Nintendo_DSi_Browser_USA.nds?download=true",
+          "output": "sdmc:/roms/nds/Nintendo_DSi_Browser_USA.nds"
+        }
+      ],
+      "Download NDS (Japan -> /roms/nds)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Nintendo_DSi_Browser_JPN.nds?download=true",
+          "output": "sdmc:/roms/nds/Nintendo_DSi_Browser_JPN.nds"
+        }
+      ],
+      "Download NDS (Australia -> /roms/nds)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Nintendo_DSi_Browser_AUS.nds?download=true",
+          "output": "sdmc:/roms/nds/Nintendo_DSi_Browser_AUS.nds"
         }
       ]
     },
     {
       "info": {
-        "title": "NSA (FBI Fork + NDS Forwarder Creator)",
-        "author": "tinaut1986",
-        "description": "All-in-one FBI fork with QR install, FTP server, and built-in HOME Menu NDS forwarder creator.",
+        "title": "Flipnote Studio",
+        "author": "Nintendo",
+        "description": "Create and animate flipbook-style notes on your Nintendo 3DS / DSi.",
         "category": [
-          "Utility",
-          "Forwarder"
+          "DSiWare",
+          "Creativity"
         ],
         "console": [
-          "3DS"
+          "3DS",
+          "NDS"
         ],
-        "icon_index": 6,
+        "icon_index": 5,
         "sheet_index": 0,
-        "version": "v1.1.6",
+        "version": "1.0",
         "last_updated": "2026-12-19"
       },
-      "Install CIA (v1.1.6)": [
+      "Install CIA (Europe)": [
         {
           "type": "downloadFile",
-          "file": "https://github.com/tinaut1986/NSA/releases/download/v1.1.6/NSA-v1.1.6.cia",
-          "output": "sdmc:/NSA-v1.1.6.cia"
+          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Flipnote_Studio_EUR.cia?download=true",
+          "output": "sdmc:/Flipnote_Studio_EUR.cia"
         },
         {
           "type": "installCia",
-          "file": "sdmc:/NSA-v1.1.6.cia"
+          "file": "sdmc:/Flipnote_Studio_EUR.cia"
         },
         {
           "type": "deleteFile",
-          "file": "sdmc:/NSA-v1.1.6.cia"
+          "file": "sdmc:/Flipnote_Studio_EUR.cia"
+        }
+      ],
+      "Install CIA (USA)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Flipnote_Studio_USA.cia?download=true",
+          "output": "sdmc:/Flipnote_Studio_USA.cia"
+        },
+        {
+          "type": "installCia",
+          "file": "sdmc:/Flipnote_Studio_USA.cia"
+        },
+        {
+          "type": "deleteFile",
+          "file": "sdmc:/Flipnote_Studio_USA.cia"
+        }
+      ],
+      "Install CIA (Japan)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Flipnote_Studio_JPN.cia?download=true",
+          "output": "sdmc:/Flipnote_Studio_JPN.cia"
+        },
+        {
+          "type": "installCia",
+          "file": "sdmc:/Flipnote_Studio_JPN.cia"
+        },
+        {
+          "type": "deleteFile",
+          "file": "sdmc:/Flipnote_Studio_JPN.cia"
+        }
+      ],
+      "Install CIA (Australia)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Flipnote_Studio_AUS.cia?download=true",
+          "output": "sdmc:/Flipnote_Studio_AUS.cia"
+        },
+        {
+          "type": "installCia",
+          "file": "sdmc:/Flipnote_Studio_AUS.cia"
+        },
+        {
+          "type": "deleteFile",
+          "file": "sdmc:/Flipnote_Studio_AUS.cia"
+        }
+      ],
+      "Download NDS (Europe -> /roms/nds)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Flipnote_Studio_EUR.nds?download=true",
+          "output": "sdmc:/roms/nds/Flipnote_Studio_EUR.nds"
+        }
+      ],
+      "Download NDS (USA -> /roms/nds)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Flipnote_Studio_USA.nds?download=true",
+          "output": "sdmc:/roms/nds/Flipnote_Studio_USA.nds"
+        }
+      ],
+      "Download NDS (Japan -> /roms/nds)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Flipnote_Studio_JPN.nds?download=true",
+          "output": "sdmc:/roms/nds/Flipnote_Studio_JPN.nds"
+        }
+      ],
+      "Download NDS (Australia -> /roms/nds)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/nds-bins/resolve/main/Flipnote_Studio_AUS.nds?download=true",
+          "output": "sdmc:/roms/nds/Flipnote_Studio_AUS.nds"
         }
       ]
     },
@@ -547,6 +514,39 @@
         {
           "type": "deleteFile",
           "file": "sdmc:/TWiLightMenu-3DS.7z"
+        }
+      ]
+    },
+    {
+      "info": {
+        "title": "NSA (FBI Fork + NDS Forwarder Creator)",
+        "author": "tinaut1986",
+        "description": "All-in-one FBI fork with QR install, FTP server, and built-in HOME Menu NDS forwarder creator.",
+        "category": [
+          "Utility",
+          "Forwarder"
+        ],
+        "console": [
+          "3DS"
+        ],
+        "icon_index": 6,
+        "sheet_index": 0,
+        "version": "v1.1.6",
+        "last_updated": "2026-12-19"
+      },
+      "Install CIA (v1.1.6)": [
+        {
+          "type": "downloadFile",
+          "file": "https://github.com/tinaut1986/NSA/releases/download/v1.1.6/NSA-v1.1.6.cia",
+          "output": "sdmc:/NSA-v1.1.6.cia"
+        },
+        {
+          "type": "installCia",
+          "file": "sdmc:/NSA-v1.1.6.cia"
+        },
+        {
+          "type": "deleteFile",
+          "file": "sdmc:/NSA-v1.1.6.cia"
         }
       ]
     }
