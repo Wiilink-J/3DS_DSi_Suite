@@ -1,0 +1,60 @@
+name: Build UniStore Spritesheet (.t3x)
+
+on:
+  push:
+    paths:
+      - 'unistore_icons/*.png'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resize icons to 48x48 and generate .t3s
+        run: |
+          python3 -c '
+          from PIL import Image
+          import os
+          os.makedirs("build_icons", exist_ok=True)
+          for i in range(8):
+              img = Image.open(f"unistore_icons/{i}.png").convert("RGBA")
+              img = img.resize((48, 48), Image.Resampling.LANCZOS)
+              img.save(f"build_icons/{i}.png")
+          with open("build_icons/sheet.t3s", "w") as f:
+              f.write("--atlas -f rgba -z auto\n")
+              for i in range(8):
+                  f.write(f"{i}.png\n")
+          ' || (apt-get update && apt-get install -y python3-pil && python3 -c '
+          from PIL import Image
+          import os
+          os.makedirs("build_icons", exist_ok=True)
+          for i in range(8):
+              img = Image.open(f"unistore_icons/{i}.png").convert("RGBA")
+              img = img.resize((48, 48), Image.Resampling.LANCZOS)
+              img.save(f"build_icons/{i}.png")
+          with open("build_icons/sheet.t3s", "w") as f:
+              f.write("--atlas -f rgba -z auto\n")
+              for i in range(8):
+                  f.write(f"{i}.png\n")
+          ')
+
+      - name: Compile .t3x with tex3ds
+        run: |
+          /opt/devkitpro/tools/bin/tex3ds -i build_icons/sheet.t3s -o 3ds-dsi-suite.t3x
+          rm -rf build_icons
+
+      - name: Commit 3ds-dsi-suite.t3x to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add 3ds-dsi-suite.t3x
+          git commit -m "Build 3ds-dsi-suite.t3x spritesheet" || exit 0
+          git push
