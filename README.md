@@ -200,7 +200,7 @@ Before downloading `.nds` files in **Method 3**, the program shows the QR code f
 
 To complete the Nintendo DSi look on your 3DS HOME Menu, this project also includes a custom **Nintendo DSi Theme** designed for **Anemone3DS**, updated with **sound effects**, and now installable via QR code as well:
 
-![Nintendo DSi Custom Theme for 3DS](assets/dsitheme.png)
+![Nintendo DSi Custom Theme for 3DS](assets/themedsi.png)
 
 <div align="center">
 
