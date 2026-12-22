@@ -8,7 +8,7 @@
     "sheetURL": "https://raw.githubusercontent.com/Wiilink-J/3DS_DSi_Suite/main/3ds-dsi-suite.t3x",
     "sheet": "3ds-dsi-suite.t3x",
     "version": 3,
-    "revision": 4
+    "revision": 5
   },
   "storeContent": [
     {
@@ -109,7 +109,7 @@
         "icon_index": 2,
         "sheet_index": 0,
         "version": "1.0",
-        "last_updated": "2026-12-19"
+        "last_updated": "2026-12-22"
       },
       "Install CIA (Europe)": [
         {
@@ -126,7 +126,7 @@
           "file": "sdmc:/Nintendo_DSi_Camera_EUR.cia"
         }
       ],
-      "Install CIA (USA / Japan)": [
+      "Install CIA (USA)": [
         {
           "type": "downloadFile",
           "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Nintendo_DSi_Camera_USA.cia?download=true",
@@ -139,6 +139,21 @@
         {
           "type": "deleteFile",
           "file": "sdmc:/Nintendo_DSi_Camera_USA.cia"
+        }
+      ],
+      "Install CIA (Japan)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Nintendo_DSi_Kamera_JPN.cia?download=true",
+          "output": "sdmc:/Nintendo_DSi_Kamera_JPN.cia"
+        },
+        {
+          "type": "installCia",
+          "file": "sdmc:/Nintendo_DSi_Kamera_JPN.cia"
+        },
+        {
+          "type": "deleteFile",
+          "file": "sdmc:/Nintendo_DSi_Kamera_JPN.cia"
         }
       ],
       "Install CIA (Australia)": [
@@ -201,9 +216,24 @@
         "icon_index": 3,
         "sheet_index": 0,
         "version": "1.0",
-        "last_updated": "2026-12-19"
+        "last_updated": "2026-12-22"
       },
-      "Install CIA (USA - Compatible All Regions)": [
+      "Install CIA (Europe)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Nintendo_DSi_Sound_EUR.cia?download=true",
+          "output": "sdmc:/Nintendo_DSi_Sound_EUR.cia"
+        },
+        {
+          "type": "installCia",
+          "file": "sdmc:/Nintendo_DSi_Sound_EUR.cia"
+        },
+        {
+          "type": "deleteFile",
+          "file": "sdmc:/Nintendo_DSi_Sound_EUR.cia"
+        }
+      ],
+      "Install CIA (USA)": [
         {
           "type": "downloadFile",
           "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Nintendo_DSi_Sound_USA.cia?download=true",
@@ -216,6 +246,36 @@
         {
           "type": "deleteFile",
           "file": "sdmc:/Nintendo_DSi_Sound_USA.cia"
+        }
+      ],
+      "Install CIA (Japan)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Nintendo_DSi_Saundo_JPN.cia?download=true",
+          "output": "sdmc:/Nintendo_DSi_Saundo_JPN.cia"
+        },
+        {
+          "type": "installCia",
+          "file": "sdmc:/Nintendo_DSi_Saundo_JPN.cia"
+        },
+        {
+          "type": "deleteFile",
+          "file": "sdmc:/Nintendo_DSi_Saundo_JPN.cia"
+        }
+      ],
+      "Install CIA (Australia)": [
+        {
+          "type": "downloadFile",
+          "file": "https://huggingface.co/datasets/dev-assets-storage/cia-bins/resolve/main/Nintendo_DSi_Sound_AUS.cia?download=true",
+          "output": "sdmc:/Nintendo_DSi_Sound_AUS.cia"
+        },
+        {
+          "type": "installCia",
+          "file": "sdmc:/Nintendo_DSi_Sound_AUS.cia"
+        },
+        {
+          "type": "deleteFile",
+          "file": "sdmc:/Nintendo_DSi_Sound_AUS.cia"
         }
       ],
       "Download NDS (Europe -> /roms/nds)": [
