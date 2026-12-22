@@ -21,7 +21,7 @@ Along with the desktop packages, the release includes the Web & Mobile edition, 
 * **`3DS_DSi_Suite_exe_onedir.zip`** (**Windows Onedir Executable Package**): Alternative Windows build distributed as a directory package with its runtime files and `assets/` folder. Extract the full `.zip` archive and run the executable inside the extracted folder.
 * **`3DS_DSi_Suite_python.zip`** (**Python Version Package**): Contains `3dsdsisuite.py` and the `assets/` folder for running directly with Python 3 on Windows, macOS, or Linux.
 * **`3DS_DSi_Suite.html`** (**Web & Mobile Version**): Browser edition tailored for phones (also accessible at https://iridescent-kleicha-535807.netlify.app), while also working on computers (including guidance for using **File Manager +** on a phone to transfer `.nds` and `.cia` files alongside computer/FTP transfer options where applicable).
-* **`Nintendo_DSi_Menu_by_Wiilink_J.zip` / `Nintendo_DSi_Style_Theme_by_Wii_J.zip`** (**Custom Nintendo DSi Theme for 3DS**): Custom theme package with sound effects for **Anemone3DS**, now also installable via QR code (`assets/qrcodedsitheme.png`).
+* **`Nintendo_DSi_Menu_by_Wiilink_J.zip`** (**Custom Nintendo DSi Theme for 3DS**): Custom theme package with sound effects for **Anemone3DS**, now also installable via QR code (`assets/qrcodedsitheme.png`).
 
 > **Important — Windows `.exe` vs. Python `.py`:** If you are on Windows and don't want to install Python, download **`3DS_DSi_Suite_exe_onefile.zip`** or **`3DS_DSi_Suite_exe_onedir.zip`**, extract everything into a folder, and run the executable. If you prefer the Python edition (or are on macOS/Linux), download **`3DS_DSi_Suite_python.zip`**, extract it, and run `3dsdsisuite.py` with **Python 3** (required `pip` packages `qrcode[pil]`, `Pillow`, `requests`, and `av` are checked and installed automatically on startup). If you prefer a browser interface without extracting or installing anything, use **`3DS_DSi_Suite.html`** (https://iridescent-kleicha-535807.netlify.app), or install directly on your 3DS via **Universal-Updater**.
 
@@ -198,9 +198,9 @@ Before downloading `.nds` files in **Method 3**, the program shows the QR code f
 
 ## Custom Nintendo DSi Theme for 3DS (`Anemone3DS`)
 
-To complete the Nintendo DSi look on your 3DS HOME Menu, this project also includes a custom **Nintendo DSi Theme** designed for **Anemone3DS**, updated with **sound effects**, and now installable via QR code as well:
+To complete the Nintendo DSi look on your 3DS HOME Menu, this project also includes a custom **Nintendo DSi Theme** (`Nintendo_DSi_Menu_by_Wiilink_J.zip`) designed for **Anemone3DS**, updated with **sound effects**, and now installable via QR code as well:
 
-![Nintendo DSi Custom Theme for 3DS](assets/themedsi.png)
+![Nintendo DSi Custom Theme for 3DS](assets/dsitheme.png)
 
 <div align="center">
 
@@ -210,7 +210,7 @@ To complete the Nintendo DSi look on your 3DS HOME Menu, this project also inclu
 
 ### How to Install the Theme with Anemone3DS
 
-1. Scan **`assets/qrcodedsitheme.png`** in **Anemone3DS** (`R` -> QR Code scanner), **or** download the ZIP archive from the repository **Releases** / HTML tool.
+1. Scan **`assets/qrcodedsitheme.png`** in **Anemone3DS** (`R` -> QR Code scanner), **or** download **`Nintendo_DSi_Menu_by_Wiilink_J.zip`** from the repository **Releases** / HTML tool.
 2. If using the ZIP archive, copy it into the `Themes` folder on the root of your 3DS SD card (`sd:/Themes/`). If the `Themes` folder does not exist yet, create it manually.
 3. Launch **Anemone3DS** on your Nintendo 3DS, select the DSi theme from the list, and install it (`A` -> **Normal install**).
 
@@ -259,7 +259,7 @@ The graphical interface can be chosen at startup in several languages:
 * `3DS_DSi_Suite_exe_onedir.zip` — Windows onedir release archive with update check and `assets/`
 * `3DS_DSi_Suite_python.zip` — Python release archive containing `3dsdsisuite.py`, update check, and `assets/`
 * `3DS_DSi_Suite.html` — Web & Mobile version (accessible at https://iridescent-kleicha-535807.netlify.app) and also usable on computers (with **File Manager +** FTP guidance for transferring `.nds` and `.cia` files from a phone)
-* `Nintendo_DSi_Menu_by_Wiilink_J.zip` / `Nintendo_DSi_Style_Theme_by_Wii_J.zip` — Custom Nintendo DSi theme with sound effects for **Anemone3DS**
+* `Nintendo_DSi_Menu_by_Wiilink_J.zip` — Custom Nintendo DSi theme with sound effects for **Anemone3DS**
 * `assets/` — UI graphics organized into `brandings/` (including `icon.ico`), `dsi_apps/`, `flags/`, `qr_ui/`, `qrcode3dsdsisuite.png`, `qrcodedsitheme.png`, `dsitheme.png`, and `themedsi.png`
 * `README.md` — Project documentation
 
@@ -285,7 +285,7 @@ This project is an unofficial utility for homebrew and preservation workflows on
 
 * Contributions, bug reports, and region/title improvements are welcome through issues and pull requests on this repository
 * **v1.2.0:** Added Japan (`JP`) CIA for *Nintendo DSi Camera* and Europe (`EU`), Australia (`AU`), and Japan (`JP`) CIAs for *Nintendo DSi Sound* (full regional CIA coverage); updated UniStore; added UniStore & DSi Theme QR/link scanning sections, faster loading times, and bug fixes in `.py` and onefile `.exe`; introduced `3DS_DSi_Suite_exe_onedir.zip`; added update checking across all three editions (`.py`, onefile `.exe`, onedir `.exe`); updated `3DS_DSi_Suite.html` and website to `https://iridescent-kleicha-535807.netlify.app`; added DSi Theme QR code (`assets/qrcodedsitheme.png`).
-* **v1.1.0:** Added separate release `.zip` archives for the Windows `.exe` (`3DS_DSi_Suite_exe_onefile.zip` with custom icon and bundled video playback) and Python edition (`3DS_DSi_Suite_python.zip`), refined the UI/theme, and included `3DS_DSi_Suite.html` plus `Nintendo_DSi_Style_Theme_by_Wii_J.zip`
+* **v1.1.0:** Added separate release `.zip` archives for the Windows `.exe` (`3DS_DSi_Suite_exe_onefile.zip` with custom icon and bundled video playback) and Python edition (`3DS_DSi_Suite_python.zip`), refined the UI/theme, and included `3DS_DSi_Suite.html` plus `Nintendo_DSi_Menu_by_Wiilink_J.zip`
 * **v1.0.3:** Older versions up to `1.0.2` discontinued; faster downloads for both the Python script and the website, added the icon to the desktop program, updated the custom Nintendo DSi theme with sound effects
 * **From `dsi2cia` to `3DS DSi Suite`:** Moved away from third-party CIA web sources, added a cleaner multi-language graphical interface with flags, app icons, and branding assets, QR code generation with `.png` export, CIA and NDS + Forwarder workflows, SD card detection, and `NSA` / `TWiLight Menu++` setup options, verified on real 3DS hardware for both Old and New 3DS
 
