@@ -220,6 +220,23 @@ If you installed the `.nds` files of the DSi system apps, you can also use **TWi
 
 ---
 
+## How the CIAs Were Built (Technical Notes)
+
+All `.cia` packages in the catalog were built and verified on real 3DS hardware using **[DSiWare-Conversion](https://github.com/Grewdon/DSiWare-Conversion)** with **`SRL_Scripts_dpad_5678.zip`** installed, followed by a hex header patch so DSi system apps appear on the 3DS HOME Menu:
+
+To make a DSi system app (such as *DSi Sound* or *DSi Camera*) show up in the 3DS HOME Menu after converting to `.cia`, you need to change the Title ID High category from **`00030005`** (DSi system app) to **`00030004`** (standard DSiWare) inside the `.nds` header. Because `.nds` files use **Little Endian** byte order, the value is reversed in the file:
+
+1. Open the `.nds` file in a hex editor (such as **HxD**).
+2. Go to offset **`0x234`** (`0x180 + 0xB4` in the extended DSi header, where the 8-byte Title ID is stored).
+3. At offset **`0x234`–`0x237`**, the Title ID High in Little Endian is:
+   * Original (system app): `05 00 03 00` (`00030005`)
+4. Change the first byte from `05` to `04`:
+   * Patched (visible in HOME Menu as DSiWare): `04 00 03 00` (`00030004`)
+5. Save the patched `.nds` files, place them inside the **`output-nds`** folder, and run **`_NDS_To_CIA.bat`** to generate the `.cia` files so they install on the 3DS as DSiWare.
+6. All generated `.cia` files have been tested and confirmed working on real hardware.
+
+---
+
 ## Additional Notes & Troubleshooting
 
 * **Older Versions (`<= 1.0.2`) No Longer Work:** Versions up to `1.0.2` are no longer functional; make sure you use **v1.2.0** (`3DS_DSi_Suite_exe_onefile.zip`, `3DS_DSi_Suite_exe_onedir.zip`, `3DS_DSi_Suite_python.zip`, or `https://iridescent-kleicha-535807.netlify.app`).
