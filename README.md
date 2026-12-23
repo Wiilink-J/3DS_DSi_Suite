@@ -72,7 +72,7 @@ For convenience, the **UniStore** is the ideal choice for installing `.cia` titl
 * **New Windows Onedir Package:** Added **`3DS_DSi_Suite_exe_onedir.zip`** alongside `3DS_DSi_Suite_exe_onefile.zip`.
 * **Update Checker Across All Three Editions:** All three desktop/script editions (`.py`, onefile `.exe`, and onedir `.exe`) now include a way to check whether you are on the latest version or not.
 * **Updated HTML & Website:** Updated `3DS_DSi_Suite.html` and the live site at **`https://papaya-conkies-6a72e4.netlify.app`**.
-* **DSi Theme QR Code:** Added a QR code (`assets/qrcodedsitheme.png`) to install the DSi theme directly via Anemone3DS.
+* **DSi Theme QR Code:** Added a QR code (`assets/qr_dsi_theme.png`) to install the DSi theme directly via Anemone3DS.
 
 ---
 
@@ -223,7 +223,7 @@ To complete the Nintendo DSi look on your 3DS HOME Menu, this project also inclu
 
 ### How to Install the Theme with Anemone3DS
 
-1. Scan **`assets/qrcodedsitheme.png`** in **Anemone3DS** (`R` -> QR Code scanner), **or** download **`Nintendo_DSi_Menu_by_Wiilink_J.zip`** from the repository **Releases** / HTML tool.
+1. Scan **`assets/qr_dsi_theme.png`** in **Anemone3DS** (`R` -> QR Code scanner), **or** download **`Nintendo_DSi_Menu_by_Wiilink_J.zip`** from the repository **Releases** / HTML tool.
 2. If using the ZIP archive, copy it into the `Themes` folder on the root of your 3DS SD card (`sd:/Themes/`). If the `Themes` folder does not exist yet, create it manually.
 3. Launch **Anemone3DS** on your Nintendo 3DS, select the DSi theme from the list, and install it (`A` -> **Normal install**).
 
@@ -290,7 +290,7 @@ The graphical interface can be chosen at startup in several languages:
 * `3DS_DSi_Suite_python.zip` — Python release archive containing `3dsdsisuite.py`, update check, and `assets/`
 * `3DS_DSi_Suite.html` — Web & Mobile version (accessible at https://papaya-conkies-6a72e4.netlify.app) and also usable on computers (with **File Manager +** FTP guidance for transferring `.nds` and `.cia` files from a phone)
 * `Nintendo_DSi_Menu_by_Wiilink_J.zip` — Custom Nintendo DSi theme with sound effects for **Anemone3DS**
-* `assets/` — UI graphics organized into `brandings/` (including `icon.ico`), `dsi_apps/`, `flags/`, `qr_ui/`, `qrcode3dsdsisuite.png`, `qrcodedsitheme.png`, `dsitheme.png`, and `themedsi.png`
+* `assets/` — UI graphics organized into `brandings/` (including `icon.ico`), `dsi_apps/`, `flags/`, `qr_ui/`, `qr_3ds_dsi_suite_universal_updater.png`, `qr_dsi_theme.png`, `dsi_theme_preview.png`, and `themedsi.png`
 * `README.md` — Project documentation
 
 ---
@@ -316,7 +316,7 @@ This project is an unofficial utility for homebrew and preservation workflows on
 
 * Contributions, bug reports, and region/title improvements are welcome through issues and pull requests on this repository
 * **v1.3.0:** Added 3DS vs. DSi console family selection; added dedicated DSi/DS setup with `TWiLightMenu-DSi.7z` (Quick & Custom); added Online (Wiimmfi & Sudomemo) guides for 3DS and DSi/DS; fixed back-navigation routes and transition animations in the HTML/Web edition.
-* **v1.2.0:** Added Japan (`JP`) CIA for *Nintendo DSi Camera* and Europe (`EU`), Australia (`AU`), and Japan (`JP`) CIAs for *Nintendo DSi Sound* (full regional CIA coverage); updated UniStore; added UniStore & DSi Theme QR/link scanning sections, faster loading times, and bug fixes in `.py` and onefile `.exe`; introduced `3DS_DSi_Suite_exe_onedir.zip`; added update checking across all three editions (`.py`, onefile `.exe`, onedir `.exe`); updated `3DS_DSi_Suite.html` and website to `https://papaya-conkies-6a72e4.netlify.app`; added DSi Theme QR code (`assets/qrcodedsitheme.png`).
+* **v1.2.0:** Added Japan (`JP`) CIA for *Nintendo DSi Camera* and Europe (`EU`), Australia (`AU`), and Japan (`JP`) CIAs for *Nintendo DSi Sound* (full regional CIA coverage); updated UniStore; added UniStore & DSi Theme QR/link scanning sections, faster loading times, and bug fixes in `.py` and onefile `.exe`; introduced `3DS_DSi_Suite_exe_onedir.zip`; added update checking across all three editions (`.py`, onefile `.exe`, onedir `.exe`); updated `3DS_DSi_Suite.html` and website to `https://papaya-conkies-6a72e4.netlify.app`; added DSi Theme QR code (`assets/qr_dsi_theme.png`).
 * **v1.1.0:** Added separate release `.zip` archives for the Windows `.exe` (`3DS_DSi_Suite_exe_onefile.zip` with custom icon and bundled video playback) and Python edition (`3DS_DSi_Suite_python.zip`), refined the UI/theme, and included `3DS_DSi_Suite.html` plus `Nintendo_DSi_Menu_by_Wiilink_J.zip`
 * **v1.0.3:** Older versions up to `1.0.2` discontinued; faster downloads for both the Python script and the website, added the icon to the desktop program, updated the custom Nintendo DSi theme with sound effects
 * **From `dsi2cia` to `3DS DSi Suite`:** Moved away from third-party CIA web sources, added a cleaner multi-language graphical interface with flags, app icons, and branding assets, QR code generation with `.png` export, CIA and NDS + Forwarder workflows, SD card detection, and `NSA` / `TWiLight Menu++` setup options, verified on real 3DS hardware for both Old and New 3DS
