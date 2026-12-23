@@ -6,6 +6,7 @@ Only the latest release of **3DS DSi Suite** is actively maintained and supporte
 
 | Version | Supported          |
 | ------- | ------------------ |
+| 1.3.0   | :white_check_mark: |
 | 1.0.3   | :white_check_mark: |
 | <= 1.0.2| :x:                |
 
