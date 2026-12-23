@@ -328,7 +328,7 @@ This project is an unofficial utility for homebrew and preservation workflows on
 | Feature / Aspect | Details in **3DS DSi Suite** |
 | :--- | :--- |
 | **Predecessor** | `dsi2cia` (DSi2CIA Downloader — used third-party CIA sites) |
-| **Universal-Updater UniStore** | `3ds-dsi-suite.unistore` (`https://tinyurl.com/3dsdsisuite` / `assets/qrcode3dsdsisuite.png`) |
+| **Universal-Updater UniStore** | `3ds-dsi-suite.unistore` (`https://tinyurl.com/3dsdsisuite` / `assets/qr_3ds_dsi_suite_universal_updater.png`) |
 | **Release Packages** | `3DS_DSi_Suite_exe_onefile.zip`, `3DS_DSi_Suite_exe_onedir.zip`, `3DS_DSi_Suite_python.zip`, `3DS_DSi_Suite.html` (`https://papaya-conkies-6a72e4.netlify.app`) |
 | **Role** | Downloader & setup helper (does not create CIA/NDS from scratch) |
 | **Console Support** | **Old 3DS**, **New 3DS**, **DSi / DS / DS Lite** (tested on **real hardware**) |
