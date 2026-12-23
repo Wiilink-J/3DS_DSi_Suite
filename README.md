@@ -21,7 +21,7 @@ Along with the desktop packages, the release includes the Web & Mobile edition, 
 * **`3DS_DSi_Suite_exe_onedir.zip`** (**Windows Onedir Executable Package**): Alternative Windows build distributed as a directory package with its runtime files and `assets/` folder. Extract the full `.zip` archive and run the executable inside the extracted folder.
 * **`3DS_DSi_Suite_python.zip`** (**Python Version Package**): Contains `3dsdsisuite.py` and the `assets/` folder for running directly with Python 3 on Windows, macOS, or Linux.
 * **`3DS_DSi_Suite.html`** (**Web & Mobile Version**): Browser edition tailored for phones (also accessible at https://papaya-conkies-6a72e4.netlify.app), while also working on computers (including guidance for using **File Manager +** on a phone to transfer `.nds` and `.cia` files alongside computer/FTP transfer options where applicable).
-* **`Nintendo_DSi_Menu_by_Wiilink_J.zip`** (**Custom Nintendo DSi Theme for 3DS**): Custom theme package with sound effects for **Anemone3DS**, now also installable via QR code (`assets/qrcodedsitheme.png`).
+* **`Nintendo_DSi_Menu_by_Wiilink_J.zip`** (**Custom Nintendo DSi Theme for 3DS**): Custom theme package with sound effects for **Anemone3DS**, now also installable via QR code (`assets/qr_dsi_theme.png`).
 
 > **Important — Windows `.exe` vs. Python `.py`:** If you are on Windows and don't want to install Python, download **`3DS_DSi_Suite_exe_onefile.zip`** or **`3DS_DSi_Suite_exe_onedir.zip`**, extract everything into a folder, and run the executable. If you prefer the Python edition (or are on macOS/Linux), download **`3DS_DSi_Suite_python.zip`**, extract it, and run `3dsdsisuite.py` with **Python 3** (required `pip` packages `qrcode[pil]`, `Pillow`, `requests`, and `av` are checked and installed automatically on startup). If you prefer a browser interface without extracting or installing anything, use **`3DS_DSi_Suite.html`** (https://papaya-conkies-6a72e4.netlify.app), or install directly on your 3DS via **Universal-Updater**.
 
@@ -35,7 +35,7 @@ For convenience, the **UniStore** is the ideal choice for installing `.cia` titl
 
 <div align="center">
 
-![3DS DSi Suite Universal-Updater QR Code](assets/qrcode3dsdsisuite.png)
+![3DS DSi Suite Universal-Updater QR Code](assets/qr_3ds_dsi_suite_universal_updater.png)
 
 **Alternative Short URL (Manual Entry):** `https://tinyurl.com/3dsdsisuite`  
 **Direct Raw UniStore URL:** `https://raw.githubusercontent.com/Wiilink-J/3DS_DSi_Suite/main/3ds-dsi-suite.unistore`
@@ -48,7 +48,7 @@ For convenience, the **UniStore** is the ideal choice for installing `.cia` titl
 2. Tap the **Settings** icon (gear icon on the bottom-left screen) -> **Select UniStore**.
 3. Tap the **`+`** button at the bottom of the screen.
 4. Either:
-   * Tap the **QR Code** icon and scan **`assets/qrcode3dsdsisuite.png`** above, **or**
+   * Tap the **QR Code** icon and scan **`assets/qr_3ds_dsi_suite_universal_updater.png`** above, **or**
    * Tap the **Keyboard / URL** icon and type **`https://tinyurl.com/3dsdsisuite`** (or the raw GitHub URL).
 5. Select **`3ds-dsi-suite.unistore`** from your UniStore list and choose any title/region to install!
 
@@ -213,11 +213,11 @@ Before downloading `.nds` files in **Method 3**, the program shows the QR code f
 
 To complete the Nintendo DSi look on your 3DS HOME Menu, this project also includes a custom **Nintendo DSi Theme** (`Nintendo_DSi_Menu_by_Wiilink_J.zip`) designed for **Anemone3DS**, updated with **sound effects**, and now installable via QR code as well:
 
-![Nintendo DSi Custom Theme for 3DS](assets/dsitheme.png)
+![Nintendo DSi Custom Theme for 3DS](assets/dsi_theme_preview.png)
 
 <div align="center">
 
-![Nintendo DSi Theme QR Code](assets/qrcodedsitheme.png)
+![Nintendo DSi Theme QR Code](assets/qr_dsi_theme.png)
 
 </div>
 
