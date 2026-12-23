@@ -1,5 +1,6 @@
 import importlib
 import os
+import webbrowser
 import string
 import subprocess
 import sys
@@ -114,60 +115,70 @@ def _find_asset(folder_names: list[str], candidate_files: list[str]) -> Path | N
     return None
 
 
-BRANDING_FOLDERS = ["branding", "brandings"]
+BRANDING_FOLDERS = ["brandings", "branding"]
 ICONS_FOLDERS = ["icons", "qr_ui"]
+QR_FOLDERS = ["qr", "icons", "brandings", "branding"]
 
 BRANDING_FILES = {
-    "suite": ["3ds_dsi_suite.mp4", "3DS_DSi_Suite.mp4", "suite_hero.mp4"],
-    "suite_ps": ["3dsdsisuiteps.mp4", "3DSDSiSuitePS.mp4"],
+    "suite": ["suite_hero.mp4", "3ds_dsi_suite.mp4", "3DS_DSi_Suite.mp4"],
+    "suite_ps": ["suite_ps.mp4", "3dsdsisuiteps.mp4", "3DSDSiSuitePS.mp4"],
+    "dsi_preview": ["dsi_preview.mp4", "dsipreview.mp4", "DSiPreview.mp4"],
     "loading": ["loading.mp4", "Loading.mp4"],
-    "3dsdl": ["3dsdl.mp4", "3DSDL.mp4", "tool_3dsdl.mp4"],
-    "nsa": ["nsa.mp4", "NSA.mp4", "tool_nsa.mp4"],
-    "tmb": ["tmb.mp4", "TMB.mp4"],
-    "tmi": ["tmi.mp4", "TMI.mp4"],
-    "tmuu": ["tmuu.mp4", "TMUU.mp4"],
+    "loading_3ds": ["loading_3ds.mp4", "loading3ds.mp4", "Loading3DS.mp4", "loading.mp4"],
+    "loading_dsi": ["loading_dsi.mp4", "loadingdsi.mp4", "LoadingDSi.mp4", "loading.mp4"],
+    "3dsdl": ["tool_3dsdl.mp4", "3dsdl.mp4", "3DSDL.mp4"],
+    "nsa": ["tool_nsa.mp4", "nsa.mp4", "NSA.mp4"],
+    "tmb": ["twilight_menu_banner.mp4", "tmb.mp4", "TMB.mp4"],
+    "tmi": ["twilight_menu_icon.mp4", "tmi.mp4", "TMI.mp4"],
+    "tmuu": ["twilight_menu_universal_updater.mp4.mp4", "twilight_menu_universal_updater.mp4", "tmuu.mp4", "TMUU.mp4"],
     "unistore": ["unistore.mp4", "Unistore.mp4"],
-    "anemone3ds": ["anemone3ds.mp4", "Anemone3DS.mp4"],
-    "dsitheme": ["dsitheme.mp4", "DSiTheme.mp4", "dsi_theme.mp4"],
+    "anemone3ds": ["anemone_3ds.mp4", "anemone3ds.mp4", "Anemone3DS.mp4"],
+    "dsitheme": ["dsi_theme.mp4", "dsitheme.mp4", "DSiTheme.mp4"],
+    "wiimfi_3ds": ["wiimfi_3ds.mp4", "Wiimfi_3DS.mp4"],
+    "wiimfi_dsi": ["wiimfi_dsi.mp4", "Wiimfi_DSi.mp4"],
 }
 
-QR_UI_FILES = ["qr-code.mp4", "qr_code.mp4", "qr_method.mp4"]
+QR_UI_FILES = ["qr_code.mp4", "qr-code.mp4", "qr_method.mp4"]
 
 ICON_FILES = {
     "fast": ["fast.png"],
     "pointer": ["pointer.png"],
     "plus": ["plus.png"],
+    "family_3ds": ["console_3ds.png", "3ds.png", "3DS.png"],
+    "family_dsi": ["console_dsi.png", "dsi.png", "DSi.png", "ds.png"],
+    "nsa_icon": ["tool_nsa_icon.png", "nsaicon.png", "NSAicon.png", "nsa_icon.png"],
+    "sudomemo": ["sudomemo.png", "Sudomemo.png", "SUDOMEMO.png"],
 }
 
 DSI_APP_FILES = {
-    "DS Download Play": ["dsdownloadplay.mp4", "ds_download_play.mp4"],
-    "Flipnote Studio": ["flipnotestudio.mp4", "flipnote_studio.mp4"],
-    "Nintendo DSi Browser": ["dsibrowser.mp4", "nintendo_dsi_browser.mp4"],
-    "Nintendo DSi Camera": ["dsicamera.mp4", "nintendo_dsi_camera.mp4"],
-    "Nintendo DSi Sound": ["dsisound.mp4", "nintendo_dsi_sound.mp4"],
+    "DS Download Play": ["ds_download_play.mp4", "dsdownloadplay.mp4"],
+    "Flipnote Studio": ["flipnote_studio.mp4", "flipnotestudio.mp4"],
+    "Nintendo DSi Browser": ["nintendo_dsi_browser.mp4", "dsibrowser.mp4"],
+    "Nintendo DSi Camera": ["nintendo_dsi_camera.mp4", "dsicamera.mp4"],
+    "Nintendo DSi Sound": ["nintendo_dsi_sound.mp4", "dsisound.mp4"],
     "PictoChat": ["pictochat.mp4"],
 }
 
 FLAG_FILES_BY_LANG = {
-    "en": ["united-kingdom-flag-icon.png"],
-    "en_US": ["united-states-flag-icon.png"],
-    "en_AU": ["australia-flag-icon.png"],
-    "fr": ["france-flag-icon.png"],
-    "es": ["spain-country-flag-icon.png", "spain-flag-icon.png"],
-    "it": ["italy-flag-icon.png"],
-    "de": ["germany-flag-icon.png", "italy-flag-icon.png"],
-    "pt": ["portugal-flag-icon.png"],
-    "pt_BR": ["brazil-flag-icon.png"],
-    "nl": ["netherlands-flag-icon.png"],
-    "ja": ["japan-flag-icon.png"],
-    "ru": ["russia-flag-icon.png"],
+    "en": ["united_kingdom.png", "united-kingdom-flag-icon.png"],
+    "en_US": ["united_states.png", "united-states-flag-icon.png"],
+    "en_AU": ["australia.png", "australia-flag-icon.png"],
+    "fr": ["france.png", "france-flag-icon.png"],
+    "es": ["spain.png", "spain-country-flag-icon.png", "spain-flag-icon.png"],
+    "it": ["italy.png", "italy-flag-icon.png"],
+    "de": ["germany.png", "germany-flag-icon.png"],
+    "pt": ["portugal.png", "portugal-flag-icon.png"],
+    "pt_BR": ["brazil.png", "brazil-flag-icon.png"],
+    "nl": ["netherlands.png", "netherlands-flag-icon.png"],
+    "ja": ["japan.png", "japan-flag-icon.png"],
+    "ru": ["russia.png", "russia-flag-icon.png"],
 }
 
 FLAG_FILES_BY_REGION = {
-    "EU": ["europe-flag-icon.png"],
-    "US": ["united-states-flag-icon.png"],
-    "JP": ["japan-flag-icon.png"],
-    "AU": ["australia-flag-icon.png"],
+    "EU": ["europe.png", "europe-flag-icon.png"],
+    "US": ["united_states.png", "united-states-flag-icon.png"],
+    "JP": ["japan.png", "japan-flag-icon.png"],
+    "AU": ["australia.png", "australia-flag-icon.png"],
 }
 
 IMAGE_SIZES = {
@@ -175,6 +186,7 @@ IMAGE_SIZES = {
     "flag_region": (32, 22),
     "flag_banner": (24, 16),
     "qr_method_icon": (68, 68),
+    "family_icon": (300, 300),
     "mode_icon": (44, 44),
     "plus_icon": (36, 36),
     "suite_hero": (285, 210),
@@ -191,6 +203,9 @@ IMAGE_SIZES = {
     "dsi_theme_qr": (195, 195),
     "dsi_theme_anemone": (210, 145),
     "dsi_theme_preview": (260, 290),
+    "wiimfi_video": (430, 290),
+    "sudomemo_logo": (230, 95),
+    "flipnote_online": (330, 220),
 }
 
 
@@ -229,24 +244,33 @@ def get_branding_video_path(key: str) -> Path | None:
 
 
 def get_app_icon_path() -> Path | None:
-    return _find_asset(BRANDING_FOLDERS, ["icon.ico", "Icon.ico", "ICON.ICO"])
+    return _find_asset(["", *ICONS_FOLDERS, *BRANDING_FOLDERS], ["icon.ico", "Icon.ico", "ICON.ICO"])
 
 
 def get_nsa_icon_photo(size_key: str = "dsi_app_download") -> ImageTk.PhotoImage | None:
     w, h = IMAGE_SIZES[size_key]
-    p = _find_asset(BRANDING_FOLDERS, ["nsaicon.png", "NSAicon.png", "nsa_icon.png"])
+    p = _find_asset([*ICONS_FOLDERS, *BRANDING_FOLDERS], ICON_FILES["nsa_icon"])
     return load_resized_photo(p, w, h)
 
 
 def get_unistore_qr_photo(size_key: str = "unistore_qr") -> ImageTk.PhotoImage | None:
     w, h = IMAGE_SIZES[size_key]
-    p = _find_asset(BRANDING_FOLDERS, ["qrcode3dsdsisuite.png", "qr3dsdsisuite.png", "unistore_qr.png"])
+    p = _find_asset(
+        QR_FOLDERS,
+        ["qr_3ds_dsi_suite_universal_updater.png", "qrcode3dsdsisuite.png", "qr3dsdsisuite.png", "unistore_qr.png"],
+    )
     return load_resized_photo(p, w, h)
 
 
 def get_dsi_theme_qr_photo(size_key: str = "dsi_theme_qr") -> ImageTk.PhotoImage | None:
     w, h = IMAGE_SIZES[size_key]
-    p = _find_asset(BRANDING_FOLDERS, ["qrcodedsitheme.png", "qr_dsi_theme.png", "dsitheme_qr.png"])
+    p = _find_asset(QR_FOLDERS, ["qr_dsi_theme.png", "qrcodedsitheme.png", "dsitheme_qr.png"])
+    return load_resized_photo(p, w, h)
+
+
+def get_sudomemo_logo_photo(size_key: str = "sudomemo_logo") -> ImageTk.PhotoImage | None:
+    w, h = IMAGE_SIZES[size_key]
+    p = _find_asset([*ICONS_FOLDERS, *BRANDING_FOLDERS], ICON_FILES["sudomemo"])
     return load_resized_photo(p, w, h)
 
 
@@ -268,7 +292,7 @@ def get_lang_flag_photo(lang_code: str, size_key: str = "flag_combo") -> ImageTk
     w, h = IMAGE_SIZES[size_key]
     candidates = list(FLAG_FILES_BY_LANG.get(lang_code, []))
     if lang_code.startswith("en"):
-        candidates.append("united-kingdom-flag-icon.png")
+        candidates.extend(["united_kingdom.png", "united-kingdom-flag-icon.png"])
     p = _find_asset(["flags"], candidates)
     return load_resized_photo(p, w, h)
 
@@ -303,7 +327,7 @@ DSITHEME_ROTATE_DEG = 0
 
 def _detect_rotation_angle(stream, video_path: Path) -> int:
     stem = video_path.stem.lower()
-    if stem == "tmuu":
+    if stem in ("tmuu", "twilight_menu_universal_updater", "twilight_menu_universal_updater.mp4"):
         return TMUU_ROTATE_DEG
     if stem == "unistore":
         return -90
@@ -452,6 +476,8 @@ def _all_other_video_groups() -> list[tuple[Path, list[tuple[int, int]]]]:
         (get_qr_ui_video_path(), *IMAGE_SIZES["qr_method_icon"]),
         (get_branding_video_path("suite"), *IMAGE_SIZES["suite_hero"]),
         (get_branding_video_path("suite_ps"), *IMAGE_SIZES["suite_ps"]),
+        (get_branding_video_path("dsi_preview"), *IMAGE_SIZES["suite_ps"]),
+        (get_branding_video_path("dsi_preview"), *IMAGE_SIZES["suite_ps"]),
         (get_branding_video_path("3dsdl"), 260, 180),
         (get_branding_video_path("nsa"), 260, 180),
         (get_branding_video_path("nsa"), 255, 155),
@@ -462,6 +488,9 @@ def _all_other_video_groups() -> list[tuple[Path, list[tuple[int, int]]]]:
         (get_branding_video_path("unistore"), *IMAGE_SIZES["unistore_video"]),
         (get_branding_video_path("anemone3ds"), *IMAGE_SIZES["dsi_theme_anemone"]),
         (get_branding_video_path("dsitheme"), *IMAGE_SIZES["dsi_theme_preview"]),
+        (get_branding_video_path("wiimfi_3ds"), *IMAGE_SIZES["wiimfi_video"]),
+        (get_branding_video_path("wiimfi_dsi"), *IMAGE_SIZES["wiimfi_video"]),
+        (get_dsi_app_video_path("Flipnote Studio"), *IMAGE_SIZES["flipnote_online"]),
     ]
     for title in TITLES_ORDER:
         p = get_dsi_app_video_path(title)
@@ -910,7 +939,7 @@ class SmoothProgressBar(tk.Canvas):
 # ==============================================================================
 # AUTO-UPDATE CONFIGURATION (GITHUB RELEASES / TAGS)
 # ==============================================================================
-APP_VERSION = "1.2.0"
+APP_VERSION = "1.3.0"
 GITHUB_REPO_OWNER = "Wiilink-J"
 GITHUB_REPO_NAME = "3DS_DSi_Suite"
 GITHUB_LATEST_RELEASE_API = (
@@ -1001,6 +1030,9 @@ UNISTORE_URL = (
 )
 TWILIGHT_MENU_7Z_URL = (
     "https://github.com/DS-Homebrew/TWiLightMenu/releases/download/v27.25.1/TWiLightMenu-3DS.7z"
+)
+TWILIGHT_MENU_DSI_7Z_URL = (
+    "https://github.com/DS-Homebrew/TWiLightMenu/releases/latest/download/TWiLightMenu-DSi.7z"
 )
 DSI_THEME_ZIP_URL = (
     "https://github.com/Wiilink-J/3DS_DSi_Suite/raw/refs/heads/main/Nintendo_DSi_Menu_by_Wiilink_J.zip"
@@ -1157,6 +1189,21 @@ BASE_STRINGS = {
         ),
                 "unistore_continue": "Continue to Region Selection",
         "dsi_theme_btn": "DSi Theme (Anemone3DS)",
+        "online_3ds_btn": "Online (Wiimmfi & Sudomemo)",
+        "online_dsi_btn": "Online DSi/DS (Wiimmfi & Sudomemo)",
+        "online_3ds_header": "Wiimmfi & Sudomemo — 3DS",
+        "online_3ds_sub": "Connect your 3DS online with Wiimmfi (for compatible DS games) and Sudomemo (Flipnote Studio).",
+        "online_dsi_header": "Wiimmfi & Sudomemo — DSi / DS / DS Lite",
+        "online_dsi_sub": "Note: For DS games, Nintendo DS and DS Lite consoles are also compatible with Wiimmfi!",
+        "online_wiimmfi_stat": "Wiimmfi server status and compatible games",
+        "online_kaeru_dns": "Kaeru WFC DNS guide (change in DSi internet settings)",
+        "online_sudomemo_3ds": "Sudomemo for 3DS",
+        "online_sudomemo_dsi": "Sudomemo for DSi",
+        "online_wiimmfi_info_title": "What is Wiimmfi / Kaeru WFC?",
+        "online_wiimmfi_info_desc": "Community-run replacement servers for the discontinued Nintendo Wi-Fi Connection. They let you play compatible DS games online again (multiplayer, trades, rankings).",
+        "online_sudomemo_info_title": "What is Sudomemo?",
+        "online_sudomemo_info_desc": "A fan-made online service that replaces Flipnote Hatena, letting you upload, browse, and share Flipnote Studio animations directly from your console.",
+        "online_dsi_card_desc": "Play compatible DS games online with Wiimmfi and share Flipnote Studio animations with Sudomemo.",
         "dsi_theme_header": "Install Nintendo DSi Theme (Anemone3DS)",
         "dsi_theme_sub": (
             "Want to install the DSi theme on your 3DS? Scan the QR code on the left with Anemone3DS, "
@@ -1175,8 +1222,8 @@ BASE_STRINGS = {
         "dsi_theme_zip_saved": "DSi Theme ZIP saved to:\n{path}",
         "dsi_theme_steps_title": "How to install the DSi Theme",
         "dsi_theme_steps": (
-            "1. Open Anemone3DS on your 3DS.\n"
-            "2. Scan the QR code on the left (qrcodedsitheme.png) to install the theme directly, OR download the ZIP above.\n"
+            "1. Open Anemone3DS on your 3DS.\n\n"
+            "2. Scan the QR code on the left (qrcodedsitheme.png) to install the theme directly, OR download the ZIP above.\n\n"
             "3. If using the ZIP, extract Nintendo_DSi_Menu_by_Wiilink_J.zip into /Themes on your SD card and select it in Anemone3DS."
         ),
         "program_animations": "Program animations",
@@ -1185,8 +1232,21 @@ BASE_STRINGS = {
         "region_US": "USA",
         "region_JP": "Japan",
         "region_AU": "Australia",
-        "app_title": "3DS DSi Suite v1.2.0",
+        "app_title": "3DS DSi Suite v1.3.0",
         "lang_header": "Select language",
+        "family_header": "Choose your console family",
+        "family_sub": "Select whether you are setting up for the Nintendo 3DS family or Nintendo DSi / DS.",
+        "family_3ds_title": "3DS Family",
+        "family_3ds_desc": "Full 3DS workflow: UniStore, CIA QR codes, direct CIA setup, Anemone3DS theme, and NDS + NSA forwarders.",
+        "family_dsi_title": "DSi Family",
+        "family_dsi_desc": "DSi / DS workflow: download regional .nds DSi system apps and TWiLightMenu-DSi.7z (Quick or Custom setup).",
+        "dsi_main_header": "DSi Setup - {region}",
+        "dsi_main_sub": "Choose Quick Setup (all .nds apps + TWiLightMenu-DSi.7z) or Custom Setup (select apps and TWiLight Menu++).",
+        "dsi_quick_title": "Quick Setup",
+        "dsi_quick_desc": "Automatically downloads all .nds DSi system apps for {region} plus TWiLightMenu-DSi.7z.",
+        "dsi_custom_title": "Custom Setup",
+        "dsi_custom_desc": "Choose which .nds DSi system apps to download and whether to include TWiLightMenu-DSi.7z.",
+        "include_twilight_dsi": "TWiLight Menu++ for DSi (TWiLightMenu-DSi.7z)",
         "loading_msg": "Loading",
         "next": "Next",
         "back": "Back",
@@ -1285,6 +1345,21 @@ BASE_STRINGS = {
         ),
                 "unistore_continue": "Continua alla selezione della regione",
         "dsi_theme_btn": "Tema DSi (Anemone3DS)",
+        "online_3ds_btn": "Online (Wiimmfi & Sudomemo)",
+        "online_dsi_btn": "Online DSi/DS (Wiimmfi & Sudomemo)",
+        "online_3ds_header": "Wiimmfi & Sudomemo — 3DS",
+        "online_3ds_sub": "Collega il tuo 3DS online con Wiimmfi (per i giochi DS compatibili) e Sudomemo (Flipnote Studio).",
+        "online_dsi_header": "Wiimmfi & Sudomemo — DSi / DS / DS Lite",
+        "online_dsi_sub": "Ricorda: per i giochi DS sono compatibili anche Nintendo DS e DS Lite!",
+        "online_wiimmfi_stat": "Stato dei server Wiimmfi e giochi compatibili",
+        "online_kaeru_dns": "Guida DNS Kaeru WFC DNS da modificare nelle impostazioni internet del DSi",
+        "online_sudomemo_3ds": "Sudomemo per 3DS",
+        "online_sudomemo_dsi": "Sudomemo per DSi",
+        "online_wiimmfi_info_title": "Cos'è Wiimmfi / Kaeru WFC?",
+        "online_wiimmfi_info_desc": "Server creati dalla community che sostituiscono la vecchia Nintendo Wi-Fi Connection. Permettono di tornare a giocare online ai titoli DS compatibili (multiplayer, scambi, classifiche).",
+        "online_sudomemo_info_title": "Cos'è Sudomemo?",
+        "online_sudomemo_info_desc": "Un servizio online nato per sostituire Flipnote Hatena: ti permette di pubblicare, guardare e condividere le tue animazioni di Flipnote Studio direttamente dalla console.",
+        "online_dsi_card_desc": "Gioca online ai titoli DS compatibili con Wiimmfi e condividi le animazioni di Flipnote Studio con Sudomemo.",
         "dsi_theme_header": "Installa il tema DSi su 3DS (Anemone3DS)",
         "dsi_theme_sub": (
             "Vuoi installare il tema DSi sulla tua 3DS? Scansiona il codice QR a sinistra con Anemone3DS "
@@ -1303,8 +1378,8 @@ BASE_STRINGS = {
         "dsi_theme_zip_saved": "ZIP del tema DSi salvato in:\n{path}",
         "dsi_theme_steps_title": "Come installare il tema DSi",
         "dsi_theme_steps": (
-            "1. Apri Anemone3DS sulla tua 3DS.\n"
-            "2. Scansiona il QR code a sinistra (qrcodedsitheme.png) per installarlo al volo, oppure scarica lo ZIP qui sopra.\n"
+            "1. Apri Anemone3DS sulla tua 3DS.\n\n"
+            "2. Scansiona il QR code a sinistra (qrcodedsitheme.png) per installarlo al volo, oppure scarica lo ZIP qui sopra.\n\n"
             "3. Se usi lo ZIP, estrai Nintendo_DSi_Menu_by_Wiilink_J.zip nella cartella /Themes della SD e attivalo in Anemone3DS."
         ),
         "program_animations": "Animazioni del programma",
@@ -1313,8 +1388,21 @@ BASE_STRINGS = {
         "region_US": "USA",
         "region_JP": "Giappone",
         "region_AU": "Australia",
-        "app_title": "3DS DSi Suite v1.2.0",
+        "app_title": "3DS DSi Suite v1.3.0",
         "lang_header": "Seleziona la lingua",
+        "family_header": "Scegli la famiglia di console",
+        "family_sub": "Seleziona se stai configurando per la famiglia Nintendo 3DS oppure per Nintendo DSi / DS.",
+        "family_3ds_title": "Famiglia 3DS",
+        "family_3ds_desc": "Percorso completo 3DS: UniStore, QR CIA, installazione CIA, tema Anemone3DS e forwarder NDS + NSA.",
+        "family_dsi_title": "Famiglia DSi",
+        "family_dsi_desc": "Percorso DSi / DS: scarica le app di sistema .nds per regione e TWiLightMenu-DSi.7z (Rapida o Personalizzata).",
+        "dsi_main_header": "Configurazione DSi - {region}",
+        "dsi_main_sub": "Scegli Configurazione Rapida (tutte le app .nds + TWiLightMenu-DSi.7z) o Personalizzata.",
+        "dsi_quick_title": "Configurazione Rapida",
+        "dsi_quick_desc": "Scarica automaticamente tutte le app di sistema .nds per {region} e TWiLightMenu-DSi.7z.",
+        "dsi_custom_title": "Configurazione Personalizzata",
+        "dsi_custom_desc": "Scegli quali app di sistema .nds scaricare e se includere TWiLightMenu-DSi.7z.",
+        "include_twilight_dsi": "TWiLight Menu++ per DSi (TWiLightMenu-DSi.7z)",
         "loading_msg": "Caricamento",
         "next": "Avanti",
         "back": "Indietro",
@@ -1418,7 +1506,7 @@ BASE_STRINGS = {
         "region_US": "USA",
         "region_JP": "Japon",
         "region_AU": "Australie",
-        "app_title": "3DS DSi Suite v1.2.0",
+        "app_title": "3DS DSi Suite v1.3.0",
         "lang_header": "Sélectionnez la langue",
         "loading_msg": "Chargement",
         "next": "Suivant",
@@ -1517,7 +1605,7 @@ BASE_STRINGS = {
         "region_US": "EE. UU.",
         "region_JP": "Japón",
         "region_AU": "Australia",
-        "app_title": "3DS DSi Suite v1.2.0",
+        "app_title": "3DS DSi Suite v1.3.0",
         "lang_header": "Selecciona el idioma",
         "loading_msg": "Cargando",
         "next": "Siguiente",
@@ -1616,7 +1704,7 @@ BASE_STRINGS = {
         "region_US": "USA",
         "region_JP": "Japan",
         "region_AU": "Australien",
-        "app_title": "3DS DSi Suite v1.2.0",
+        "app_title": "3DS DSi Suite v1.3.0",
         "lang_header": "Sprache auswählen",
         "loading_msg": "Wird geladen",
         "next": "Weiter",
@@ -1683,7 +1771,7 @@ BASE_STRINGS = {
         "region_US": "EUA",
         "region_JP": "Japão",
         "region_AU": "Austrália",
-        "app_title": "3DS DSi Suite v1.2.0",
+        "app_title": "3DS DSi Suite v1.3.0",
         "lang_header": "Selecione o idioma",
         "loading_msg": "A carregar",
         "next": "Seguinte",
@@ -1708,7 +1796,7 @@ BASE_STRINGS = {
         "region_US": "EUA",
         "region_JP": "Japão",
         "region_AU": "Austrália",
-        "app_title": "3DS DSi Suite v1.2.0",
+        "app_title": "3DS DSi Suite v1.3.0",
         "lang_header": "Selecione o idioma",
         "loading_msg": "Carregando",
         "next": "Avançar",
@@ -1733,7 +1821,7 @@ BASE_STRINGS = {
         "region_US": "VS",
         "region_JP": "Japan",
         "region_AU": "Australië",
-        "app_title": "3DS DSi Suite v1.2.0",
+        "app_title": "3DS DSi Suite v1.3.0",
         "lang_header": "Selecteer taal",
         "loading_msg": "Laden",
         "next": "Volgende",
@@ -1773,7 +1861,7 @@ BASE_STRINGS = {
         "region_US": "USA",
         "region_JP": "日本",
         "region_AU": "オーストラリア",
-        "app_title": "3DS DSi Suite v1.2.0",
+        "app_title": "3DS DSi Suite v1.3.0",
         "lang_header": "言語を選択してください",
         "loading_msg": "読み込み中",
         "next": "次へ",
@@ -1872,7 +1960,7 @@ BASE_STRINGS = {
         "region_US": "США",
         "region_JP": "Япония",
         "region_AU": "Австралия",
-        "app_title": "3DS DSi Suite v1.2.0",
+        "app_title": "3DS DSi Suite v1.3.0",
         "lang_header": "Выберите язык",
         "loading_msg": "Загрузка",
         "next": "Далее",
@@ -2037,6 +2125,8 @@ class DSiSuiteApp(tk.Tk):
 
         self.lang = "en"
         self.region_code = "EU"
+        self.console_family = "3ds"  # "3ds" or "dsi"
+        self.include_twilight_dsi = True
         self.flow_mode = "cia"  # "cia" or "nds"
         self.selected_titles: list[str] = []
         self.include_forwarder_pack = False
@@ -2643,9 +2733,7 @@ class DSiSuiteApp(tk.Tk):
             primary=True,
             padx=24,
             pady=9,
-            command=lambda: self.show_loading_screen(
-                next_screen=self.show_unistore_screen
-            ),
+            command=self.show_family_screen,
         )
         next_btn.pack(side="right")
 
@@ -2715,7 +2803,156 @@ class DSiSuiteApp(tk.Tk):
     # --------------------------------------------------------------------------
     # 0. LOADING SCREEN (PRE-DECODING VIDEOS)
     # --------------------------------------------------------------------------
-    def show_loading_screen(self, next_screen=None):
+    def show_family_screen(self):
+        self.title(self.t("app_title"))
+        self._apply_window_icon()
+        self._begin_screen_build(direction=1)
+
+        hdr = self._build_section_header(self.t("family_header"))
+        sub_text = self.t("family_sub")
+        sub_tw = tk.Text(
+            hdr,
+            height=1,
+            bg=THEME["bg_window"],
+            fg=THEME["text_secondary"],
+            font=("Segoe UI", 10),
+            bd=0,
+            highlightthickness=0,
+            relief="flat",
+            wrap="word",
+            cursor="arrow",
+        )
+        sub_tw.tag_configure("bold", font=("Segoe UI", 10, "bold"), foreground=THEME["text_primary"])
+        bold_phrases_sub = ["Nintendo 3DS family", "Nintendo DSi / DS", "famiglia Nintendo 3DS", "Nintendo DSi / DS"]
+
+        def _insert_rich_text(widget, content, phrases, align=None):
+            widget.configure(state="normal")
+            widget.delete("1.0", "end")
+            idx = 0
+            while idx < len(content):
+                best_pos = -1
+                best_phrase = ""
+                for ph in phrases:
+                    pos = content.find(ph, idx)
+                    if pos != -1 and (best_pos == -1 or pos < best_pos):
+                        best_pos = pos
+                        best_phrase = ph
+                if best_pos == -1:
+                    widget.insert("end", content[idx:])
+                    break
+                if best_pos > idx:
+                    widget.insert("end", content[idx:best_pos])
+                widget.insert("end", best_phrase, ("bold",))
+                idx = best_pos + len(best_phrase)
+            if align:
+                widget.tag_configure("align", justify=align)
+                widget.tag_add("align", "1.0", "end")
+            widget.configure(state="disabled")
+
+        _insert_rich_text(sub_tw, sub_text, bold_phrases_sub)
+        sub_tw.pack(fill="x", padx=(14, 0), pady=(4, 0))
+
+        cards_row = tk.Frame(self.container, bg=THEME["bg_window"])
+        cards_row.pack(fill="both", expand=True, pady=(8, 12))
+        cards_row.columnconfigure(0, weight=1)
+        cards_row.columnconfigure(1, weight=1)
+
+        def pick_3ds():
+            self.console_family = "3ds"
+            self.flow_mode = "cia"
+            self.show_loading_screen(
+                next_screen=self.show_unistore_screen,
+                loading_key="loading_3ds",
+            )
+
+        def pick_dsi():
+            self.console_family = "dsi"
+            self.flow_mode = "nds"
+            extra_vids = []
+            dsi_prev = get_branding_video_path("dsi_preview")
+            if dsi_prev is not None and dsi_prev.exists():
+                extra_vids.append((dsi_prev, [IMAGE_SIZES["suite_ps"]]))
+            self.show_loading_screen(
+                next_screen=lambda: self.show_region_screen(return_to=self.show_family_screen),
+                loading_key="loading_dsi",
+                extra_videos=extra_vids,
+            )
+
+        card_3ds = CleanCard(
+            cards_row,
+            title=self.t("family_3ds_title"),
+            accent_stripe=True,
+            hoverable=True,
+            on_click=pick_3ds,
+            padding=(20, 18),
+            title_anchor="center",
+        )
+        card_3ds.grid(row=0, column=0, padx=(0, 10), pady=6, sticky="nsew")
+        img_3ds = get_icon_photo("family_3ds", "family_icon")
+        if img_3ds is not None:
+            lbl = tk.Label(card_3ds.body, image=img_3ds, bg=THEME["bg_card"])
+            lbl.image = img_3ds
+            lbl.pack(pady=(6, 12))
+        desc_3ds = tk.Text(
+            card_3ds.body,
+            height=2,
+            width=46,
+            bg=THEME["bg_card"],
+            fg=THEME["text_secondary"],
+            font=("Segoe UI", 10),
+            bd=0,
+            highlightthickness=0,
+            relief="flat",
+            wrap="word",
+            cursor="hand2",
+        )
+        desc_3ds.tag_configure("bold", font=("Segoe UI", 10, "bold"), foreground=THEME["text_primary"])
+        _insert_rich_text(desc_3ds, self.t("family_3ds_desc"), ["Full 3DS workflow:", "Percorso completo 3DS:"], align="center")
+        desc_3ds.bind("<Button-1>", lambda _e: pick_3ds())
+        desc_3ds.pack(pady=(0, 14))
+        AppButton(card_3ds.body, text=self.t("next"), command=pick_3ds, primary=True, padx=22).pack()
+        card_3ds.bind_children_events()
+
+        card_dsi = CleanCard(
+            cards_row,
+            title=self.t("family_dsi_title"),
+            accent_stripe=True,
+            hoverable=True,
+            on_click=pick_dsi,
+            padding=(20, 18),
+            title_anchor="center",
+        )
+        card_dsi.grid(row=0, column=1, padx=(10, 0), pady=6, sticky="nsew")
+        img_dsi = get_icon_photo("family_dsi", "family_icon")
+        if img_dsi is not None:
+            lbl = tk.Label(card_dsi.body, image=img_dsi, bg=THEME["bg_card"])
+            lbl.image = img_dsi
+            lbl.pack(pady=(6, 12))
+        desc_dsi = tk.Text(
+            card_dsi.body,
+            height=2,
+            width=46,
+            bg=THEME["bg_card"],
+            fg=THEME["text_secondary"],
+            font=("Segoe UI", 10),
+            bd=0,
+            highlightthickness=0,
+            relief="flat",
+            wrap="word",
+            cursor="hand2",
+        )
+        desc_dsi.tag_configure("bold", font=("Segoe UI", 10, "bold"), foreground=THEME["text_primary"])
+        _insert_rich_text(desc_dsi, self.t("family_dsi_desc"), ["DSi / DS workflow:", "Percorso DSi / DS:"], align="center")
+        desc_dsi.bind("<Button-1>", lambda _e: pick_dsi())
+        desc_dsi.pack(pady=(0, 14))
+        AppButton(card_dsi.body, text=self.t("next"), command=pick_dsi, primary=True, padx=22).pack()
+        card_dsi.bind_children_events()
+
+        btn_bar = tk.Frame(self.container, bg=THEME["bg_window"])
+        btn_bar.pack(side="bottom", fill="x", pady=(8, 0))
+        AppButton(btn_bar, text=self.t("back"), command=self.show_language_screen, primary=False).pack(side="left")
+
+    def show_loading_screen(self, next_screen=None, loading_key: str = "loading", extra_videos=None):
         if next_screen is None:
             next_screen = lambda: self.show_region_screen(return_to=self.show_language_screen)
         self.title(self.t("app_title"))
@@ -2724,7 +2961,7 @@ class DSiSuiteApp(tk.Tk):
         center_card = CleanCard(target_container, accent_stripe=False, padding=(32, 26))
         center_card.place(relx=0.5, rely=0.5, anchor="center")
 
-        loading_video = get_branding_video_path("loading")
+        loading_video = get_branding_video_path(loading_key) or get_branding_video_path("loading")
         lw, lh = IMAGE_SIZES["loading_video"]
         if loading_video is not None and loading_video.exists():
             VideoLoopPlayer(center_card.body, loading_video, lw, lh, bg=THEME["bg_card"]).pack(pady=(0, 14))
@@ -2739,7 +2976,19 @@ class DSiSuiteApp(tk.Tk):
         loading_lbl.pack(pady=(0, 10))
         self._animate_pulse_label(loading_lbl, self.t("loading_msg"), active=True)
 
-        video_groups = _all_other_video_groups()
+        video_groups = list(_all_other_video_groups())
+        if extra_videos:
+            existing_map = {str(p.resolve()): specs for p, specs in video_groups}
+            for p, specs in extra_videos:
+                if p is not None and p.exists():
+                    res = str(p.resolve())
+                    if res not in existing_map:
+                        video_groups.append((p, list(specs)))
+                        existing_map[res] = list(specs)
+                    else:
+                        for s in specs:
+                            if s not in existing_map[res]:
+                                existing_map[res].append(s)
         total_groups = max(1, len(video_groups))
         prog_bar = SmoothProgressBar(center_card.body, maximum=total_groups, height=10, width=360)
         prog_bar.pack(pady=(4, 0))
@@ -2857,16 +3106,34 @@ class DSiSuiteApp(tk.Tk):
 
         btn_bar = tk.Frame(self.container, bg=THEME["bg_window"])
         btn_bar.pack(side="bottom", fill="x", pady=(8, 0))
-        AppButton(btn_bar, text=self.t("back"), command=self.show_language_screen, primary=False).pack(side="left")
+        AppButton(btn_bar, text=self.t("back"), command=self.show_family_screen, primary=False).pack(side="left")
         AppButton(
             btn_bar,
             text=self.t("dsi_theme_btn"),
             command=lambda: self.show_dsi_theme_screen(return_to=self.show_unistore_screen),
             primary=True,
-            font=("Segoe UI", 11, "bold"),
-            padx=26,
-            pady=11,
+            font=("Segoe UI", 10, "bold"),
+            padx=19,
+            pady=8,
         ).pack(side="left", padx=(12, 0))
+        AppButton(
+            btn_bar,
+            text=self.t("online_3ds_btn"),
+            command=lambda: self.show_online_screen(mode="3ds", return_to=self.show_unistore_screen),
+            primary=False,
+            font=("Segoe UI", 9, "bold"),
+            padx=14,
+            pady=8,
+        ).pack(side="left", padx=(10, 0))
+        AppButton(
+            btn_bar,
+            text=self.t("online_dsi_btn"),
+            command=lambda: self.show_online_screen(mode="dsi", return_to=self.show_unistore_screen),
+            primary=False,
+            font=("Segoe UI", 9, "bold"),
+            padx=14,
+            pady=8,
+        ).pack(side="left", padx=(8, 0))
         AppButton(
             btn_bar,
             text=self.t("unistore_continue"),
@@ -3054,6 +3321,172 @@ class DSiSuiteApp(tk.Tk):
         ).pack(anchor="w")
 
     # --------------------------------------------------------------------------
+    # 1.7. ONLINE: WIIMMFI & SUDOMEMO (3DS / DSi)
+    # --------------------------------------------------------------------------
+    def _make_clickable_link(self, parent, label_text: str, url: str, bg: str = THEME["bg_card"]):
+        row = tk.Frame(parent, bg=bg)
+        row.pack(fill="x", pady=(4, 2))
+        tk.Label(
+            row,
+            text=f"{label_text}:",
+            font=("Segoe UI", 9, "bold"),
+            bg=bg,
+            fg=THEME["text_primary"],
+            anchor="w",
+            justify="left",
+            wraplength=420,
+        ).pack(anchor="w")
+        link_lbl = tk.Label(
+            row,
+            text=url,
+            font=("Segoe UI", 9, "underline"),
+            bg=bg,
+            fg=THEME["accent"],
+            cursor="hand2",
+            anchor="w",
+        )
+        link_lbl.pack(anchor="w")
+        link_lbl.bind("<Button-1>", lambda _e, u=url: webbrowser.open_new_tab(u))
+        return link_lbl
+
+    def show_online_screen(self, mode: str = "3ds", return_to=None):
+        is_dsi = mode.lower() == "dsi"
+        if return_to is None:
+            return_to = self.show_dsi_main_screen if is_dsi else self.show_method_screen
+
+        self.title(self.t("app_title"))
+        self._begin_screen_build(direction=1)
+
+        header_key = "online_dsi_header" if is_dsi else "online_3ds_header"
+        sub_key = "online_dsi_sub" if is_dsi else "online_3ds_sub"
+        self._build_section_header(self.t(header_key), self.t(sub_key))
+
+        split = tk.Frame(self.container, bg=THEME["bg_window"])
+        split.pack(fill="both", expand=True, pady=(4, 10))
+        split.columnconfigure(0, weight=1)
+        split.columnconfigure(1, weight=1)
+
+        # LEFT: wiimfi_3ds.mp4 or wiimfi_dsi.mp4 + info (left) & 2 links (right)
+        left_card = CleanCard(split, title=None, accent_stripe=True, padding=(16, 14), title_anchor="center")
+        left_card.grid(row=0, column=0, padx=(0, 10), pady=4, sticky="nsew")
+
+        wiimfi_key = "wiimfi_dsi" if is_dsi else "wiimfi_3ds"
+        wiimfi_path = get_branding_video_path(wiimfi_key)
+        ww, wh = IMAGE_SIZES["wiimfi_video"]
+        if wiimfi_path is not None and wiimfi_path.exists():
+            VideoLoopPlayer(left_card.body, wiimfi_path, ww, wh, bg=THEME["bg_card"]).pack(pady=(4, 14))
+        else:
+            tk.Label(
+                left_card.body,
+                text=f"{wiimfi_key}.mp4",
+                font=("Segoe UI", 10, "italic"),
+                bg=THEME["bg_card"],
+                fg=THEME["text_muted"],
+            ).pack(expand=True, pady=(20, 20))
+
+        left_bottom = tk.Frame(left_card.body, bg=THEME["bg_card"])
+        left_bottom.pack(fill="x", pady=(6, 0))
+        left_bottom.columnconfigure(0, weight=1, uniform="ob")
+        left_bottom.columnconfigure(1, weight=1, uniform="ob")
+
+        wiimmfi_info_box = tk.Frame(left_bottom, bg=THEME["bg_card"])
+        wiimmfi_info_box.grid(row=0, column=0, sticky="nw", padx=(0, 10))
+        tk.Label(
+            wiimmfi_info_box,
+            text=self.t("online_wiimmfi_info_title"),
+            font=("Segoe UI", 9, "bold"),
+            bg=THEME["bg_card"],
+            fg=THEME["text_primary"],
+            anchor="w",
+            justify="left",
+            wraplength=220,
+        ).pack(anchor="w", pady=(2, 2))
+        tk.Label(
+            wiimmfi_info_box,
+            text=self.t("online_wiimmfi_info_desc"),
+            font=("Segoe UI", 8),
+            bg=THEME["bg_card"],
+            fg=THEME["text_secondary"],
+            anchor="w",
+            justify="left",
+            wraplength=220,
+        ).pack(anchor="w")
+
+        links_box = tk.Frame(left_bottom, bg=THEME["bg_card"])
+        links_box.grid(row=0, column=1, sticky="nw", padx=(10, 0))
+        self._make_clickable_link(links_box, self.t("online_wiimmfi_stat"), "https://wiimmfi.de/stat")
+        self._make_clickable_link(links_box, self.t("online_kaeru_dns"), "https://kaeru.world/projects/wfc")
+
+        # RIGHT: sudomemo.png (top) + flipnotestudio.mp4 + info (left) & Sudomemo link (right)
+        right_card = CleanCard(split, title=None, accent_stripe=True, padding=(16, 14), title_anchor="center")
+        right_card.grid(row=0, column=1, padx=(10, 0), pady=4, sticky="nsew")
+
+        sudo_photo = get_sudomemo_logo_photo("sudomemo_logo")
+        if sudo_photo is not None:
+            sudo_lbl = tk.Label(right_card.body, image=sudo_photo, bg=THEME["bg_card"])
+            sudo_lbl.image = sudo_photo
+            sudo_lbl.pack(pady=(2, 10))
+        else:
+            tk.Label(
+                right_card.body,
+                text="sudomemo.png",
+                font=("Segoe UI", 10, "italic"),
+                bg=THEME["bg_card"],
+                fg=THEME["text_muted"],
+            ).pack(pady=(8, 10))
+
+        flip_path = get_dsi_app_video_path("Flipnote Studio")
+        fw, fh = IMAGE_SIZES["flipnote_online"]
+        if flip_path is not None and flip_path.exists():
+            VideoLoopPlayer(right_card.body, flip_path, fw, fh, bg=THEME["bg_card"]).pack(pady=(0, 12))
+        else:
+            tk.Label(
+                right_card.body,
+                text="flipnotestudio.mp4",
+                font=("Segoe UI", 10, "italic"),
+                bg=THEME["bg_card"],
+                fg=THEME["text_muted"],
+            ).pack(expand=True, pady=(16, 16))
+
+        right_bottom = tk.Frame(right_card.body, bg=THEME["bg_card"])
+        right_bottom.pack(fill="x", pady=(6, 0))
+        right_bottom.columnconfigure(0, weight=1, uniform="sb")
+        right_bottom.columnconfigure(1, weight=1, uniform="sb")
+
+        sudo_info_box = tk.Frame(right_bottom, bg=THEME["bg_card"])
+        sudo_info_box.grid(row=0, column=0, sticky="nw", padx=(0, 10))
+        tk.Label(
+            sudo_info_box,
+            text=self.t("online_sudomemo_info_title"),
+            font=("Segoe UI", 9, "bold"),
+            bg=THEME["bg_card"],
+            fg=THEME["text_primary"],
+            anchor="w",
+            justify="left",
+            wraplength=220,
+        ).pack(anchor="w", pady=(2, 2))
+        tk.Label(
+            sudo_info_box,
+            text=self.t("online_sudomemo_info_desc"),
+            font=("Segoe UI", 8),
+            bg=THEME["bg_card"],
+            fg=THEME["text_secondary"],
+            anchor="w",
+            justify="left",
+            wraplength=220,
+        ).pack(anchor="w")
+
+        sudo_link_label = self.t("online_sudomemo_dsi") if is_dsi else self.t("online_sudomemo_3ds")
+        sudo_url = "https://support.sudomemo.net/setup/" if is_dsi else "https://support.sudomemo.net/3ds-setup/"
+        sudo_link_box = tk.Frame(right_bottom, bg=THEME["bg_card"])
+        sudo_link_box.grid(row=0, column=1, sticky="nw", padx=(10, 0))
+        self._make_clickable_link(sudo_link_box, sudo_link_label, sudo_url)
+
+        btn_bar = tk.Frame(self.container, bg=THEME["bg_window"])
+        btn_bar.pack(side="bottom", fill="x", pady=(8, 0))
+        AppButton(btn_bar, text=self.t("back"), command=return_to, primary=False, padx=20, pady=8).pack(side="left")
+
+    # --------------------------------------------------------------------------
     # 2. REGION SELECTION
     # --------------------------------------------------------------------------
     def show_region_screen(self, return_to=None):
@@ -3122,8 +3555,12 @@ class DSiSuiteApp(tk.Tk):
 
         def on_next():
             self.region_code = reg_var.get()
-            self.flow_mode = "cia"
-            self.show_method_screen()
+            if self.console_family == "dsi":
+                self.flow_mode = "nds"
+                self.show_dsi_main_screen()
+            else:
+                self.flow_mode = "cia"
+                self.show_method_screen()
 
         btn_bar = tk.Frame(self.container, bg=THEME["bg_window"])
         btn_bar.pack(side="bottom", fill="x", pady=(16, 0))
@@ -3268,19 +3705,28 @@ class DSiSuiteApp(tk.Tk):
             text=self.t("back"),
             command=lambda: self.show_region_screen(return_to=self.show_unistore_screen),
             primary=False,
-            font=("Segoe UI", 11, "bold"),
-            padx=24,
-            pady=10,
+            font=("Segoe UI", 12, "bold"),
+            padx=30,
+            pady=13,
         ).pack(side="left")
         AppButton(
             btn_bar,
             text=self.t("dsi_theme_btn"),
             command=lambda: self.show_dsi_theme_screen(return_to=self.show_method_screen),
             primary=False,
-            font=("Segoe UI", 11, "bold"),
-            padx=24,
-            pady=10,
+            font=("Segoe UI", 12, "bold"),
+            padx=30,
+            pady=13,
         ).pack(side="right")
+        AppButton(
+            btn_bar,
+            text=self.t("online_3ds_btn"),
+            command=lambda: self.show_online_screen(mode="3ds", return_to=self.show_method_screen),
+            primary=False,
+            font=("Segoe UI", 11, "bold"),
+            padx=20,
+            pady=13,
+        ).pack(side="right", padx=(0, 10))
 
     # --------------------------------------------------------------------------
     # OPTIONAL TOOLS QR SCREEN
@@ -3647,6 +4093,243 @@ class DSiSuiteApp(tk.Tk):
         btn_bar.pack(side="bottom", fill="x", pady=(10, 0))
         AppButton(btn_bar, text=self.t("back"), command=self.show_method_screen, primary=False).pack(side="left")
 
+    def show_dsi_main_screen(self):
+        self.console_family = "dsi"
+        self.flow_mode = "nds"
+        self._begin_screen_build(direction=1)
+        self.add_top_bar(
+            back_target=self.show_dsi_main_screen,
+            show_nds_switch=False,
+            show_change_method=False,
+        )
+
+        self._build_section_header(
+            self.t("dsi_main_header", region=self.region_label(self.region_code)),
+            self.t("dsi_main_sub"),
+        )
+
+        main_split = tk.Frame(self.container, bg=THEME["bg_window"])
+        main_split.pack(fill="both", expand=True)
+
+        left_col = tk.Frame(main_split, bg=THEME["bg_window"])
+        left_col.pack(side="left", fill="both", expand=True, padx=(0, 16))
+
+        right_col = tk.Frame(main_split, bg=THEME["bg_window"], width=300)
+        right_col.pack(side="right", fill="y")
+
+        def start_dsi_quick():
+            self.selected_titles = list(TITLES_ORDER)
+            self.include_twilight_dsi = True
+            self.include_forwarder_pack = False
+            self.show_destination_screen(return_to=self.show_dsi_main_screen)
+
+        def start_dsi_custom():
+            self.show_dsi_custom_selection_screen()
+
+        quick_card = CleanCard(
+            left_col,
+            title=self.t("dsi_quick_title"),
+            accent_stripe=True,
+            hoverable=True,
+            on_click=start_dsi_quick,
+            padding=(16, 14),
+        )
+        quick_card.pack(fill="x", pady=(0, 14))
+        q_row = tk.Frame(quick_card.body, bg=THEME["bg_card"])
+        q_row.pack(fill="x", pady=(0, 8))
+        fast_img = get_icon_photo("fast", "mode_icon")
+        if fast_img is not None:
+            fl = tk.Label(q_row, image=fast_img, bg=THEME["bg_card"])
+            fl.image = fast_img
+            fl.pack(side="left", padx=(0, 12))
+        tk.Label(
+            q_row,
+            text=self.t("dsi_quick_desc", region=self.region_label(self.region_code)),
+            font=("Segoe UI", 10),
+            bg=THEME["bg_card"],
+            fg=THEME["text_secondary"],
+            wraplength=460,
+            justify="left",
+            anchor="w",
+        ).pack(side="left", fill="x", expand=True)
+        AppButton(quick_card.body, text=self.t("next"), command=start_dsi_quick, primary=True, padx=20).pack(anchor="e")
+        quick_card.bind_children_events()
+
+        custom_card = CleanCard(
+            left_col,
+            title=self.t("dsi_custom_title"),
+            accent_stripe=True,
+            hoverable=True,
+            on_click=start_dsi_custom,
+            padding=(16, 14),
+        )
+        custom_card.pack(fill="x", pady=(0, 14))
+        c_row = tk.Frame(custom_card.body, bg=THEME["bg_card"])
+        c_row.pack(fill="x", pady=(0, 8))
+        pointer_img = get_icon_photo("pointer", "mode_icon")
+        if pointer_img is not None:
+            pl = tk.Label(c_row, image=pointer_img, bg=THEME["bg_card"])
+            pl.image = pointer_img
+            pl.pack(side="left", padx=(0, 12))
+        tk.Label(
+            c_row,
+            text=self.t("dsi_custom_desc"),
+            font=("Segoe UI", 10),
+            bg=THEME["bg_card"],
+            fg=THEME["text_secondary"],
+            wraplength=460,
+            justify="left",
+            anchor="w",
+        ).pack(side="left", fill="x", expand=True)
+        AppButton(custom_card.body, text=self.t("next"), command=start_dsi_custom, primary=True, padx=20).pack(anchor="e")
+        custom_card.bind_children_events()
+
+        def open_online_dsi():
+            self.show_online_screen(mode="dsi", return_to=self.show_dsi_main_screen)
+
+        online_card = CleanCard(
+            left_col,
+            title=self.t("online_dsi_btn"),
+            accent_stripe=True,
+            hoverable=True,
+            on_click=open_online_dsi,
+            padding=(16, 12),
+        )
+        online_card.pack(fill="x", pady=(0, 8))
+        tk.Label(
+            online_card.body,
+            text=self.t("online_dsi_card_desc"),
+            font=("Segoe UI", 9),
+            bg=THEME["bg_card"],
+            fg=THEME["text_secondary"],
+            wraplength=460,
+            justify="left",
+            anchor="w",
+        ).pack(anchor="w", pady=(0, 8))
+        AppButton(online_card.body, text=self.t("next"), command=open_online_dsi, primary=True, padx=20).pack(anchor="e")
+        online_card.bind_children_events()
+
+        hero_video_path = get_branding_video_path("suite")
+        dsi_preview_path = get_branding_video_path("dsi_preview")
+        if hero_video_path is not None or dsi_preview_path is not None:
+            hero_card = CleanCard(right_col, title=self.t("app_title"), accent_stripe=False, padding=(12, 10), title_anchor="center")
+            hero_card.pack(fill="both", expand=False, pady=(0, 8))
+            if hero_video_path is not None:
+                mw, mh = IMAGE_SIZES["suite_hero"]
+                VideoLoopPlayer(hero_card.body, hero_video_path, mw, mh, bg=THEME["bg_card"]).pack(pady=(0, 8))
+            if dsi_preview_path is not None:
+                pw, ph = IMAGE_SIZES["suite_ps"]
+                VideoLoopPlayer(hero_card.body, dsi_preview_path, pw, ph, bg=THEME["bg_card"]).pack()
+
+        btn_bar = tk.Frame(self.container, bg=THEME["bg_window"])
+        btn_bar.pack(side="bottom", fill="x", pady=(10, 0))
+        AppButton(
+            btn_bar,
+            text=self.t("back"),
+            command=lambda: self.show_region_screen(return_to=self.show_family_screen),
+            primary=False,
+            font=("Segoe UI", 12, "bold"),
+            padx=30,
+            pady=13,
+        ).pack(side="left")
+
+
+    def show_dsi_custom_selection_screen(self):
+        self.console_family = "dsi"
+        self.flow_mode = "nds"
+        self._begin_screen_build(direction=1)
+        self.add_top_bar(
+            back_target=self.show_dsi_custom_selection_screen,
+            show_nds_switch=False,
+            show_change_method=False,
+        )
+        self._build_section_header(self.t("select_titles_header", region=self.region_label(self.region_code)))
+
+        vars_map: dict[str, tk.BooleanVar] = {}
+        app_cards: dict[str, CleanCard] = {}
+        cb_w, cb_h = IMAGE_SIZES["dsi_app_checkbox"]
+
+        grid_frame = tk.Frame(self.container, bg=THEME["bg_window"])
+        grid_frame.pack(fill="x", pady=(4, 10))
+        grid_frame.columnconfigure(0, weight=1)
+        grid_frame.columnconfigure(1, weight=1)
+
+        def sync_card_state(t_name: str):
+            app_cards[t_name].set_selected(vars_map[t_name].get())
+
+        def toggle_card(t_name: str):
+            vars_map[t_name].set(not vars_map[t_name].get())
+            sync_card_state(t_name)
+
+        for idx, title in enumerate(TITLES_ORDER):
+            r = idx // 2
+            c = idx % 2
+            var = tk.BooleanVar(value=True)
+            vars_map[title] = var
+
+            card = CleanCard(
+                grid_frame,
+                accent_stripe=True,
+                hoverable=True,
+                on_click=lambda t_name=title: toggle_card(t_name),
+                padding=(12, 10),
+            )
+            card.grid(row=r, column=c, padx=6, pady=6, sticky="nsew")
+
+            row = tk.Frame(card.body, bg=THEME["bg_card"])
+            row.pack(fill="x")
+
+            app_video = get_dsi_app_video_path(title)
+            if app_video is not None:
+                VideoLoopPlayer(row, app_video, cb_w, cb_h, bg=THEME["bg_card"]).pack(side="left", padx=(0, 10))
+
+            ttk.Checkbutton(
+                row,
+                text=title,
+                variable=var,
+                command=lambda t_name=title: sync_card_state(t_name),
+            ).pack(side="left")
+
+            card.bind_children_events()
+            app_cards[title] = card
+            card.set_selected(True)
+
+        twl_var = tk.BooleanVar(value=self.include_twilight_dsi)
+        twl_card = CleanCard(self.container, accent_stripe=True, hoverable=True, padding=(12, 10))
+        twl_card.pack(fill="x", pady=(2, 8))
+        twl_row = tk.Frame(twl_card.body, bg=THEME["bg_card"])
+        twl_row.pack(fill="x")
+        tmi_video = get_branding_video_path("tmi")
+        if tmi_video is not None:
+            VideoLoopPlayer(twl_row, tmi_video, cb_w, cb_h, bg=THEME["bg_card"]).pack(side="left", padx=(0, 10))
+        ttk.Checkbutton(twl_row, text=self.t("include_twilight_dsi"), variable=twl_var).pack(side="left")
+        twl_card.bind_children_events()
+
+        def set_all(val: bool):
+            for t_name, v in vars_map.items():
+                v.set(val)
+                sync_card_state(t_name)
+
+        sel_btns = tk.Frame(self.container, bg=THEME["bg_window"])
+        sel_btns.pack(anchor="w", pady=(4, 0))
+        AppButton(sel_btns, text=self.t("select_all"), command=lambda: set_all(True), primary=False, padx=14, pady=5).pack(side="left", padx=(0, 10))
+        AppButton(sel_btns, text=self.t("deselect_all"), command=lambda: set_all(False), primary=False, padx=14, pady=5).pack(side="left")
+
+        def on_next():
+            chosen = [title for title in TITLES_ORDER if vars_map[title].get()]
+            self.include_twilight_dsi = bool(twl_var.get())
+            if not chosen and not self.include_twilight_dsi:
+                messagebox.showwarning(self.t("err_title"), self.t("no_selection"))
+                return
+            self.selected_titles = chosen
+            self.include_forwarder_pack = False
+            self.show_destination_screen(return_to=self.show_dsi_custom_selection_screen)
+
+        btn_bar = tk.Frame(self.container, bg=THEME["bg_window"])
+        btn_bar.pack(side="bottom", fill="x", pady=(15, 0))
+        AppButton(btn_bar, text=self.t("back"), command=self.show_dsi_main_screen, primary=False).pack(side="left")
+        AppButton(btn_bar, text=self.t("next"), command=on_next, primary=True, padx=22).pack(side="right")
+
     def show_custom_selection_screen(self):
         self._begin_screen_build(direction=1)
         self.add_top_bar(
@@ -3942,7 +4625,18 @@ class DSiSuiteApp(tk.Tk):
                 filename = url.split("/")[-1].split("?")[0]
                 tasks.append((title, url, nds_dir / filename, title, None))
 
-            if self.include_forwarder_pack:
+            if self.console_family == "dsi":
+                if self.include_twilight_dsi:
+                    tasks.append(
+                        (
+                            "TWiLightMenu-DSi.7z",
+                            TWILIGHT_MENU_DSI_7Z_URL,
+                            dest_folder / "TWiLightMenu-DSi.7z",
+                            None,
+                            "tmi",
+                        )
+                    )
+            elif self.include_forwarder_pack:
                 tasks.append(
                     (
                         "NSA-v1.1.6.cia",
@@ -4027,7 +4721,11 @@ class DSiSuiteApp(tk.Tk):
                     v_path = get_branding_video_path(brand_key)
                 item_video_player.set_video(v_path, dl_w, dl_h)
 
-        fallback_screen = self.show_nds_mode_screen if self.flow_mode == "nds" else self.show_pc_mode_screen
+        fallback_screen = (
+            self.show_dsi_main_screen
+            if self.console_family == "dsi"
+            else (self.show_nds_mode_screen if self.flow_mode == "nds" else self.show_pc_mode_screen)
+        )
 
         def worker():
             for idx, (label, url, out_file, dsi_title, brand_key) in enumerate(tasks, start=1):
@@ -4122,11 +4820,16 @@ def _start_background_video_preload():
 
 
 def _preload_loading_video_before_start():
-    """Decodifica loading.mp4 PRIMA dell'avvio dell'interfaccia così parte all'istante."""
-    loading_video = get_branding_video_path("loading")
+    """Decodifica loading3ds.mp4, loadingdsi.mp4 (e fallback loading.mp4) PRIMA dell'avvio così partono all'istante."""
     lw, lh = IMAGE_SIZES["loading_video"]
-    if loading_video is not None and loading_video.exists():
-        _decode_video_cached(loading_video, lw, lh)
+    seen: set[str] = set()
+    for key in ("loading_3ds", "loading_dsi", "loading"):
+        loading_video = get_branding_video_path(key)
+        if loading_video is not None and loading_video.exists():
+            resolved = str(loading_video.resolve())
+            if resolved not in seen:
+                seen.add(resolved)
+                _decode_video_cached(loading_video, lw, lh)
 
 
 if __name__ == "__main__":
