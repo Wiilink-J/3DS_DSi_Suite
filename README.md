@@ -261,7 +261,7 @@ In **v2.0.0**, the suite automates the preparation flow directly from **NUS**:
 2. When building `.cia` packages, patches the header at offset **`0x234`** changing **`5`** to **`4`** (in the Little Endian Title ID High category, from `05 00 03 00` / `00030005` to `04 00 03 00` / `00030004`) so DSi system apps appear on the 3DS HOME Menu.
 3. Converts the `.nds` files into `.cia` using **`make_cia`**.
 
-For reference, all `.cia` packages in the catalog were also verified on real 3DS hardware using **[DSiWare-Conversion](https://github.com/Grewdon/DSiWare-Conversion)** with **`SRL_Scripts_dpad_5678.zip`** installed.
+For reference, all `.cia` packages in the catalog were also verified on real 3DS hardware 
 
 ---
 
