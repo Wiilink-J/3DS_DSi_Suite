@@ -155,6 +155,15 @@ On Linux there is no single universal installer file because every distribution 
 
 ---
 
+## ⚠️ Windows Security Warnings (SmartScreen & Firewall)
+
+When launching **3DS DSi Suite** for the first time, Windows may display two security prompts. **This is completely normal**—here is why it happens and how to proceed:
+
+* **"Windows protected your PC" (Unknown publisher):** This appears because the executable is not signed with a commercial Code Signing certificate (which is cost-prohibitive for indie/homebrew projects). To launch the app, click **More info** and then **Run anyway**.
+* **Windows Defender Firewall Prompt:** Starting with version 2.0, the app runs a temporary local server on your PC to transfer files to your 3DS/DSi via QR code over your local Wi-Fi network. When prompted, make sure **Private networks** is checked and click **Allow access** (blocking it will prevent your console from downloading files).
+
+---
+
 ## Installation Methods
 
 Once you choose your **GUI language**, **console family** (**3DS Family** or **DSi Family**), and **region** (**Europe**, **USA**, **Japan**, or **Australia**), **3DS DSi Suite** gives you multiple installation options (in addition to the **Universal-Updater UniStore**, which remains the most convenient choice for installing CIAs directly from the console):
