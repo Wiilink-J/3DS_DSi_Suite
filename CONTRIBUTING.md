@@ -8,7 +8,7 @@ Thank you for your interest in contributing to **3DS DSi Suite**! Contributions,
 Before opening a new issue, please check the **Help & Troubleshooting** section in the `README.md` and look through existing issues to make sure your problem hasn't already been reported.
 
 When reporting a bug, please include:
-- The version of **3DS DSi Suite** you are using (make sure you are on the latest release, **v1.0.3** or newer).
+- The version of **3DS DSi Suite** you are using (make sure you are on the latest release, **v2.0.0**).
 - Which edition you are using (Python desktop script or Web/Mobile edition).
 - Your operating system / browser and console model (Old/New 3DS/2DS or DSi).
 - Steps to reproduce the issue and any error messages shown.
