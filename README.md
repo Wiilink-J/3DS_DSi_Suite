@@ -155,7 +155,7 @@ On Linux there is no single universal installer file because every distribution 
 
 ---
 
-## ⚠️ Windows Security Warnings (SmartScreen & Firewall)
+## Windows Security Warnings (SmartScreen & Firewall)
 
 When launching **3DS DSi Suite** for the first time, Windows may display two security prompts. **This is completely normal**—here is why it happens and how to proceed:
 
