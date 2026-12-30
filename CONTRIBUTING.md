@@ -9,7 +9,7 @@ Before opening a new issue, please check the **Help & Troubleshooting** section 
 
 When reporting a bug, please include:
 - The version of **3DS DSi Suite** you are using (make sure you are on the latest release, **v2.0.0**).
-- Which edition you are using (Python desktop script or Web/Mobile edition).
+- Which edition you are using (Python desktop script, exe onedir, exe one file, unistore or Web/Mobile edition).
 - Your operating system / browser and console model (Old/New 3DS/2DS or DSi).
 - Steps to reproduce the issue and any error messages shown.
 
@@ -17,7 +17,7 @@ When reporting a bug, please include:
 Have an idea to make the tool better? Open an issue describing your suggestion and how it could improve the user experience.
 
 ### 3. Improving Translations
-**3DS DSi Suite** supports 11 languages. If you notice a typo, an awkward phrasing, or want to refine an existing translation, feel free to open an issue or submit a Pull Request with your suggested changes.
+**3DS DSi Suite** supports 12 languages. If you notice a typo, an awkward phrasing, or want to refine an existing translation, feel free to open an issue or submit a Pull Request with your suggested changes.
 
 ### 4. Submitting Pull Requests
 If you want to contribute code or fixes:
