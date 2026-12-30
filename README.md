@@ -154,13 +154,21 @@ On Linux there is no single universal installer file because every distribution 
    *(Depending on your system or PATH setup, you may need `py 3dsdsisuite.py` on Windows or `python3 3dsdsisuite.py` on macOS/Linux.)*
 
 ---
+## OS Security Warnings & Permissions (Windows, macOS, Linux)
 
-## Windows Security Warnings (SmartScreen & Firewall)
+When launching **3DS DSi Suite** for the first time, your operating system may block the app or ask for network permissions. **This is completely normal** for unsigned indie/homebrew software—here is how to proceed on each platform:
 
-When launching **3DS DSi Suite** for the first time, Windows may display two security prompts. **This is completely normal**—here is why it happens and how to proceed:
+### Windows
+* **"Windows protected your PC" (Unknown publisher):** Appears because the executable lacks a commercial Code Signing certificate. Click **More info** and then **Run anyway**.
+* **Windows Defender Firewall:** Starting with v2.0, the app runs a local server to transfer files via QR code over Wi-Fi. Make sure **Private networks** is checked and click **Allow access** (blocking it will prevent your console from downloading files).
 
-* **"Windows protected your PC" (Unknown publisher):** This appears because the executable is not signed with a commercial Code Signing certificate (which is cost-prohibitive for indie/homebrew projects). To launch the app, click **More info** and then **Run anyway**.
-* **Windows Defender Firewall Prompt:** Starting with version 2.0, the app runs a temporary local server on your PC to transfer files to your 3DS/DSi via QR code over your local Wi-Fi network. When prompted, make sure **Private networks** is checked and click **Allow access** (blocking it will prevent your console from downloading files).
+### macOS
+* **"Cannot be opened because the developer cannot be verified" (Gatekeeper):** macOS blocks apps not notarized with a paid Apple Developer account. To bypass this, go to **System Settings > Privacy & Security**, scroll down to the Security section, and click **Open Anyway** (or run `xattr -cr /path/to/app` in Terminal).
+* **Incoming Network Connections:** If prompted by the macOS Firewall, click **Allow** so your 3DS/DSi can connect to the local QR server.
+
+### Linux
+* **Permission Denied:** Downloaded binaries need execution permissions. Run `chmod +x <filename>` in your terminal before launching, or enable **"Allow executing file as program"** in the file's Properties.
+* **Firewall (UFW/iptables):** Most distros allow local traffic by default, but if the QR transfer fails, ensure your firewall allows incoming connections on your local network.
 
 ---
 
