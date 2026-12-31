@@ -7,15 +7,28 @@ dist/
 build/
 .venv/
 venv/
+*.spec
 
-# Downloaded files and local archives
+# Downloaded files, caches, and local archives
 cia/
 nds-output/
+roms/
+cache/
+nus_cache/
+*.cia
+*.nds
 *.7z
 *.zip
+
+# Local server / build temporary files
+make_cia.exe
+*.tmp
+*.swp
+*.log
 
 # OS and editor temporary files
 .DS_Store
 Thumbs.db
-*.swp
-*.tmp
+desktop.ini
+.vscode/
+.idea/
