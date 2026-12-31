@@ -2,13 +2,13 @@
 
 ## Supported Versions
 
-Only the latest release of **3DS DSi Suite** is actively maintained and receives security updates. **v2.0.0** is the current recommended version. Earlier versions (`1.0.3` – `1.3.0`) are no longer maintained, and versions `<= 1.0.2` are deprecated and no longer functional.
+Only the latest release of **3DS DSi Suite** is actively maintained and receives security updates. **v2.0.0** is the current recommended version. Earlier versions from **1.0.3 to 1.3.0** still work, but are no longer supported or maintained. Versions **1.0.2 and below** are deprecated and no longer functional.
 
-| Version        | Supported          |
-| -------------- | ------------------ |
-| 2.0.0 (latest) | :white_check_mark: |
-| 1.0.3 – 1.3.0  | :x:                |
-| <= 1.0.2       | :x:                |
+| Version        | Status                               | Supported          |
+| -------------- | ------------------------------------ | ------------------ |
+| 2.0.0 (latest) | Active and recommended               | :white_check_mark: |
+| 1.0.3 – 1.3.0  | Still functional, unmaintained       | :x:                |
+| <= 1.0.2       | Deprecated, no longer functional     | :x:                |
 
 ## Reporting a Vulnerability
 
