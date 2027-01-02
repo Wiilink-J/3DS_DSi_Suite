@@ -1,8 +1,6 @@
 <div align="center">
 
-https://github.com/Wiilink-J/3DS_DSi_Suite/blob/defc894f61af8bd585c9bb4d84c0fcb8998befbc/assets/3ds_dsi_suite.mp4
-
-https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/raw/main/assets/3ds_dsi_suite_preview.mp4
+![3DS DSi Suite Logo](assets/3DS_DSi_Suite.jpg)
 
 # 3DS DSi Suite
 
@@ -37,8 +35,6 @@ For convenience, the **UniStore** is the ideal choice for installing `.cia` titl
 
 <div align="center">
 
-https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/raw/main/assets/unistore.mp4
-
 ![3DS DSi Suite Universal-Updater QR Code](assets/qr_3ds_dsi_suite_universal_updater.png)
 
 **Alternative Short URL (Manual Entry):** `https://tinyurl.com/3dsdsisuite`  
@@ -55,38 +51,6 @@ https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/raw/main/assets/unistore.mp4
    * Tap the **QR Code** icon and scan **`assets/qr_3ds_dsi_suite_universal_updater.png`** above, **or**
    * Tap the **Keyboard / URL** icon and type **`https://tinyurl.com/3dsdsisuite`** (or the raw GitHub URL).
 5. Select **`3ds-dsi-suite.unistore`** from your UniStore list and choose any title/region to install!
-
----
-
-## Web & Mobile Version (`3DS_DSi_Suite.html` — v1.4.0)
-
-<div align="center">
-
-https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/raw/main/assets/3ds_dsi_suite_web.mp4
-
-</div>
-
-Prefer not to extract archives or install anything on your computer? Use the **Web & Mobile Edition** directly from your browser at **[https://3ds-dsi-suite.netlify.app/](https://3ds-dsi-suite.netlify.app/)** (or open `3DS_DSi_Suite.html` locally).
-
-* **Designed for Phones & Computers:** Works smoothly on smartphones, tablets, and desktop browsers with responsive layouts, screen transition presets (`glide`, `drop`, `zoom`, `wipe`, `none`), and multi-language support.
-* **No Installation Required:** Access the full catalog, generate QR codes, and download `.cia` or `.nds` files directly from any device.
-* **Easy Phone-to-3DS / DSi Transfers:** Includes step-by-step guidance for using **File Manager +** on Android/iOS as an FTP client to transfer `.nds` and `.cia` files wirelessly to your console without removing the SD card.
-
----
-
-## DSi Server Revivals & Online Play (Wiimmfi & Sudomemo)
-
-<div align="center">
-
-https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/raw/main/assets/server_revivals.mp4
-
-</div>
-
-Bring your Nintendo DSi, DS, and 3DS DSiWare apps back online! **3DS DSi Suite** includes dedicated **Online** sections for both **3DS** and **DSi / DS / DS Lite** families with direct setup instructions and live server status links:
-
-* **Wiimmfi & Kaeru WFC:** Reconnect compatible Nintendo DS and DSi titles to community-hosted replacement servers using custom DNS settings without needing game patches where supported.
-* **Sudomemo (Flipnote Hatena Revival):** Keep creating, sharing, and browsing Flipnotes in **Flipnote Studio** by following the integrated setup guides for 3DS ([support.sudomemo.net/3ds-setup/](https://support.sudomemo.net/3ds-setup/)) and DSi ([support.sudomemo.net/setup/](https://support.sudomemo.net/setup/)).
-* **Built-In Server Status & Guides:** Quickly check server availability and follow family-specific DNS configuration steps right inside the suite.
 
 ---
 
