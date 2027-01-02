@@ -1,6 +1,8 @@
 <div align="center">
 
-![3DS DSi Suite Logo](assets/3DS_DSi_Suite.jpg)
+https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/raw/main/assets/3ds_dsi_suite.mp4
+
+https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/raw/main/assets/3ds_dsi_suite_preview.mp4
 
 # 3DS DSi Suite
 
@@ -35,6 +37,8 @@ For convenience, the **UniStore** is the ideal choice for installing `.cia` titl
 
 <div align="center">
 
+https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/raw/main/assets/unistore.mp4
+
 ![3DS DSi Suite Universal-Updater QR Code](assets/qr_3ds_dsi_suite_universal_updater.png)
 
 **Alternative Short URL (Manual Entry):** `https://tinyurl.com/3dsdsisuite`  
@@ -51,6 +55,38 @@ For convenience, the **UniStore** is the ideal choice for installing `.cia` titl
    * Tap the **QR Code** icon and scan **`assets/qr_3ds_dsi_suite_universal_updater.png`** above, **or**
    * Tap the **Keyboard / URL** icon and type **`https://tinyurl.com/3dsdsisuite`** (or the raw GitHub URL).
 5. Select **`3ds-dsi-suite.unistore`** from your UniStore list and choose any title/region to install!
+
+---
+
+## Web & Mobile Version (`3DS_DSi_Suite.html` — v1.4.0)
+
+<div align="center">
+
+https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/raw/main/assets/3ds_dsi_suite_web.mp4
+
+</div>
+
+Prefer not to extract archives or install anything on your computer? Use the **Web & Mobile Edition** directly from your browser at **[https://3ds-dsi-suite.netlify.app/](https://3ds-dsi-suite.netlify.app/)** (or open `3DS_DSi_Suite.html` locally).
+
+* **Designed for Phones & Computers:** Works smoothly on smartphones, tablets, and desktop browsers with responsive layouts, screen transition presets (`glide`, `drop`, `zoom`, `wipe`, `none`), and multi-language support.
+* **No Installation Required:** Access the full catalog, generate QR codes, and download `.cia` or `.nds` files directly from any device.
+* **Easy Phone-to-3DS / DSi Transfers:** Includes step-by-step guidance for using **File Manager +** on Android/iOS as an FTP client to transfer `.nds` and `.cia` files wirelessly to your console without removing the SD card.
+
+---
+
+## DSi Server Revivals & Online Play (Wiimmfi & Sudomemo)
+
+<div align="center">
+
+https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/raw/main/assets/server_revivals.mp4
+
+</div>
+
+Bring your Nintendo DSi, DS, and 3DS DSiWare apps back online! **3DS DSi Suite** includes dedicated **Online** sections for both **3DS** and **DSi / DS / DS Lite** families with direct setup instructions and live server status links:
+
+* **Wiimmfi & Kaeru WFC:** Reconnect compatible Nintendo DS and DSi titles to community-hosted replacement servers using custom DNS settings without needing game patches where supported.
+* **Sudomemo (Flipnote Hatena Revival):** Keep creating, sharing, and browsing Flipnotes in **Flipnote Studio** by following the integrated setup guides for 3DS ([support.sudomemo.net/3ds-setup/](https://support.sudomemo.net/3ds-setup/)) and DSi ([support.sudomemo.net/setup/](https://support.sudomemo.net/setup/)).
+* **Built-In Server Status & Guides:** Quickly check server availability and follow family-specific DNS configuration steps right inside the suite.
 
 ---
 
@@ -250,9 +286,9 @@ Before downloading `.nds` files in **Method 3**, the program shows the QR code f
 
 To complete the Nintendo DSi look on your 3DS HOME Menu, this project also includes a custom **Nintendo DSi Theme** (`Nintendo_DSi_Menu_by_Wiilink_J.zip`) designed for **Anemone3DS**, updated with **sound effects**, and now installable via QR code as well:
 
-![Nintendo DSi Custom Theme for 3DS](assets/dsi_theme_preview.png)
-
 <div align="center">
+
+https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/raw/main/assets/dsi_theme.mp4
 
 ![Nintendo DSi Theme QR Code](assets/qr_dsi_theme.png)
 
@@ -321,7 +357,7 @@ The graphical interface can be chosen at startup in several languages:
 * `3DS_DSi_Suite_python.zip` — Python release archive containing `3dsdsisuite.py`, update check, and `assets/`
 * `3DS_DSi_Suite.html` — Web & Mobile version (`v1.4.0`, accessible at https://3ds-dsi-suite.netlify.app/; only changes: added languages and official modding guide links) and also usable on computers (with **File Manager +** FTP guidance for transferring `.nds` and `.cia` files from a phone)
 * `Nintendo_DSi_Menu_by_Wiilink_J.zip` — Custom Nintendo DSi theme with sound effects for **Anemone3DS**
-* `assets/` — UI graphics organized into `brandings/` (including `icon.ico`), `dsi_apps/`, `flags/`, `qr_ui/`, `qr_3ds_dsi_suite_universal_updater.png`, `qr_dsi_theme.png`, `dsi_theme_preview.png`, and `themedsi.png`
+* `assets/` — UI graphics and videos organized into `brandings/` (including `icon.ico`), `dsi_apps/`, `flags/`, `qr_ui/`, `qr_3ds_dsi_suite_universal_updater.png`, `qr_dsi_theme.png`, `3ds_dsi_suite.mp4`, `3ds_dsi_suite_preview.mp4`, `unistore.mp4`, `3ds_dsi_suite_web.mp4`, `dsi_theme.mp4`, and `server_revivals.mp4`
 * `README.md` — Project documentation
 
 ---
