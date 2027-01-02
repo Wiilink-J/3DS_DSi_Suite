@@ -1,6 +1,6 @@
 <div align="center">
 
-https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/raw/main/assets/3ds_dsi_suite.mp4
+https://github.com/Wiilink-J/3DS_DSi_Suite/blob/defc894f61af8bd585c9bb4d84c0fcb8998befbc/assets/3ds_dsi_suite.mp4
 
 https://github.com/Wiilink-J/3DS_DSi_Suite-CIAs/raw/main/assets/3ds_dsi_suite_preview.mp4
 
